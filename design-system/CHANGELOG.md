@@ -57,7 +57,7 @@ https://werkzeuge.goetheanum.ch/schrift-serif-probe.html.
 ## 26. November 2026 — Pfeile Fassung 2.96 (Schrift, Version des Systems unverändert)
 
 **Was.** Pfeile nach Entwurf 5 (Arme 48°, flache Spitze, Verlauf mit der
-Fette) in der ‹Goetheanum Pfeile› (dünn = Klar, fett = Laut, gebogene neu
+Fette) in der ‹Goetheanum Pfeile› (dünn = Flüstern, fett = Laut, gebogene neu
 auch fett) und in der Textschrift; dort neu `↱ ⬎ ↲ ⬑ ↰ ⬏ ↳ ⬐`. **Warum.**
 Entscheid des Inhabers 26. 11. (‹ns em›). **Wirkung.** Gleiche Dateinamen;
 https://werkzeuge.goetheanum.ch/schriften.html auf 2.96, Beipackzettel S. 2

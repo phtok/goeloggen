@@ -45,7 +45,7 @@ Pfeil-Schrift; die Kursive bleibt 2.95).
   Ende schlanker, mit der Fette deutlicher. In der Textschrift
   `← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙`, neu dazu die gebogenen
   `↱ ⬎ ↲ ⬑ ↰ ⬏ ↳ ⬐` (U+21B0–21B3, U+2B0E–2B11); 685 Codepunkte.
-- **‹Goetheanum Pfeile›** in derselben Form: Taste = Strich von Klar,
+- **‹Goetheanum Pfeile›** in derselben Form: Taste = Strich von Flüstern,
   Umschalt = Laut. Gebogene Pfeile jetzt auch fett: Umschalt auf
   `2 0 q e o ü s ö` (`" = Q E O Ü S Ö`, Schweizer Tastatur `è é` für ü ö).
   Kompass unverändert. Befund `docs/befunde/pfeile-schrift-entwurf-2026-11-25.md`

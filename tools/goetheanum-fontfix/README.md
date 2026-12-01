@@ -116,7 +116,7 @@ python3 webfont_adressen.py
 ```
 
 ## Fassung 2.96: Pfeile nach Entwurf 5 (26. 11. 2026)
-Pfeil-Schrift neu gezeichnet (dünn = Klar, fett = Laut, gebogene auch fett),
+Pfeil-Schrift neu gezeichnet (dünn = Flüstern, fett = Laut, gebogene auch fett),
 Textschrift: zehn Pfeile in derselben Form, acht gebogene dazu. Form in
 `pfeilform.py` (eine Kontur je Pfeil, Bogen als Kurve, feste Punktfolge);
 `build_pfeile.py` (Ableitung aus dem Icon-Font) ist damit abgelöst. Befund

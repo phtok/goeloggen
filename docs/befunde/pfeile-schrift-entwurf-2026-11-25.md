@@ -206,7 +206,7 @@ Laut 0,72). Bauplan wie empfohlen:
 | | Pfeil-Schrift | Textschrift |
 |---|---|---|
 | Pfeile | 6 t u h, 2 0 q e o ü s ö, Kompass y x c v | ← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙ ↱ ⬎ ↲ ⬑ ↰ ⬏ ↳ ⬐ |
-| Gewicht | Taste = Strich Klar (74), Umschalt = Laut (113) | Strich = Minus des Masters (34 … 120) |
+| Gewicht | Taste = Strich Flüstern (34), Umschalt = Laut (113) | Strich = Minus des Masters (34 … 120) |
 | fett gebogen | neu: " = Q E O Ü S Ö (Schweiz è é) | – |
 | Codepunkte | 51 (vorher 42) | 685 (vorher 677) |
 
@@ -219,6 +219,9 @@ Laut 0,72). Bauplan wie empfohlen:
   deutlicher im Text›): in der Textschrift wieder wie 2.92 (halbe
   Spitzenbreite 0,27 × Länge + 0,9 × Strich), länger als das Verhältnis der
   Pfeil-Schrift.
+- **Dünn = Flüstern** (Inhaber 27. 11.: ‹Warum verschwinden die langen jetzt
+  ganz?› – mit Klar waren dünn und fett einander zu ähnlich; Vergleich Taste
+  für Taste: `pfeile-296-tasten.png`).
 - **Zuordnung** Pfeil-Schrift → Unicode: 2 ↱ · 0 ⬎ · q ↲ · e ⬑ · o ↰ · ü ⬏
   · s ↳ · ö ⬐.
 - **Geprüft:** Konturrichtung Pfeil-Schrift 0 Glyphen (Schnitte unverändert

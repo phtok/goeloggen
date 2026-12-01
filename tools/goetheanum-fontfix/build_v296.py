@@ -7,8 +7,10 @@
 # Schnitte aus git (SOURCE_REV), schreibt dieselben Dateinamen, intern 2.96;
 # zweiter Lauf bitgleich.
 #
-#  1 ‹Goetheanum Pfeile› neu gezeichnet: dünn = Strich von Klar, fett = Laut
-#    (Stärke des Minus im statischen Schnitt). Gerade Pfeile 6 t u h, fett
+#  1 ‹Goetheanum Pfeile› neu gezeichnet: dünn = Strich von Flüstern (190, Master
+#    der Variable; Inhaber 27. 11.: die langen, leichten Pfeile sollen bleiben –
+#    mit Klar wurden dünn und fett einander zu ähnlich), fett = Laut (Stärke
+#    des Minus). Gerade Pfeile 6 t u h, fett
 #    mit Umschalt (& T U H) wie bisher; gebogene Pfeile 2 0 q e o ü s ö, neu
 #    auch fett mit Umschalt (" = Q E O è S é, deutsche Tastatur Ü Ö). Kompass
 #    y x c v unverändert. PUA-Adressen bleiben auf denselben Glyphen.
@@ -72,6 +74,12 @@ def strich(cut):
     f = git_font(STAT % cut); gs = f.getGlyphSet(); b = BoundsPen(gs)
     gs[f.getBestCmap()[0x2212]].draw(b)
     return b.bounds[3] - b.bounds[1]
+
+
+def strich_fluestern():
+    """Stärke des Minus im leichtesten Master der Variable (Flüstern, 190)."""
+    vs = B.VarSrc(git_font(VAR)); b = B.ink(vs.out(vs.cmap[0x2212])[0])
+    return b[3] - b[1]
 
 
 def bump(ft):
@@ -181,7 +189,7 @@ def grundschrift():
 
 
 def main():
-    pfeil_schrift(strich("Klar"), strich("Laut"))
+    pfeil_schrift(strich_fluestern(), strich("Laut"))
     grundschrift()
     print("Fassung %s geschrieben." % VER_NEU)
 
