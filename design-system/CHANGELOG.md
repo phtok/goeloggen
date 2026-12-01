@@ -16,6 +16,19 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
 
 ---
 
+## 1. Dezember 2026 — Goetheanum Arabisch im Fundament (1.33.0)
+
+**Was.** `tokens.css`: Goetheanum Arabisch variabel
+(`GoetheanumArabisch-Variabel.woff2`, Achse 190–725 wie die Hausschrift) als
+zweites `@font-face` der Familie «Goetheanum», nur für arabische Zeichen
+(`unicode-range` U+0600–06FF, 0750–077F, 0870–08FF, FB50–FDFF, FE70–FEFF),
+dieselben Metrik-Overrides 75/25. Dieselbe Datei als «Goetheanum Arabisch»
+in `--font-text` hinter Source Sans 3. **Warum.** Entscheid des Inhabers
+1. 12. 2026 (‹em› auf die Empfehlung nach #796). **Wirkung.** Jede Seite
+setzt Arabisch in der Hausschwester, im Display wie im Lesetext, im selben
+Schnitt (`--w-*`); Seiten ohne Arabisch laden nichts nach (gemessen auf
+`index.html`). Probe: https://werkzeuge.goetheanum.ch/schrift-arabisch-probe.html
+
 ## 26. November 2026 — Serif Beta 0.3: einstöckiges a, Entscheide 3.0 (Ergänzung, Version des Systems unverändert)
 
 **Was.** Serif Beta: einstöckiges a als Grundform, zweistöckiges als `ss01`.

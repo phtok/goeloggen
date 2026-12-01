@@ -56,7 +56,9 @@ Fassungsnummer).
   **Goetheanum Arabisch** als Option: variabel auf der Hausachse (Cairo,
   `avar`, `build_arabisch.py`, Flüstern 190 bis Schreien 725) und fünf
   Office-Schnitte im Trio wie das Haus (Klar, Laut als Fett, Leise als
-  Kursiv; Ruhig und Deutlich eigene Familien). Die Installer
+  Kursiv; Ruhig und Deutlich eigene Familien). Im Web über `tokens.css`:
+  zweites Gesicht von «Goetheanum» und Ausweichschrift in `--font-text`,
+  je nur für arabische Zeichen (`unicode-range`, Design-System 1.33.0). Die Installer
   räumen jede Kopie von Source Sans 3 mit ab, Source Sans Pro nicht.
 
 ## § Werkzeug-Schutz (Supabase-RPCs, Stand 5. 11. 2026)

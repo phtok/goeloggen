@@ -30,6 +30,26 @@
      ohne dieses CSS ebenfalls stimmt. */
   ascent-override:75%; descent-override:25%; line-gap-override:0%;
 }
+/* --- Arabisch: Goetheanum Arabisch variabel (Schwesterdatei, Etappe A1) ---- */
+/* Gleiche Achse 190–725 wie die Hausschrift, Stamm je Schnitt gleich. Als
+   zweites Gesicht von «Goetheanum» nur für arabische Zeichen (unicode-range):
+   lädt erst, wenn Arabisch auf der Seite steht; Latein bleibt unberührt.
+   Gleiche Metrik-Overrides, damit die Grundlinie nicht springt. Dieselbe Datei
+   als «Goetheanum Arabisch» hinter Source Sans 3 (--font-text). */
+@font-face{
+  font-family:"Goetheanum";
+  src:url("../assets/fonts/goetheanum/Webfonts/woff2/GoetheanumArabisch-Variabel.woff2") format("woff2");
+  font-weight:190 725; font-style:normal; font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF;
+  ascent-override:75%; descent-override:25%; line-gap-override:0%;
+}
+@font-face{
+  font-family:"Goetheanum Arabisch";
+  src:url("../assets/fonts/goetheanum/Webfonts/woff2/GoetheanumArabisch-Variabel.woff2") format("woff2");
+  font-weight:190 725; font-style:normal; font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF;
+  ascent-override:75%; descent-override:25%; line-gap-override:0%;
+}
 /* --- Kursive: Goetheanum Kursiv Klar (Fassung 2.95) ------------------------ */
 /* Nur für Werktitel im Fliesstext. Eigene Datei: der Browser lädt sie erst,
    wenn Text sie braucht – Seiten ohne Kursive kostet sie nichts. */
@@ -154,7 +174,7 @@
 
   /* --- Schrift-Familien --------------------------------------------------- */
   --font-display:"Goetheanum","Helvetica Neue",Arial,sans-serif; /* Titel, Chrome */
-  --font-text:"Source Sans 3","Helvetica Neue",Arial,sans-serif; /* Lesetext, klein/lang */
+  --font-text:"Source Sans 3","Goetheanum Arabisch","Helvetica Neue",Arial,sans-serif; /* Lesetext, klein/lang */
   --font:var(--font-display);  /* Standard = Hausschrift (die Stimme bleibt Goetheanum). Source NUR für Langtext via .prose */
   --font-system:"Helvetica Neue",Arial,sans-serif;
   --font-mono:ui-monospace,Menlo,Consolas,monospace;
