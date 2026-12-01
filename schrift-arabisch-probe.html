@@ -2,8 +2,8 @@
 <!-- Treibhaus: Goetheanum Arabisch variabel (Etappe A1,
      docs/befunde/schriftsysteme-3.0-2026-11-26.md). Font aus
      tools/goetheanum-fontfix/build_arabisch.py (Cairo, Achse per avar auf die
-     Hausachse 190–725). Das @font-face steht hier lokal, bis der Inhaber über
-     die Aufnahme in tokens.css entscheidet. Arabische Mustertexte: maschinell
+     Hausachse 190–725). Eingebunden über tokens.css (zweites Gesicht von
+     «Goetheanum», unicode-range Arabisch; Entscheid Inhaber 1. 12. 2026). Arabische Mustertexte: maschinell
      übersetzt, nicht von Muttersprachlern geprüft. -->
 <html lang="de-CH">
 <head>
@@ -17,11 +17,6 @@
 <link rel="stylesheet" href="design-system/base.css" />
 <link rel="stylesheet" href="design-system/nav.css" />
 <style>
-  /* Nur arabische Zeichen aus dieser Datei; Latein bleibt bei der Hausschrift. */
-  @font-face{font-family:"Goetheanum Arabisch";font-weight:190 725;font-style:normal;font-display:swap;
-    unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F;
-    src:url("assets/fonts/goetheanum/Webfonts/woff2/GoetheanumArabisch-Variabel.woff2") format("woff2")}
-
   .hero{padding-block:clamp(40px,7vw,72px) var(--s6)}
   .hero h1{font-family:var(--font);font-weight:var(--w-deutlich);font-size:clamp(30px,5.2vw,52px);max-width:18ch;text-wrap:balance}
   .hero .lede{margin-top:var(--s6);color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.55;max-width:58ch;text-wrap:pretty}
@@ -36,8 +31,7 @@
   .paar > div{min-width:0;border-top:1px solid var(--line);padding-top:var(--s4)}
   .wer{font-family:var(--font-text);font-size:var(--t-small);font-weight:600;color:var(--muted);margin:0 0 var(--s4)}
 
-  /* Ein Stapel für beide Schriften: Latein aus der Hausschrift, Arabisch aus der Schwester. */
-  .h{font-family:"Goetheanum","Goetheanum Arabisch",var(--font-display);font-synthesis:none}
+  .h{font-family:var(--font-display);font-synthesis:none}
   [lang="ar"]{line-height:1.8}
 
   .gross{font-size:clamp(34px,6vw,64px);line-height:var(--lh-tight);margin:0;text-wrap:balance;font-weight:var(--w-deutlich)}
