@@ -143,7 +143,8 @@ bleibt im Dokument stehen, damit sie nicht als vergessener Punkt wiederkehrt.
 
 **Auf später verschoben, nicht mehr in der Bearbeitungsreihenfolge:**
 Metricool-Zahlen, Flyer-Reichweite, der fehlende AGiD-Newsletter, die
-Inserate VaG/RSV und der Zoho-Abgleich der Wochenschrift. Der Auftraggeber
+Inserate VaG/RSV. Der Zoho-Abgleich der Wochenschrift ist am 5. Dezember
+nachgeliefert (`docs/wochenschrift-zoho-04-12.md`). Der Auftraggeber
 hat sie ausdrücklich als verzichtbare Ergänzung eingestuft — der Bericht
 ist ohne sie fertig, sie verbessern ihn, wenn sie einmal anfallen. Details
 weiterhin unten, jetzt unter «Spätere Ergänzung».
@@ -264,7 +265,9 @@ anfallen — niemand muss sie aktiv beschaffen:
   (10. Juli) tatsächlich mitgenommen wurden.
 - **Inserate VaG und RSV** (13. Juli, Notiz «Bei Bruno Zweifel angefragt») —
   ob sie überhaupt erschienen sind, ist unbestätigt.
-- **Abgleich Wochenschrift gegen Zoho** — 359 WoS-Anmeldungen sind Paperform-
+- **Abgleich Wochenschrift gegen Zoho** — erledigt am 5. Dezember 2026:
+  305 Abos in Zoho gegen 409 gezählte Einreichungen, 150 zahlen
+  (`docs/wochenschrift-zoho-04-12.md`). Stand davor: 359 WoS-Anmeldungen sind Paperform-
   Einreichungen; Zoho ist der Wahrheitsstand für Abonnements. Ohne Abgleich
   bleibt offen, wie viele Dubletten oder Fehleinträge die 406 WoS-Anmeldungen
   enthalten. (goetheanum.tv braucht das nicht — dort schreibt der Webhook

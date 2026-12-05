@@ -118,6 +118,14 @@ verhindert Doppelzählung beim erneuten Import.
 Geplant je Quelle eine Ingestion (Supabase Edge Function + `pg_cron`), die nach
 `sommer2026_signups` upsertet. Benötigt wird:
 
+- **Zoho-Stand (seit 5. Dezember 2026):** Der Export vom 4. Dezember liegt
+  ohne Namen in `sommer2026_zoho_stand`; die RPC `sommer2026_wos_stand` gibt
+  Summen je Zustand (zahlt · laeuft_aus · gekuendigt_bezahlt ·
+  nicht_umgewandelt · offen). Kein Schlüssel zu `sommer2026_signups` – der
+  Export trägt keine E-Mail; die Einreichungen bleiben darum auf `neu`, und das
+  Cockpit rechnet die Wochenschrift-Quote aus dem Zoho-Stand. Neuer Export:
+  Tabelle leeren, neu laden, `stand` setzen. Auswertung:
+  `docs/wochenschrift-zoho-04-12.md`.
 - **Uscreen (goetheanum.tv):** Admin-API-Token **oder** täglicher Subscriber-CSV.
   Felder: Anmeldedatum, Plan-Name (→ Sprache, Tarif, Intervall), Status
   (trialing/active/cancelled), **Trial-Ende** (= 3-Monats-Moment). Offen: DE/EN

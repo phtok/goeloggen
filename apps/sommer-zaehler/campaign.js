@@ -35,15 +35,13 @@
     //    Wochenschrift steht höher als goetheanum.tv: Beide Angebote sind
     //    Opt-out, aber dort ist das Nein einen Klick weit weg, und die
     //    monatliche Kartenbelastung erinnert jeden Monat an die Entscheidung.
-    //    ACHTUNG beim Frühindikator: Er trägt diese Annahme NICHT. Im
-    //    Gratis-Zeitraum kündigen allein goetheanum.tv-Abos – aber nur, weil
-    //    allein goetheanum.tv Kündigungen meldet. Für die Wochenschrift gibt es
-    //    keinen Meldeweg (Paperform sendet nur Anmeldungen, Zoho ist nicht
-    //    angebunden); ihre 0 ist ein blinder Fleck, kein Messwert. Die Quoten
-    //    hier bleiben darum eine begründete Annahme und stützen sich auf die
-    //    Bauart des Ausstiegs, nicht auf eine Beobachtung. Was gemessen ist,
-    //    läuft live im Cockpit unter «Laufende Kündigungen»
-    //    (RPC sommer2026_kuendigungen).
+    //    Seit dem 5. Dezember ist die Wochenschrift-Quote GEMESSEN: Der
+    //    Zoho-Export vom 4. Dezember liegt in sommer2026_zoho_stand, die RPC
+    //    sommer2026_wos_stand liefert die Summen. Ist sie geladen, ersetzt
+    //    der Messwert die `wos`-Werte unten (siehe wosMessQuote) – die Annahme
+    //    «Wochenschrift bleibt eher» hat sich nicht bestätigt: 150 von 409
+    //    gezählten Einreichungen zahlen. Die Werte hier greifen nur noch,
+    //    wenn die RPC ausfällt. Auswertung: docs/wochenschrift-zoho-04-12.md.
     // 2) monate – wie viele der zwölf Folgemonate ein MONATLICHES Abo im
     //    Schnitt trägt. Über 85 Prozent der Abos zahlen monatlich; wer für sie
     //    zwölf volle Monate ansetzt, rechnet mit einer Treue, die niemand
@@ -1903,7 +1901,41 @@
   }
   // Bleibe-Quote je Produkt. Ein unbekanntes Produkt erbt die vorsichtigste
   // hinterlegte Quote – lieber zu wenig versprochen als zu viel.
+  // Wochenschrift: gemessen statt angenommen, sobald der Zoho-Stand geladen
+  // ist. Bezugsgrösse sind die GEZÄHLTEN Einreichungen (sommer2026_stats),
+  // weil die Rechnung je gezählter Zeile läuft – nicht die Abos in Zoho.
+  // Die Spanne kommt allein aus den offenen Rechnungen: vorsichtig zählt
+  // keine davon, erwartet die Hälfte, gut alle. Die Decke (ohne key) und
+  // jedes fremde Szenario behalten ihre eigenen Werte.
+  var wosStand = null;      // Aggregat aus sommer2026_wos_stand, null = nicht geladen
+  var wosBasis = 0;         // gezählte Wochenschrift-Einreichungen
+  function wosMessQuote(sz){
+    if (!wosStand || !wosBasis || !sz || !sz.key) return null;
+    var teil = { vorsichtig:0, erwartet:0.5, gut:1 }[sz.key];
+    if (teil == null) return null;
+    return Math.min(1, (wosStand.zahlt + wosStand.offen * teil) / wosBasis);
+  }
+  function wosAggregat(rows){
+    if (!rows || !rows.length) return null;
+    var a = { stand:rows[0].stand, alle:0, zahlt:0, laeuft_aus:0, gekuendigt_bezahlt:0,
+              nicht_umgewandelt:0, offen:0, chf:0, eur:0, je:{} };
+    rows.forEach(function(r){
+      var n = Number(r.n) || 0, g = Number(r.bezahlt) || 0;
+      a.alle += n; a[r.zustand] = (a[r.zustand] || 0) + n;
+      a[r.waehrung === 'chf' ? 'chf' : 'eur'] += g;
+      var k = r.format === 'papier' ? 'papier' : (r.sprache === 'en' ? 'weekly' : 'online');
+      var j = a.je[k] || (a.je[k] = { alle:0, zahlt:0 });
+      j.alle += n; if (r.zustand === 'zahlt') j.zahlt += n;
+    });
+    a.bezahltHaben = a.zahlt + a.laeuft_aus + a.gekuendigt_bezahlt;
+    a.chfGesamt = a.chf + a.eur * CONFIG.eurChf;
+    return a;
+  }
+  function standDatum(iso){
+    return iso ? new Date(iso + 'T00:00:00').toLocaleDateString('de-CH', { day:'numeric', month:'long' }).replace(' ', '\u00a0') : '';
+  }
   function bleibeQuote(sz, produkt){
+    if (produkt === 'wos'){ var m = wosMessQuote(sz); if (m != null) return m; }
     var b = (sz && sz.bleibt) || {};
     if (b[produkt] != null) return b[produkt];
     var werte = Object.keys(b).map(function(k){ return b[k]; });
@@ -1942,7 +1974,7 @@
   function treueHebel(rows){
     if (!rows || !rows.length) return 0;
     var sz = referenzSzenario();
-    var mehr = { name: sz.name, bleibt: sz.bleibt, monate: (sz.monate || 12) + 1 };
+    var mehr = { key: sz.key, name: sz.name, bleibt: sz.bleibt, monate: (sz.monate || 12) + 1 };
     return projectRevenue(rows, mehr).chfGesamt - projectRevenue(rows, sz).chfGesamt;
   }
   // Aktive Abos – gekündigte zählen nicht mit; Bezugsgrösse der Karten.
@@ -2042,7 +2074,10 @@
       ' – die Decke, keine Erwartung. Gerechnet wird zum echten Vollpreis je Zahlungswährung' +
       (teile.length ? ' (Referenz: ' + teile.join(' + ') + ')' : '') + '. ' +
       'Zwei Stellschrauben je Szenario: die Bleibe-Quote je Produkt und die Zahl der Monate, die ein monatliches Abo im Schnitt trägt. ' +
-      'Keine Prognose – es hat noch keine Kohorte entschieden, die erste tut es Anfang Oktober. ' +
+      (wosStand ? 'Die Wochenschrift-Quote ist gemessen: ' + fmt(wosStand.zahlt) + ' von ' + fmt(wosBasis) +
+        ' gezählten Einreichungen zahlen laut Zoho, Stand ' + standDatum(wosStand.stand) + '; die Spanne kommt aus ' +
+        fmt(wosStand.offen) + ' offenen Rechnungen. ' : '') +
+      'Annahme bleibt die Verweildauer der monatlichen Abos. ' +
       'Herleitung, Begründung der Quoten und Empfindlichkeit: ' + ((CONFIG.szenarien && CONFIG.szenarien.doc) || '') + '.';
   }
 
@@ -2148,7 +2183,10 @@
     // 39 von 652 –, obwohl von 415 dieser Anmeldungen gar keine Kündigung
     // eintreffen KANN. Siehe KUENDIGUNG_GEMESSEN.
     var gemessene = Object.keys(a.basis).filter(kuendigungGemessen).sort();
-    var blinde    = Object.keys(a.basis).filter(function(p){ return !kuendigungGemessen(p); }).sort();
+    // Seit der Zoho-Stand vorliegt, ist die Wochenschrift kein blinder Fleck
+    // mehr – sie steht im eigenen Block darüber (renderWos), nicht in dieser
+    // Quote: Zoho nennt den Zustand am Stichtag, kein Ereignis je Tag.
+    var blinde    = wosStand ? [] : Object.keys(a.basis).filter(function(p){ return !kuendigungGemessen(p); }).sort();
     var basisGemessen = gemessene.reduce(function(s, p){ return s + a.basis[p]; }, 0);
 
     if (el('kuendLede')){
@@ -2158,7 +2196,7 @@
       } else {
         satz = fmt(a.gesamt) + ' von ' + fmt(basisGemessen) + ' ' +
                gemessene.map(produktName).join('- und ') + '-Abos sind gekündigt worden. ' +
-               'Fort ist damit noch fast niemand: ' + fmt(a.laufend) +
+               (a.laufend * 2 > a.gesamt ? 'Fort ist damit noch fast niemand: ' : '') + fmt(a.laufend) +
                ' behalten den Zugang bis zum Ende ihrer Frist.';
       }
       if (blinde.length){
@@ -2303,6 +2341,66 @@
     }
   }
 
+  // ── Wochenschrift nach der Gratiszeit (Zoho-Stand) ────────────────────────
+  // Zoho ist der Wahrheitsstand für Wochenschrift-Abos. Der Export trägt keine
+  // E-Mail, lässt sich also nicht zeilenweise an die Einreichungen heften –
+  // darum ein eigener Block mit eigener Bezugsgrösse (Abos in Zoho) und daneben
+  // die Zahl der gezählten Einreichungen. Vier Kacheln, gleich gross: Sie
+  // teilen die Abos vollständig auf (zahlt · bezahlt und beendet · nie bezahlt),
+  // die offenen Rechnungen stehen in der Notiz.
+  function renderWos(){
+    var host = el('wosZahlen'); if (!host) return;
+    var a = wosStand;
+    if (!a){
+      host.innerHTML = '<div class="err">nicht ladbar</div>';
+      if (el('wosLede')) el('wosLede').textContent = 'Der Zoho-Stand liess sich gerade nicht laden.';
+      return;
+    }
+    var pct = function(n, b){ return b ? Math.round(n / b * 100) + ' %' : '–'; };
+    if (el('wosLede')) el('wosLede').textContent =
+      fmt(a.zahlt) + ' von ' + fmt(a.alle) + ' Wochenschrift-Abos zahlen nach der Gratiszeit, ' +
+      fmt(a.bezahltHaben) + ' haben mindestens einmal bezahlt. Zoho, Stand ' + standDatum(a.stand) + '.';
+    var beendet = a.gekuendigt_bezahlt + a.laeuft_aus;
+    var karten = [
+      { n:'Abos in Zoho', w:fmt(a.alle),
+        m:wosBasis ? 'aus ' + fmt(wosBasis) + ' gezählten Formular-Einreichungen' : 'mit Beginn in der Aktionsfrist' },
+      { n:'Zahlen heute', w:fmt(a.zahlt),
+        m:pct(a.zahlt, a.alle) + ' der Abos' + (a.offen ? ' · ' + fmt(a.offen) + ' weitere mit offener Rechnung' : '') },
+      { n:'Bezahlt, dann beendet', w:fmt(beendet),
+        m:fmt(a.gekuendigt_bezahlt) + ' gekündigt · ' + fmt(a.laeuft_aus) + ' ohne Verlängerung' },
+      { n:'Nie bezahlt', w:fmt(a.nicht_umgewandelt),
+        m:pct(a.nicht_umgewandelt, a.alle) + ' der Abos · Probezeit abgelaufen oder vorher gekündigt' }
+    ];
+    host.innerHTML = '';
+    karten.forEach(function(k){
+      var d = document.createElement('div'); d.className = 'kennzahl';
+      var n = document.createElement('div'); n.className = 'k-label'; n.textContent = k.n;
+      var w = document.createElement('div'); w.className = 'k-wert'; w.textContent = k.w;
+      var m = document.createElement('div'); m.className = 'k-note'; m.textContent = k.m;
+      d.appendChild(n); d.appendChild(w); d.appendChild(m); host.appendChild(d);
+    });
+    var body = el('wosAusgabeBody');
+    if (body){
+      body.innerHTML = '';
+      [['papier','Papier & Online, deutsch'], ['online','Online, deutsch'], ['weekly','Weekly, englisch']].forEach(function(z){
+        var j = a.je[z[0]]; if (!j) return;
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td></td><td class="num"></td><td class="num"></td><td class="num"></td>';
+        tr.children[0].textContent = z[1];
+        tr.children[1].textContent = fmt(j.alle);
+        tr.children[2].textContent = fmt(j.zahlt);
+        tr.children[3].textContent = pct(j.zahlt, j.alle);
+        body.appendChild(tr);
+      });
+      var foot = el('wosAusgabeFoot');
+      if (foot){
+        foot.innerHTML = '<tr><td>Summe</td><td class="num"></td><td class="num"></td><td class="num"></td></tr>';
+        var td = foot.querySelector('tr').children;
+        td[1].textContent = fmt(a.alle); td[2].textContent = fmt(a.zahlt); td[3].textContent = pct(a.zahlt, a.alle);
+      }
+    }
+  }
+
   // ── Kopfzahlen: die grossen Zahlen zuerst ─────────────────────────────────
   // Der Bericht beginnt mit dem, was jeder wissen will, und nicht mit dem Weg
   // dorthin. Alles Kleinere steht darunter in Klappen.
@@ -2339,16 +2437,20 @@
       d.appendChild(n); d.appendChild(w); d.appendChild(m); host.appendChild(d);
     });
     // Tatsächliche Einnahmen: jede Abo-Zahlung nach der Gratiszeit, wie
-    // Uscreen sie meldet (je Land in CHF, EUR oder USD). Für die Wochenschrift
-    // gibt es keinen Meldeweg – sie fehlt hier, statt geschätzt zu werden.
+    // Uscreen sie meldet (je Land in CHF, EUR oder USD). Die Wochenschrift
+    // kommt aus dem Zoho-Stand (Stichtag, nicht live) und steht getrennt in der Notiz.
     rpc('sommer2026_einnahmen').then(function(rows){
       var kurs = { CHF:1, EUR:CONFIG.eurChf, USD:CONFIG.usdChf || CONFIG.eurChf };
       var chf = 0, zahl = 0;
       (rows || []).forEach(function(r){ chf += (Number(r.summe) || 0) * (kurs[r.waehrung] || CONFIG.eurChf); zahl += Number(r.zahlungen) || 0; });
       var karte = el('kEinnahmen'); if (!karte) return;
-      karte.querySelector('.k-wert').textContent = '≈ ' + fmt(Math.round(chf));
-      karte.querySelector('.k-note').textContent = fmt(zahl) + (zahl === 1 ? ' Abo-Zahlung' : ' Abo-Zahlungen') +
-        ' nach der Gratiszeit · nur goetheanum.tv, die Wochenschrift meldet keine Zahlungen';
+      var wos = wosStand ? wosStand.chfGesamt : 0;
+      karte.querySelector('.k-wert').textContent = '≈ ' + fmt(Math.round(chf + wos));
+      karte.querySelector('.k-note').textContent = wosStand
+        ? 'goetheanum.tv ≈ ' + fmt(Math.round(chf)) + ' aus ' + fmt(zahl) + ' Zahlungen · Wochenschrift ≈ ' +
+          fmt(Math.round(wos)) + ' von ' + fmt(wosStand.bezahltHaben) + ' Abos, Zoho-Stand ' + standDatum(wosStand.stand)
+        : fmt(zahl) + (zahl === 1 ? ' Abo-Zahlung' : ' Abo-Zahlungen') +
+          ' nach der Gratiszeit · nur goetheanum.tv, der Wochenschrift-Stand ist nicht ladbar';
     }).catch(function(){
       var karte = el('kEinnahmen'); if (karte) karte.querySelector('.k-note').textContent = 'nicht ladbar';
     });
@@ -2583,9 +2685,8 @@
       .catch(function(){ el('herkunftBody').innerHTML = '<tr><td class="err" colspan="3">nicht ladbar</td></tr>'; });
     if(CONFIG.zahlenProvisorisch && el('provisorisch')){
       el('provisorisch').textContent = 'Preise und Zielmarken sind echt hinterlegt (Formular- und Uscreen-Preise, Stand 17. Juli). ' +
-        'Annahme bleiben allein die Bleibe-Quoten und die Verweildauer der monatlichen Abos – darum drei Szenarien statt einer Zahl, ' +
-        'oben unter der Signaturzahl. Die Aktion läuft drei Monate gratis, die erste Kohorte entscheidet frühestens Anfang Oktober; ' +
-        'bis dahin ist jede Zahl zum Folgejahr eine Rechnung, keine Beobachtung.';
+        'Annahme bleibt die Verweildauer der monatlichen Abos – darum drei Szenarien statt einer Zahl. ' +
+        'Wer nach der Gratiszeit zahlt, ist gemessen: goetheanum.tv aus Uscreen, die Wochenschrift aus Zoho.';
     }
     // Die Kündigungen laufen im selben Zug mit, aber mit eigenem Fangnetz: Sie
     // brauchen die Statistik als Bezugsgrösse (Quote je Produkt) und gehören
@@ -2598,7 +2699,7 @@
     Promise.all([ rpc('sommer2026_stats'), rpc('sommer2026_timeline'), rpc('sommer2026_kohorten'), rpc('sommer2026_kanaele'),
                   rpc('sommer2026_attribution'), rpc('sommer2026_massnahmen_public'), rpc('sommer2026_kosten_public'),
                   rpc('sommer2026_multi_liste'), rpc('sommer2026_multi_protokoll'), rpc('sommer2026_links_public'),
-                  kuendP ])
+                  kuendP, rpc('sommer2026_wos_stand').catch(function(){ return null; }) ])
       .then(function(res){
         var stats = res[0] || [], timeline = res[1] || [], kohorten = res[2] || [], kanaele = res[3] || [];
         var attribution = res[4] || [], massnahmen = res[5] || [], kostenPosten = res[6] || [];
@@ -2606,6 +2707,9 @@
         var links = res[9] || [];
         var total = stats.reduce(function(s, r){ return s + Number(r.n); }, 0);
         lastStats = stats;
+        // Vor jeder Rechnung: Der Zoho-Stand setzt die Wochenschrift-Quote.
+        wosStand = wosAggregat(res[11]);
+        wosBasis = stats.reduce(function(s, r){ return r.produkt === 'wos' ? s + Number(r.n) : s; }, 0);
         var revenue = projectRevenue(stats);
         // 1 Stand · 2 Gebiete · 3 Züge · 4 Belege – in dieser Reihenfolge gelesen.
         renderStand(total, timeline);
@@ -2623,6 +2727,7 @@
         } else {
           renderKuendigungen(res[10] || [], stats);
         }
+        renderWos();
         renderCohort(kohorten, revenue, stats);
         // Schwesterseiten (element-gewächtert, hier ohne Wirkung).
         renderKosten(total, revenue, kostenPosten);
