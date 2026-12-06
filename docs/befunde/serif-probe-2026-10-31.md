@@ -266,3 +266,27 @@ nur als alternate.›
   580, Stamm etwa 107). Die Quelle hat nur einen Master; Weg: Fett-Master
   aus dem Bold der Sans Pro plus Serifen der Beta, oder Konturversatz mit
   eigener Plattenstärke. Probe zuerst als Bild, dann Entscheid.
+
+## Etappe S2: Probe kräftig (6. 12. 2026)
+
+Zwei Wege, beide auf Stamm 107 (n), nur A–Z a–z umgebaut, gebaut mit
+`tools/goetheanum-fontfix/probe_serif_kraeftig.py` (zwei Läufe bytegleich).
+Bild: [serif-kraeftig-probe-2026-12-06.png](serif-kraeftig-probe-2026-12-06.png).
+
+| | Beta | Weg A | Weg B | Deutlich |
+|---|--:|--:|--:|--:|
+| Stamm n | 82 | 107 | 107 | 107 |
+| Rundung o | 86 | 111 | 109 | 102 |
+| Breite n | 609 | 634 | 615 | 512 |
+
+- **Weg A, Konturversatz:** Beta waagrecht um 12,5 nach beiden Seiten
+  erweitert, senkrecht um 4 (Platte 52 → 60). Querstriche und Haarstriche
+  bleiben fein, die Serif behält ihr Gesicht; läuft um 25 Einheiten je
+  Zeichen breiter. Ganz automatisch, auch für Akzente und Kursive.
+- **Weg B, Fett-Master:** Titillium Sans Pro zwischen Regular und Bold
+  gemischt (t = 0,534), Serifen der Beta an die Stämme gesetzt. Wirkt wie
+  eine Sans mit Füssen, gleichmässiger, weniger Serif-Charakter. An
+  schrägen Stämmen (A K M N V W X Y Z k v w x y z) trifft die Übertragung
+  nicht; dort müssten die Serifen gezeichnet werden.
+- Empfehlung: **Weg A**. Offen: Entscheid des Inhabers, dann Bau (Regular-
+  und Kursiv-Gewicht, alle Zeichen, ZIP, Probe-Seite).
