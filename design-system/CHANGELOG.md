@@ -34,6 +34,18 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
   das System über das freie Plugin „Tokens Studio for Figma" importieren
   wollen – ohne Figma-API, ohne Zugriff auf unsere Konten.
 
+## 6. Dezember 2026 — Serif-Kursive für abgesetzte Zitate und Motti (1.34.0)
+
+**Was.** `tokens.css`: «Goetheanum Serif Kursiv» (Serif Beta 0.4, Italic 400
+und Deutlich Italic 580) als eigene Familie, Token `--font-zitat`.
+`base.css`: `.zitat-serif` (Lede-Grösse, Regular) und `.motto-serif` (h1,
+Deutlich), je `<figure><blockquote><p>` mit `<figcaption>` in der
+Lese-Grotesk. S01 ergänzt. **Warum.** Entscheid des Inhabers 6. 12. (‹Ich
+würde gern die Kursive Serif einbauen in den Hausschriftenkanon. Alles andere
+scheint mir noch nicht brauchbar.›, Rolle 1). **Wirkung.** Zitate im
+Fliesstext bleiben Leise, Werktitel bleiben `<cite>` in der Goetheanum
+Kursiv; die aufrechten Schnitte der Beta bleiben ausserhalb des Kanons.
+
 ## 6. Dezember 2026 — Serif Beta 0.4: Deutlich (Ergänzung, Version des Systems unverändert)
 
 **Was.** Serif Beta im Schnitt Deutlich (580), aufrecht und kursiv, durch

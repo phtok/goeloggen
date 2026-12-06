@@ -337,6 +337,18 @@ strong,b,em,i{font-style:normal;font-weight:var(--w-strong)}
 /* Kursiv nur für Werktitel im Fliesstext (S01): <cite> in der Goetheanum Kursiv. */
 cite{font-style:italic}
 
+/* Abgesetztes Zitat und Motto (S01): Goetheanum Serif Kursiv, eigener Block,
+   eigene Strukturebene (G01) – nie im Fliesstext. Quelle in der Lese-Grotesk.
+   <figure class="zitat-serif"><blockquote><p>…</p></blockquote>
+   <figcaption>Name, Werk</figcaption></figure>; .motto-serif für grosse Motti. */
+.zitat-serif,.motto-serif{margin:var(--s7) 0;max-width:var(--measure)}
+.zitat-serif blockquote,.motto-serif blockquote{margin:0;padding:0}
+.zitat-serif p,.motto-serif p{font-family:var(--font-zitat);font-style:italic;font-synthesis:none;
+  font-weight:400;font-size:var(--t-lede);line-height:1.45;margin:0;text-wrap:balance;hyphens:manual}
+.motto-serif p{font-weight:580;font-size:var(--t-h1);line-height:var(--lh-tight)}
+.zitat-serif figcaption,.motto-serif figcaption{font-family:var(--font-text);font-size:var(--t-small);
+  color:var(--muted);margin-top:var(--s3)}
+
 /* Hausanführung: ‹…› automatisch über <q> (G16). */
 q{quotes:'\2039' '\203A' '\2039' '\203A'}
 

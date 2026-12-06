@@ -60,6 +60,21 @@
   font-weight:440; font-style:italic; font-display:swap;
   ascent-override:75%; descent-override:25%; line-gap-override:0%;
 }
+/* --- Zitat: Goetheanum Serif Kursiv (Serif Beta 0.4, nur kursiv) ------------ */
+/* Nur für abgesetzte Zitate und Motti (S01, Entscheid 6. 12. 2026): Regular
+   in Lede-Grösse, Deutlich für grosse Motti. Lädt erst, wenn ein Zitat-Block
+   auf der Seite steht. Die aufrechten Schnitte der Beta sind nicht im Kanon. */
+@font-face{
+  font-family:"Goetheanum Serif Kursiv";
+  src:url("../assets/fonts/proben/goetheanum-serif-beta/GoetheanumSerifBeta-Italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+}
+@font-face{
+  font-family:"Goetheanum Serif Kursiv";
+  src:url("../assets/fonts/proben/goetheanum-serif-beta/GoetheanumSerifBeta-DeutlichItalic.woff2") format("woff2");
+  font-weight:580; font-style:italic; font-display:swap;
+}
+
 /* --- Lesetext: Source Sans 3 (selbst gehostet, OFL) ------------------------ */
 /* B4: size-adjust:103% (500/486) gleicht die x-Höhe an Goetheanum an – gleiche px
    ergeben gleiche wahrgenommene Grösse, und der Fallback springt beim Laden nicht. */
@@ -174,6 +189,7 @@
 
   /* --- Schrift-Familien --------------------------------------------------- */
   --font-display:"Goetheanum","Helvetica Neue",Arial,sans-serif; /* Titel, Chrome */
+  --font-zitat:"Goetheanum Serif Kursiv","Goetheanum",Georgia,serif; /* abgesetzte Zitate, Motti (S01) */
   --font-text:"Source Sans 3","Goetheanum Arabisch","Helvetica Neue",Arial,sans-serif; /* Lesetext, klein/lang */
   --font:var(--font-display);  /* Standard = Hausschrift (die Stimme bleibt Goetheanum). Source NUR für Langtext via .prose */
   --font-system:"Helvetica Neue",Arial,sans-serif;
