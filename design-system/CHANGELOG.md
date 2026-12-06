@@ -109,15 +109,14 @@ Zitate, Fremdwörter, Lede oder Titel. `base.css`: `cite{font-style:italic}`.
 `docs/befunde/kursive-probe-e1-2026-10-31.md`). **Wirkung.** `<cite>` steht
 überall in der echten Kursive; sonst ändert sich nichts.
 
-## 26. November 2026 — Pfeile Fassung 2.96 (Schrift, Version des Systems unverändert)
+## 6. Dezember 2026 — Pfeile zurück auf die alten Formen (Schrift, Version des Systems unverändert)
 
-**Was.** Pfeile nach Entwurf 5 (Arme 48°, flache Spitze, Verlauf mit der
-Fette) in der ‹Goetheanum Pfeile› (dünn = Flüstern, fett = Laut, gebogene neu
-auch fett) und in der Textschrift; dort neu `↱ ⬎ ↲ ⬑ ↰ ⬏ ↳ ⬐`. **Warum.**
-Entscheid des Inhabers 26. 11. (‹ns em›). **Wirkung.** Gleiche Dateinamen;
-https://werkzeuge.goetheanum.ch/schriften.html auf 2.96, Beipackzettel S. 2
-und 5 nachgezogen. Befund `docs/befunde/pfeile-schrift-entwurf-2026-11-25.md`
-§ Bau 2.96.
+**Was.** Fassung 2.96 der Pfeile (#792) zurückgenommen: ‹Goetheanum Pfeile›,
+Textschrift, Variable, Webfonts, Paket und Beipackzettel wieder im Stand 2.95;
+die acht gebogenen Pfeile in der Textschrift entfallen mit. **Warum.**
+Inhaber 6. 12.: ‹Alte Pfeilformen!› – der weiche Bogen und die feinen Spitzen
+der Originale gingen verloren. **Wirkung.** Gleiche Dateinamen; Entwurf 5
+bleibt als Befund und Bauskript (`pfeilform.py`) im Verlauf.
 
 ## 26. November 2026 — Goetheanum Kursiv (Fassung 2.95; Schrift, Version des Systems unverändert)
 
