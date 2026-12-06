@@ -334,6 +334,9 @@ body{hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty;orphans:2;widows:2}
    Unterstreichen/Versalien als Hervorhebung gibt es bewusst NICHT (G05). */
 strong,b,em,i{font-style:normal;font-weight:var(--w-strong)}
 
+/* Kursiv nur für Werktitel im Fliesstext (S01): <cite> in der Goetheanum Kursiv. */
+cite{font-style:italic}
+
 /* Hausanführung: ‹…› automatisch über <q> (G16). */
 q{quotes:'\2039' '\203A' '\2039' '\203A'}
 

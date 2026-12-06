@@ -340,7 +340,7 @@ Pro führt dieselben Formen als ss03–ss06), Kapitälchen und Mediävalziffern
 Fuss erbt es (Unterschied nur am Fuss rechts). Nachziehen, falls es im Satz
 auffällt.
 
-### Vorschlag S01 neu (dem Inhaber vorgelegt, nicht eingesetzt)
+### Vorschlag S01 neu (eingesetzt 6. 12. 2026, Inhaber: ‹em›)
 
 Heute: ‹Keine echte Kursive; mehrere Ziffernsätze …›. Vorschlag:
 
