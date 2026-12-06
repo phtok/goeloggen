@@ -21,6 +21,10 @@
     src:url("assets/fonts/proben/goetheanum-serif-beta/GoetheanumSerifBeta-Regular.woff2") format("woff2")}
   @font-face{font-family:"Goetheanum Serif Beta";font-weight:400;font-style:italic;font-display:swap;
     src:url("assets/fonts/proben/goetheanum-serif-beta/GoetheanumSerifBeta-Italic.woff2") format("woff2")}
+  @font-face{font-family:"Goetheanum Serif Beta";font-weight:580;font-style:normal;font-display:swap;
+    src:url("assets/fonts/proben/goetheanum-serif-beta/GoetheanumSerifBeta-Deutlich.woff2") format("woff2")}
+  @font-face{font-family:"Goetheanum Serif Beta";font-weight:580;font-style:italic;font-display:swap;
+    src:url("assets/fonts/proben/goetheanum-serif-beta/GoetheanumSerifBeta-DeutlichItalic.woff2") format("woff2")}
 
   .hero{padding-block:clamp(40px,7vw,72px) var(--s6)}
   .hero h1{font-family:var(--font);font-weight:var(--w-deutlich);font-size:clamp(30px,5.2vw,52px);max-width:18ch;text-wrap:balance}
@@ -36,8 +40,9 @@
   .paar > div{min-width:0;border-top:1px solid var(--line);padding-top:var(--s4)}
   .wer{font-family:var(--font-text);font-size:var(--t-small);font-weight:600;color:var(--muted);margin:0 0 var(--s4)}
 
-  /* Die Beta: nur ein Gewicht. Kein synthetisches Fett, keine falsche Kursive. */
+  /* Die Beta: Regular und Deutlich. Kein synthetisches Fett, keine falsche Kursive. */
   .s{font-family:"Goetheanum Serif Beta",var(--font-display);font-weight:400;font-synthesis:none}
+  .s.dt{font-weight:580}
   .s1{font-feature-settings:"ss01"}
   .h{font-family:var(--font-display)}
   .src{font-family:var(--font-text)}
@@ -99,7 +104,7 @@
   <section class="hero">
     <span class="kicker">Treibhaus · Schriften</span>
     <h1>Goetheanum Serif Beta</h1>
-    <p class="lede">Eine Serif für Titel und grosse Grade, neben der Hausschrift. Ein&nbsp;Gewicht, aufrecht und kursiv, mit Akzenten und Kerning.</p>
+    <p class="lede">Eine Serif für Titel und grosse Grade, neben der Hausschrift. Regular und Deutlich, je&nbsp;aufrecht und kursiv, mit Akzenten und Kerning.</p>
     <p><a class="btn" href="assets/fonts/proben/goetheanum-serif-beta/Goetheanum-Serif-Beta.zip" download>Serif Beta herunterladen</a></p>
   </section>
 
@@ -124,6 +129,8 @@
       <div><p class="wer">Hausschrift Deutlich</p><p class="h gross">Faust in&nbsp;der Grossen Bühne</p></div>
       <div><p class="wer">Serif Beta</p><p class="s gross">«Yerma» – Teatro, Poesía y&nbsp;Música</p></div>
       <div><p class="wer">Serif Beta kursiv</p><p class="s gross" style="font-style:italic">Dvořák, Fauré, Janáček</p></div>
+      <div><p class="wer">Serif Beta Deutlich</p><p class="s dt gross">Faust in&nbsp;der Grossen Bühne</p></div>
+      <div><p class="wer">Serif Beta Deutlich kursiv</p><p class="s dt gross" style="font-style:italic">Dvořák, Fauré, Janáček</p></div>
     </div>
   </section>
 
@@ -345,6 +352,7 @@
     <p>Grau gesetzt, was fehlt und hier aus&nbsp;der Hausschrift einspringt.</p>
     <p class="s zeichen">ABCDEFGHIJKLMNOPQRSTUVWXYZ ÄÖÜẞ abcdefghijklmnopqrstuvwxyz äöüß 0123456789 .,:;!?¡¿ «»‹›„“‚‘’ –—…()[]{}/\*#_ &amp;%‰€$£§¶@©®+=×÷±°·•†</p>
     <p class="s zeichen">ÀÁÂÃÅÇÈÉÊÌÍÎÑÒÓÔÕÙÚÛÝ àáâãåçèéêìíîñòóôõùúûý ĀĂĄĆČĎĒĖĘĚĞĮİŃŇŌŐŘŚŞŠŢŪŮŰŲŹŻŽȘȚ āăąćčēėęěğįńňōőřśşšūůűųźżžșț</p>
+    <p class="s dt zeichen">ABCDEFGHIJKLMNOPQRSTUVWXYZ ÄÖÜẞ abcdefghijklmnopqrstuvwxyz äöüß 0123456789 &amp;%€@ ÀÉÎÑÕÇ àéîñõç čřőąș</p>
     <p class="s zeichen fehlt">ŁłØøÆæŒœĐđďľť ½ Ελληνικά Кириллица</p>
   </section>
 </main>

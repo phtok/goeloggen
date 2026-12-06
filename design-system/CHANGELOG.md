@@ -34,6 +34,13 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
   das System über das freie Plugin „Tokens Studio for Figma" importieren
   wollen – ohne Figma-API, ohne Zugriff auf unsere Konten.
 
+## 6. Dezember 2026 — Serif Beta 0.4: Deutlich (Ergänzung, Version des Systems unverändert)
+
+**Was.** Serif Beta im Schnitt Deutlich (580), aufrecht und kursiv, durch
+waagrechten Konturversatz aus der Regular (Stamm 82 → 107). **Warum.**
+Inhaber 6. 12. (‹A› auf die Probe in #807). **Wirkung.** Kein Token; ZIP
+und Probe-Seite tragen vier Schnitte. `docs/befunde/serif-probe-2026-10-31.md`.
+
 ## 1. Dezember 2026 — Goetheanum Arabisch im Fundament (1.33.0)
 
 **Was.** `tokens.css`: Goetheanum Arabisch variabel

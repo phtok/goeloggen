@@ -290,3 +290,18 @@ Bild: [serif-kraeftig-probe-2026-12-06.png](serif-kraeftig-probe-2026-12-06.png)
   nicht; dort müssten die Serifen gezeichnet werden.
 - Empfehlung: **Weg A**. Offen: Entscheid des Inhabers, dann Bau (Regular-
   und Kursiv-Gewicht, alle Zeichen, ZIP, Probe-Seite).
+
+## Entscheid des Inhabers (6. 12. 2026) und Fassung 0.4
+
+‹A›: Weg A, Konturversatz. Gebaut als Schnitt **Deutlich** (580), aufrecht
+und kursiv, im selben Lauf wie Regular und Italic
+(`build_serif_beta.py PFAD/titillium_pro`, zwei Läufe bytegleich):
+
+- Alle Glyphen der Regular und Italic, waagrecht ±12,5, senkrecht ±4.
+  Vorschub +25, Marken bleiben ohne Vorschub; die Anker der
+  mark-Positionierung rücken um 12,5 mit, Kerning unverändert.
+- Namen: Familie «Goetheanum Serif Beta Deutlich» (Office), typografisch
+  «Goetheanum Serif Beta» / «Deutlich», `usWeightClass` 580.
+- Im ZIP (vier OTF) und auf https://werkzeuge.goetheanum.ch/schrift-serif-probe.html.
+- Grenze: x-Höhe und Versalhöhe wachsen um 4, die Grundlinie sinkt um 4
+  (senkrechter Versatz symmetrisch); bei Titelgraden nicht sichtbar.
