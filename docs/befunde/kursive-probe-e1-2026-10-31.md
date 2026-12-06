@@ -350,3 +350,9 @@ Heute: ‹Keine echte Kursive; mehrere Ziffernsätze …›. Vorschlag:
 
 Mit S01 ginge in `base.css` `cite{font-style:italic}` (heute Browser-Vorgabe)
 und in `typo-regeln.yaml` dieselbe Fassung.
+
+## Abnahme (6. 12. 2026)
+
+Inhaber: ‹Ja› zum Probeblatt https://werkzeuge.goetheanum.ch/kursive-probe.html
+(breit 1280 und schmal 375 gezeigt). Goetheanum Kursiv 2.95 abgenommen; S01
+neu gefasst (#806).
