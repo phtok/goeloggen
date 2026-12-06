@@ -496,12 +496,90 @@ def build(style):
     print(otf, len(neworder), "Glyphen", len(cmap), "Zeichen")
 
 
+# ---------------------------------------------------------------------------
+# Fassung 0.4: Deutlich (Etappe S2). Entscheid des Inhabers 6. 12. 2026 für
+# Weg A der Probe (probe_serif_kraeftig.py, docs/befunde/serif-probe-2026-10-31.md):
+# Konturversatz. Jede Kontur waagrecht um DX nach beiden Seiten erweitert
+# (Minkowski-Summe mit einer Strecke, als Vereinigung verschobener Kopien),
+# senkrecht nur um DY. Stamm n 82 → 107 (wie Hausschrift Deutlich), Platten
+# der Serifen 52 → 60: eigene Plattenstärke statt gleichmässig fett.
+# Jede Glyphe wird um DX breiter (Vorschub + 2·DX), Marken bleiben ohne
+# Vorschub; Anker der mark-Positionierung rücken mit (+DX), Kerning bleibt.
+# ---------------------------------------------------------------------------
+DX = 12.5
+DY = 4
+STEPS = 6
+WEIGHT = 580
+
+
+def deutlich(sub):
+    src = os.path.join(OUT, f"GoetheanumSerifBeta-{sub}.otf")
+    f = TTFont(src, recalcTimestamp=False)
+    italic = sub == "Italic"
+    gs = f.getGlyphSet()
+    cff = f["CFF "].cff
+    top = cff.topDictIndex[0]
+    priv = top.Private
+    pens = {}
+    for g in f.getGlyphOrder():
+        p = path_of(gs, g)
+        adv = gs[g].width
+        if list(p.contours):
+            out = pathops.Path()
+            for i in range(STEPS + 1):
+                dx = 2 * DX * i / STEPS
+                for dy in (-DY, DY):
+                    out = op(out, path_of(gs, g, (1, 0, 0, 1, dx, dy)), pathops.PathOp.UNION)
+            if adv: adv = adv + 2 * DX
+            rec = rec_of_path(out)
+        else:
+            rec = RecordingPen()
+        adv = int(round(adv))
+        pen = T2CharStringPen(adv, None); rec.replay(pen)
+        pens[g] = (pen, adv, rec)
+    priv.nominalWidthX = 0; priv.defaultWidthX = 0
+    if hasattr(priv, "Subrs"): del priv.Subrs
+    if hasattr(priv, "StdVW"): priv.StdVW = 107
+    for g, (pen, adv, rec) in pens.items():
+        top.CharStrings[g] = pen.getCharString(private=priv, globalSubrs=cff.GlobalSubrs)
+        b = bounds(rec)
+        f["hmtx"][g] = (adv, int(round(b[0])) if b else 0)
+    for lk in f["GPOS"].table.LookupList.Lookup:
+        for st in lk.SubTable:
+            if st.LookupType == 4:
+                for r in st.BaseArray.BaseRecord:
+                    for a in r.BaseAnchor:
+                        if a: a.XCoordinate = int(round(a.XCoordinate + DX))
+                for r in st.MarkArray.MarkRecord:
+                    r.MarkAnchor.XCoordinate = int(round(r.MarkAnchor.XCoordinate + DX))
+    fam = "Goetheanum Serif Beta"
+    style = "Deutlich Italic" if italic else "Deutlich"
+    ps = "GoetheanumSerifBeta-Deutlich" + ("Italic" if italic else "")
+    cff.fontNames = [ps]
+    top.FullName = f"{fam} {style}"; top.Weight = "Deutlich"
+    name = f["name"]
+    for rec in list(name.names):
+        if rec.nameID in (1, 2, 3, 4, 6, 16, 17): name.removeNames(nameID=rec.nameID)
+    for nid, val in ((1, f"{fam} Deutlich"), (2, "Italic" if italic else "Regular"),
+                     (3, f"{VERSION};GOET;{ps}"), (4, f"{fam} {style}"), (6, ps),
+                     (16, fam), (17, style)):
+        name.setName(val, nid, 3, 1, 0x409)
+    f["OS/2"].usWeightClass = WEIGHT
+    f["OS/2"].fsSelection = (0x01 if italic else 0x40) | 0x80
+    f["head"].created = f["head"].modified = STAMP
+    otf = os.path.join(OUT, f"{ps}.otf")
+    f.save(otf)
+    f2 = TTFont(otf); f2.flavor = "woff2"; f2.save(os.path.join(OUT, f"{ps}.woff2"))
+    print(otf)
+
+
 def pack():
     """ZIP zum Download, bytegleich (feste Zeitstempel, feste Reihenfolge)."""
     import zipfile
     zp = os.path.join(OUT, "Goetheanum-Serif-Beta.zip")
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
-        for n in ("GoetheanumSerifBeta-Regular.otf", "GoetheanumSerifBeta-Italic.otf", "OFL.txt", "README.md"):
+        for n in ("GoetheanumSerifBeta-Regular.otf", "GoetheanumSerifBeta-Italic.otf",
+                  "GoetheanumSerifBeta-Deutlich.otf", "GoetheanumSerifBeta-DeutlichItalic.otf", "OFL.txt", "README.md"):
             zi = zipfile.ZipInfo("Goetheanum-Serif-Beta/" + n, date_time=(2026, 11, 25, 0, 0, 0))
             zi.compress_type = zipfile.ZIP_DEFLATED; zi.external_attr = 0o644 << 16
             z.writestr(zi, open(os.path.join(OUT, n), "rb").read())
@@ -511,7 +589,10 @@ def pack():
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1:
-        PRO = sys.argv[1]; VERSION = "0.3"
+        PRO = sys.argv[1]; VERSION = "0.4"
     for s in ("Regular", "RegularItalic"):
         build(s)
+    if PRO:
+        for s in ("Regular", "Italic"):
+            deutlich(s)
     pack()
