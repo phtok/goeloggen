@@ -1,0 +1,306 @@
+<!doctype html>
+<!-- =============================================================================
+     Bühne · neue Startseite (Entwurf)
+     -----------------------------------------------------------------------------
+     Laborseite (Treibhaus, Beet Farbe). Auftrag 6. Dezember 2026: eine Startseite
+     für goetheanum-buehne.ch in der Vierer-Palette, die aus dem Bühnengold
+     gerechnet ist (Farbton + 137,5°; Sättigung × 0,382 bei Helligkeit 81 %;
+     davon Helligkeit × 0,382).
+       Basis    --bereich-buehne  Bühnengold  Linie, Ziffer, Marke
+       Akzent   --b-petrol        Petrol      die eine Handlung (Karten), Marke ‹heute›
+       Hell     --b-sand          Sand        Fläche mit dunklem Text
+       Kontrast --b-umbra         Umbra       Fläche mit Weiss, Text auf Sand
+     Die drei neuen Töne sind seiteneigene Proben und noch keine Tokens (Aufnahme
+     erst nach Entscheid). Sand und Umbra sind feste Töne: Bänder in diesen Farben
+     bleiben in Hell und Dunkel gleich, der Rest kippt aus den Tokens (B05).
+     Inhalte und Bilder: goetheanum-buehne.ch, Stand 6. Dezember 2026. Die Bilder
+     und die Wortmarke sind von dort eingebunden, nicht ins Repo kopiert.
+     Laborseite: darf herleiten und vergleichen (CLAUDE.md, Ausnahme für Labor).
+     ============================================================================= -->
+<html lang="de-CH">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Bühne · neue Startseite · Goetheanum</title>
+<meta name="description" content="Entwurf einer neuen Startseite für die Goetheanum-Bühne in vier Tönen: Bühnengold, Petrol, Sand und Umbra." />
+<link rel="icon" type="image/svg+xml" href="assets/favicons/kreis-blau/favicon.svg" />
+<link rel="stylesheet" href="design-system/tokens.css" />
+<link rel="stylesheet" href="design-system/base.css" />
+<link rel="stylesheet" href="design-system/nav.css" />
+<style>
+  /* Nur Seitenlayout. Schrift, Abstände, Hell/Dunkel aus tokens.css/base.css. */
+  :root{
+    --b-gold:var(--bereich-buehne);
+    --b-petrol:#509696; /* # ds-ok Probe, Akzent */
+    --b-sand:#cfc4aa;   /* # ds-ok Probe, Hell */
+    --b-umbra:#4f4b41;  /* # ds-ok Probe, Kontrast */
+  }
+  .artkopf{padding-block:clamp(28px,5vw,48px) var(--s6)}
+  .artkopf h1{max-width:20ch;text-wrap:balance}
+  .artkopf .byline{margin-top:var(--s3)}
+  .toene{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);max-width:520px}
+  .toene i{display:block;height:44px;border-radius:var(--r-control)}
+  .toene span{display:block;margin-top:var(--s1);font-family:var(--font-text);font-size:var(--t-micro);color:var(--muted);line-height:1.3}
+  .toene b{display:block;color:var(--ink);font-weight:600}
+
+  /* --- Der Entwurf: volle Breite, eigener Rahmen -------------------------------- */
+  .blatt{margin-block:var(--s6) var(--s8);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--paper)}
+  .b-in{max-width:var(--maxw);margin:0 auto;padding-inline:clamp(20px,5vw,56px)}
+  .blatt a{color:inherit;text-decoration:none}
+  .blatt h2,.blatt h3,.blatt p,.blatt span{hyphens:manual}
+  .blatt img{height:auto;max-width:100%}
+
+  /* Vorhang: Umbra trägt Weiss */
+  .b-vorhang{background:var(--b-umbra);color:var(--on-accent)}
+  .b-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s6);padding-block:var(--s4);border-bottom:3px solid var(--b-gold)}
+  .b-marke{display:inline-flex;align-items:center;min-height:var(--tap)}
+  .b-marke img{display:block;height:44px;width:auto}
+  .b-nav{display:flex;flex-wrap:wrap;gap:0 var(--s5);font-family:var(--font-display);font-size:var(--t-small);font-weight:var(--w-klar)}
+  .b-nav a{display:inline-flex;align-items:center;min-height:var(--tap)}
+  .b-nav a:hover,.b-nav a:focus-visible{color:var(--b-sand)}
+  .b-heute{padding-block:clamp(28px,6vw,80px) clamp(36px,7vw,88px);display:grid;gap:var(--s6)}
+  .b-heute figure{margin:0;order:-1}
+  .blatt .b-heute figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+  @media(min-width:820px){
+    .b-heute{grid-template-columns:minmax(0,1fr) minmax(0,24rem);align-items:end;gap:var(--s8)}
+    .b-heute figure{order:0}
+  }
+  .b-wann{display:flex;align-items:center;gap:var(--s3);font-family:var(--font-display);font-size:var(--t-small);font-weight:var(--w-deutlich);color:var(--b-sand)}
+  .b-wann::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--b-petrol);flex:none}
+  .b-heute h2{margin-top:var(--s4);font-family:var(--font-display);font-weight:var(--w-laut);font-size:clamp(2.6rem,1.2rem + 7.4vw,6.5rem);line-height:.98;letter-spacing:-.01em;max-width:11ch;text-wrap:balance;color:var(--on-accent)}
+  .b-heute .b-was{margin-top:var(--s5);font-family:var(--font-display);font-size:var(--t-lede);font-weight:var(--w-klar);line-height:var(--lh-min);color:var(--b-sand);max-width:40ch}
+  .b-tun{margin-top:var(--s7);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) var(--s6)}
+  .blatt .b-karten{display:inline-flex;align-items:center;min-height:56px;padding:0 var(--s7);border-radius:var(--r-pill);background:var(--b-petrol);color:var(--on-accent);font-family:var(--font-display);font-weight:var(--w-deutlich);font-size:1.5rem;line-height:1}
+  .b-karten:hover,.b-karten:focus-visible{filter:brightness(1.1)}
+  .b-weiter{display:inline-flex;align-items:center;min-height:var(--tap);font-family:var(--font-display);font-size:var(--t-body);font-weight:var(--w-klar);border-bottom:2px solid var(--b-gold)}
+
+  /* Spielplan: Papier, Ziffern in Gold */
+  .b-plan{padding-block:clamp(36px,6vw,72px)}
+  .b-titel{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s6);margin-bottom:var(--s5)}
+  .b-titel h2{font-family:var(--font-display);font-weight:var(--w-deutlich);font-size:var(--t-h1);line-height:var(--lh-tight)}
+  .b-titel p{font-family:var(--font-text);font-size:var(--t-small);color:var(--muted)}
+  .b-reihe{list-style:none;margin:0;padding:0;border-top:2px solid var(--b-gold)}
+  .b-reihe li{display:grid;grid-template-columns:minmax(3.4rem,auto) minmax(0,1fr) 72px;gap:var(--s1) var(--s4);padding-block:var(--s5);border-bottom:1px solid var(--line)}
+  .b-reihe li > *{grid-column:2}
+  .b-reihe .b-bild{grid-column:3;grid-row:1 / span 3;width:72px;height:72px;object-fit:cover;display:block;align-self:start}
+  .b-reihe .b-tag{grid-column:1;grid-row:1 / span 3}
+  .b-tag{font-family:var(--font-display);font-weight:var(--w-laut);font-size:clamp(2.2rem,1.6rem + 2.4vw,3.2rem);line-height:.9;color:var(--b-gold);font-variant-numeric:tabular-nums;text-align:right}
+  .b-meta{font-family:var(--font-text);font-size:var(--t-small);color:var(--muted);line-height:1.4}
+  .b-reihe h3{font-family:var(--font-display);font-weight:var(--w-deutlich);font-size:var(--t-h3);line-height:1.2;max-width:30ch;text-wrap:balance}
+  .b-fuss{font-family:var(--font-text);font-size:var(--t-small);line-height:1.4;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s4)}
+  .blatt .b-zug{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--b-petrol)}
+  .b-alle{margin-top:var(--s6)}
+  .blatt .b-alle a{display:inline-flex;align-items:center;min-height:var(--tap);font-family:var(--font-display);font-size:var(--t-body);font-weight:var(--w-deutlich);color:var(--ink);border-bottom:2px solid var(--b-gold)}
+  @media(min-width:820px){
+    .b-reihe li{grid-template-columns:4.5rem 96px 11rem minmax(0,1fr) minmax(0,13rem);align-items:center;column-gap:var(--s6)}
+    .b-reihe li > *,.b-reihe .b-tag,.b-reihe .b-bild{grid-column:auto;grid-row:auto}
+    .b-reihe .b-bild{width:96px;height:96px;align-self:center}
+    .b-fuss{justify-content:flex-end;text-align:right}
+  }
+
+  /* Projekte: Sand trägt Umbra */
+  .b-sandband{background:var(--b-sand);color:var(--b-umbra);padding-block:clamp(36px,6vw,72px)}
+  .b-sandband .b-titel h2{color:var(--b-umbra)}
+  .b-drei{display:grid;gap:var(--s6)}
+  @media(min-width:820px){.b-drei{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .b-drei article{border-top:3px solid var(--b-umbra);padding-top:var(--s4)}
+  .blatt .b-drei .b-plakat{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;margin-bottom:var(--s4);background:var(--b-umbra)}
+  .b-drei .b-jahr{font-family:var(--font-text);font-size:var(--t-small);font-weight:600;color:var(--b-umbra)}
+  .b-drei h3{margin-top:var(--s1);font-family:var(--font-display);font-weight:var(--w-laut);font-size:var(--t-h2);line-height:1.1;color:var(--b-umbra);text-wrap:balance}
+  .b-drei p{margin-top:var(--s3);font-family:var(--font-display);font-size:var(--t-body);font-weight:var(--w-klar);line-height:var(--lh-min);color:var(--b-umbra);max-width:30ch}
+  .blatt .b-drei a{display:inline-flex;align-items:center;min-height:var(--tap);margin-top:var(--s2);font-family:var(--font-display);font-weight:var(--w-deutlich);font-size:var(--t-body);color:var(--b-umbra);border-bottom:2px solid var(--b-umbra)}
+
+  /* Ensemble: Papier */
+  .b-ensemble{padding-block:clamp(36px,6vw,72px);display:grid;gap:var(--s6)}
+  .blatt .b-ensemble > img{display:block;width:100%;max-width:22rem;height:auto;aspect-ratio:1;object-fit:cover}
+  @media(min-width:820px){.b-ensemble{grid-template-columns:minmax(0,16rem) minmax(0,1.2fr) minmax(0,1fr);align-items:end;column-gap:var(--s8)}}
+  .b-ensemble h2{font-family:var(--font-display);font-weight:var(--w-laut);font-size:clamp(2rem,1.3rem + 3.4vw,3.6rem);line-height:1;max-width:12ch;text-wrap:balance}
+  .b-ensemble .b-progr{margin-top:var(--s4);font-family:var(--font-display);font-size:var(--t-lede);line-height:var(--lh-min);color:var(--muted);max-width:28ch;text-wrap:balance}
+  .b-wege{list-style:none;margin:0;padding:0;border-top:2px solid var(--b-gold)}
+  .blatt .b-wege a{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:var(--t-body);font-weight:var(--w-deutlich);color:var(--ink)}
+  .b-wege a::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--b-petrol);flex:none}
+
+  /* Fuss: Umbra */
+  .b-ende{background:var(--b-umbra);color:var(--on-accent);padding-block:var(--s8);border-top:3px solid var(--b-gold)}
+  .b-ende .b-in{display:grid;gap:var(--s6)}
+  @media(min-width:820px){.b-ende .b-in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}}
+  .b-ende p,.b-ende li{font-family:var(--font-text);font-size:var(--t-small);line-height:1.6;color:var(--on-accent)}
+  .b-ende ul{list-style:none;margin:0;padding:0}
+  .b-ende li a{display:inline-flex;align-items:center;min-height:var(--tap)}
+  .b-ende a:hover,.b-ende a:focus-visible{color:var(--b-sand)}
+</style>
+</head>
+<body>
+<script src="design-system/nav.js" data-root="./" data-active="buehne-startseite" data-variant="werkzeug"></script>
+
+<main>
+  <div class="wrap artkopf">
+    <span class="kicker">Labor · Bühne</span>
+    <h1>Neue Startseite der Bühne</h1>
+    <p class="byline"><b>Entwurf</b> · 6. Dezember 2026</p>
+    <ul class="toene" data-muster>
+      <li><i style="background:var(--b-gold)"></i><span><b>Basis</b>Bühnengold</span></li>
+      <li><i style="background:var(--b-petrol)"></i><span><b>Akzent</b>Petrol</span></li>
+      <li><i style="background:var(--b-sand)"></i><span><b>Hell</b>Sand</span></li>
+      <li><i style="background:var(--b-umbra)"></i><span><b>Kontrast</b>Umbra</span></li>
+    </ul>
+  </div>
+
+  <div class="wrap">
+  <div class="blatt">
+
+    <div class="b-vorhang">
+      <div class="b-in">
+        <div class="b-kopf">
+          <a class="b-marke" href="https://www.goetheanum-buehne.ch/"><img src="https://www.goetheanum-buehne.ch/fileadmin/_resources/buehne/header_weiss.svg" alt="Goetheanum Bühne" /></a>
+          <nav class="b-nav" aria-label="Bühne">
+            <a href="https://www.goetheanum-buehne.ch/spielplan">Spielplan</a>
+            <a href="https://www.goetheanum-buehne.ch/programme">Eurythmie</a>
+            <a href="#projekte">Projekte</a>
+            <a href="#haus">Haus</a>
+          </nav>
+        </div>
+        <section class="b-heute" aria-labelledby="heute-titel">
+          <div>
+          <p class="b-wann">Heute, Sonntag, 6.&nbsp;Dezember</p>
+          <h2 id="heute-titel">Die Gänsemagd</h2>
+          <p class="b-was">Figurenspiel nach den Brüdern Grimm<br />15&nbsp;Uhr · Terrassensaal</p>
+          <div class="b-tun">
+            <a class="b-karten" href="https://tickets.goetheanum.ch/6DGM-1/">Karten</a>
+            <a class="b-weiter" href="https://www.goetheanum-buehne.ch/spielplan">Ganzer Spielplan</a>
+          </div>
+          </div>
+          <figure><img src="https://www.goetheanum-buehne.ch/fileadmin/_processed_/2/9/csm_Die_Gaensemagd_28-02-27_7c993ac104.jpg" alt="Figuren aus der Gänsemagd: das Pferd, die Magd und zwei Gänse" width="350" height="350" /></figure>
+        </section>
+      </div>
+    </div>
+
+    <section class="b-plan" aria-labelledby="plan-titel">
+      <div class="b-in">
+        <div class="b-titel">
+          <h2 id="plan-titel">Dezember</h2>
+          <p>Die nächsten sechs Abende und Nachmittage</p>
+        </div>
+        <ul class="b-reihe">
+          <li>
+            <span class="b-tag">11</span>
+            <img class="b-bild" src="https://www.goetheanum-buehne.ch/fileadmin/buehne/platzhalter/platzhalter_3.jpg" alt="" width="350" height="350" loading="lazy" />
+            <span class="b-meta">Freitag · 17&nbsp;Uhr<br />Grundsteinsaal</span>
+            <h3>Max Schuurman – sein Leben und musikalisches Wirken</h3>
+            <span class="b-fuss">Eurythmie und Streichquartett · Eintritt frei, Kollekte</span>
+          </li>
+          <li>
+            <span class="b-tag">12</span>
+            <img class="b-bild" src="https://www.goetheanum-buehne.ch/fileadmin/_processed_/4/8/csm_web_Foto_FrancoisCroissant_Kazakov_a12a709eac.jpg" alt="" width="350" height="350" loading="lazy" />
+            <span class="b-meta">Samstag · 19&nbsp;Uhr<br />Grosser&nbsp;Saal</span>
+            <h3>Das Wohltemperierte Klavier, Band&nbsp;1</h3>
+            <span class="b-fuss">Bachtage · Hristo Kazakov, Klavier <a class="b-zug" href="https://tickets.goetheanum.ch/6BFT/" aria-label="Karten für Das Wohltemperierte Klavier, Band 1">Karten</a></span>
+          </li>
+          <li>
+            <span class="b-tag">13</span>
+            <img class="b-bild" src="https://www.goetheanum-buehne.ch/fileadmin/_processed_/4/8/csm_web_Foto_FrancoisCroissant_Kazakov_a12a709eac.jpg" alt="" width="350" height="350" loading="lazy" />
+            <span class="b-meta">Sonntag · 16.30&nbsp;Uhr<br />Grosser&nbsp;Saal</span>
+            <h3>Das Wohltemperierte Klavier, Band&nbsp;2</h3>
+            <span class="b-fuss">Bachtage · Hristo Kazakov, Klavier <a class="b-zug" href="https://tickets.goetheanum.ch/6BFT/" aria-label="Karten für Das Wohltemperierte Klavier, Band 2">Karten</a></span>
+          </li>
+          <li>
+            <span class="b-tag">15</span>
+            <img class="b-bild" src="https://www.goetheanum-buehne.ch/fileadmin/buehne/platzhalter/platzhalter_1.jpg" alt="" width="350" height="350" loading="lazy" />
+            <span class="b-meta">Dienstag · 19.30&nbsp;Uhr<br />Schreinerei, Südsaal</span>
+            <h3>Stern über der Grenze</h3>
+            <span class="b-fuss">Eine Weihnachtsgeschichte von Edzard Schaper · Eintritt frei, Kollekte</span>
+          </li>
+          <li>
+            <span class="b-tag">17</span>
+            <img class="b-bild" src="https://www.goetheanum-buehne.ch/fileadmin/_processed_/a/8/csm_AK_Bild_Leggierissimo_2_3a67582eda.jpg" alt="" width="350" height="350" loading="lazy" />
+            <span class="b-meta">Donnerstag · 20&nbsp;Uhr<br />Rudolf Steiner Halde</span>
+            <h3>Die Weihnachts-Sonate von Botho Sigwart zu Eulenburg</h3>
+            <span class="b-fuss">Archivkonzert · Johannes Greiner, Klavier · Eintritt frei, Kollekte</span>
+          </li>
+          <li>
+            <span class="b-tag">20</span>
+            <img class="b-bild" src="https://www.goetheanum-buehne.ch/fileadmin/_processed_/d/c/csm_WeihnachtsspieleVK_Bild_26_16148c186b.jpg" alt="" width="350" height="350" loading="lazy" />
+            <span class="b-meta">Sonntag · 15.30&nbsp;Uhr<br />Grundsteinsaal</span>
+            <h3>Das Oberuferer Paradeisspiel</h3>
+            <span class="b-fuss">Aufführung</span>
+          </li>
+        </ul>
+        <p class="b-alle"><a href="https://www.goetheanum-buehne.ch/spielplan">Ganzer Spielplan</a></p>
+      </div>
+    </section>
+
+    <section class="b-sandband" id="projekte" aria-labelledby="projekte-titel">
+      <div class="b-in">
+        <div class="b-titel"><h2 id="projekte-titel">Projekte</h2></div>
+        <div class="b-drei">
+          <article>
+            <img class="b-plakat" src="https://www.goetheanum-buehne.ch/fileadmin/_processed_/d/6/csm_Sirene-quer_Faust26-Postkarte_251216ph_Front-A6_d17a73eada.png" alt="" width="435" height="245" loading="lazy" />
+            <span class="b-jahr">Juli 2027</span>
+            <h3>Faust 1 und&nbsp;2</h3>
+            <p>Der ganze Faust im Goetheanum.</p>
+            <a href="https://www.faust.jetzt/">faust.jetzt</a>
+          </article>
+          <article>
+            <span class="b-plakat" aria-hidden="true"></span>
+            <span class="b-jahr">Weihnachten 2027</span>
+            <h3>Die vier Mysteriendramen</h3>
+            <p>Rudolf Steiners Dramen in einer neuen Inszenierung.</p>
+            <a href="https://www.goetheanum-buehne.ch/projekte/die-vier-mysteriendramen-rudolf-steiners">Zum Projekt</a>
+          </article>
+          <article>
+            <img class="b-plakat" src="https://www.goetheanum-buehne.ch/fileadmin/_processed_/4/a/csm_Parsifal-Wagner-Banner-2232x1255px_2027_0495014293.jpg" alt="" width="800" height="450" loading="lazy" />
+            <span class="b-jahr">2027</span>
+            <h3>Wagners Parsifal</h3>
+            <p>Richard Wagners Bühnenweihfestspiel.</p>
+            <a href="https://www.goetheanum-buehne.ch/projekte/wagners-parsifal-2026">Zum Projekt</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="ensemble-titel">
+      <div class="b-in b-ensemble">
+        <img src="https://www.goetheanum-buehne.ch/fileadmin/_processed_/e/7/csm_GEE_Wind_261226_VK_3167eb3faa.jpg" alt="" width="350" height="350" loading="lazy" />
+        <div>
+          <span class="kicker">Im Programm</span>
+          <h2 id="ensemble-titel">Goetheanum-Eurythmie-Ensemble</h2>
+          <p class="b-progr">Vom Wind berührt oder Der verlorene Hut</p>
+        </div>
+        <ul class="b-wege">
+          <li><a href="https://www.goetheanum-buehne.ch/programme">Programme</a></li>
+          <li><a href="https://www.goetheanum-buehne.ch/eurythmie-ensemble/termine">Termine</a></li>
+          <li><a href="https://www.goetheanum-buehne.ch/eurythmie-ensemble/tournee-angebot">Tournee</a></li>
+          <li><a href="https://www.goetheanum-buehne.ch/eurythmie-ensemble/buehnen-fortbildung">Bühnenausbildung</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="b-ende" id="haus">
+      <div class="b-in">
+        <p><b>Goetheanum-Bühne</b><br />Rüttiweg&nbsp;45<br />4143&nbsp;Dornach</p>
+        <ul>
+          <li><a href="https://www.goetheanum-buehne.ch/">Über uns</a></li>
+          <li><a href="https://www.goetheanum-buehne.ch/">Kostümabteilung</a></li>
+          <li><a href="https://www.goetheanum-buehne.ch/buehne-technik">Bühne und Technik</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://goetheanum.ch/">Goetheanum</a></li>
+          <li><a href="http://www.puppentheaterfelicia.ch/">Puppentheater Felicia</a></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+  </div>
+</main>
+
+<footer class="ds-footer">
+  <div class="wrap frow">
+    <span><strong>Goetheanum Grafik</strong></span>
+    <span><a href="design-system/">Design-System</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
