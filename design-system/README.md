@@ -97,6 +97,17 @@ tools/typo-check.py datei …    # bestimmte Dateien
 Eine einzelne Zeile lässt sich mit dem Marker `typo-ok` ausnehmen; ein ganzer
 Commit im Notfall mit `git commit --no-verify`.
 
+## Für externe Entwickler: Figma via Tokens Studio
+
+`tokens.json` ist DTCG-Format – nicht nur Drift-Kontrolle, sondern direkt
+importierbar. Wer unser System in Figma aufbauen will (eigenes Mock-up,
+Handoff für ein fremdes Projekt), importiert die Datei mit dem freien
+Plugin **Tokens Studio for Figma** – ohne Figma-API, ohne Zugriff auf
+unsere Konten, ohne Pflege auf unserer Seite. Seit dem 6. Dezember 2026
+vervollständigt (Schnitt Ruhig, Lesetext-Familie, Typo-Skala als
+Min/Max-Grössen, Zeilenhöhen, Lesemass) – Anlass: Vergleich mit DB Neo und
+SBB Lyne, deren Figma-Bibliotheken denselben Zweck erfüllen.
+
 ## Stand digital / analog
 
 Das System trägt heute den Bildschirm vollständig. Für den Druck stehen die

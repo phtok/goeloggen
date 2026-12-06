@@ -16,6 +16,24 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
 
 ---
 
+## 6. Dezember 2026 — `tokens.json` für externe Figma-Nutzung vervollständigt (Version des Systems unverändert)
+
+- **Anlass:** Vergleich mit den Design-Systemen der Deutschen Bahn (DB Neo)
+  und der SBB (Lyne) – beide stellen ihre Tokens als eigene Figma-Bibliothek
+  bereit. Bei uns fehlten in `tokens.json` drei Dinge, die bereits in
+  `tokens.css` stehen.
+- **`fontWeight.ruhig`** (350) ergänzt – der Schnitt Ruhig war der einzige
+  der fünf Hausschnitte ohne eigenen Token-Eintrag; jetzt auch im
+  Drift-Wächter des Schaufensters (`design-system/index.html`).
+- **`font.text`** (Source Sans 3, Lesetext) ergänzt – `font.house` deckte nur
+  die Hausschrift ab, die zweite tragende Familie fehlte ganz.
+- **`fontSize`/`lineHeight`/`measure`** neu – die mobil-first-Skala aus
+  `tokens.css` (Clamp-Werte) als Min/Max-Grössenpaare, damit sie sich in
+  Figma als feste Grössen abbilden lässt (DTCG kennt kein `clamp()`).
+- **`design-system/README.md`:** neuer Abschnitt für externe Entwickler, die
+  das System über das freie Plugin „Tokens Studio for Figma" importieren
+  wollen – ohne Figma-API, ohne Zugriff auf unsere Konten.
+
 ## 6. Dezember 2026 — Serif Beta 0.4: Deutlich (Ergänzung, Version des Systems unverändert)
 
 **Was.** Serif Beta im Schnitt Deutlich (580), aufrecht und kursiv, durch
