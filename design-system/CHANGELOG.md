@@ -34,6 +34,110 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
   das System über das freie Plugin „Tokens Studio for Figma" importieren
   wollen – ohne Figma-API, ohne Zugriff auf unsere Konten.
 
+## 1. Dezember 2026 — Goetheanum Arabisch im Fundament (1.33.0)
+
+**Was.** `tokens.css`: Goetheanum Arabisch variabel
+(`GoetheanumArabisch-Variabel.woff2`, Achse 190–725 wie die Hausschrift) als
+zweites `@font-face` der Familie «Goetheanum», nur für arabische Zeichen
+(`unicode-range` U+0600–06FF, 0750–077F, 0870–08FF, FB50–FDFF, FE70–FEFF),
+dieselben Metrik-Overrides 75/25. Dieselbe Datei als «Goetheanum Arabisch»
+in `--font-text` hinter Source Sans 3. **Warum.** Entscheid des Inhabers
+1. 12. 2026 (‹em› auf die Empfehlung nach #796). **Wirkung.** Jede Seite
+setzt Arabisch in der Hausschwester, im Display wie im Lesetext, im selben
+Schnitt (`--w-*`); Seiten ohne Arabisch laden nichts nach (gemessen auf
+`index.html`). Probe: https://werkzeuge.goetheanum.ch/schrift-arabisch-probe.html
+
+## 26. November 2026 — Serif Beta 0.3: einstöckiges a, Entscheide 3.0 (Ergänzung, Version des Systems unverändert)
+
+**Was.** Serif Beta: einstöckiges a als Grundform, zweistöckiges als `ss01`.
+Entscheide zu 3.0: Kyrillisch in die Hausschrift (ganz in die Variable),
+Arabisch als variable Schwesterdatei, Griechisch bleibt bei Source Sans 3.
+**Warum.** Inhaber 26. 11. **Wirkung.** Kein Token; Etappen S2 (Serif
+kräftig), A1 (Arabisch), K1/K2 (Kyrillisch) in
+`docs/befunde/schriftsysteme-3.0-2026-11-26.md` und
+`docs/befunde/serif-probe-2026-10-31.md`.
+
+## 26. November 2026 — Formular: Währung, bedingte Felder allgemein (1.32.0)
+
+**Was.** `formular.js`: Währung wählbar über `[data-rolle="waehrung"]`
+(`.seg`); die Einheit folgt in Legende, Feld, Knopf und Fehlertext über
+`[data-waehrung-text]`; Zahlarten mit `data-waehrungen="CHF"` stehen nur in
+dieser Währung (TWINT). Bedingte Felder allgemein statt nur Adresse: jede
+`.wachsen#id` öffnet ein Kästchen mit `aria-controls="id"` oder eine
+Klappliste mit `aria-controls` und `data-zeigt="<wert>"`; geschlossene Räume
+werden weder geprüft noch übermittelt. `formular.css`: `.gruppe` (Feld und
+bedingter Raum ausserhalb eines `fieldset`, Abstand `--s3`). **Warum.**
+Auftrag des Inhabers 26. 11.: Währung auswählbar, individueller
+Spendenzweck, Abgleich mit goetheanum.io (Institution). **Wirkung.**
+https://werkzeuge.goetheanum.ch/spenden-formular.html: Währung CHF · EUR,
+«Eigener Zweck …» öffnet ein Feld, «Ich spende für eine Institution» öffnet
+«Name der Institution»; Kopf mit Bild und Gruss des Schatzmeisters;
+Akkordeon fest auf den empfohlenen Graden (21/18&nbsp;px), Schalter entfernt.
+
+## 26. November 2026 — Serif Beta 0.2 für Titel und grosse Grade (Ergänzung, Version des Systems unverändert)
+
+**Was.** Goetheanum Serif Beta 0.2: Akzente für die west- und
+mitteleuropäischen Sprachen, ẞ, Zeichen (& % ‰ € § @ © + = × …) und das
+Kerning der Titillium Sans Pro (nur schliessende Paare, Kollisionswache für die
+Serifen), 300 statt 118 Zeichen. **Warum.** Inhaber 26. 11.: ‹als Möglichkeit
+im Display anbieten. Entsprechend optimieren.› **Wirkung.** Kein Token, keine
+Rolle im Regelwerk, nicht im Paket; Angebot auf
+https://werkzeuge.goetheanum.ch/schriften.html#download, Seite
+https://werkzeuge.goetheanum.ch/schrift-serif-probe.html.
+
+## 6. Dezember 2026 — S01: Kursiv für Werktitel (Regel)
+
+**Was.** S01 neu gefasst: Kursiv nur für Werktitel im Fliesstext
+(Goetheanum Kursiv Klar, im Web `<cite>`); nie zur Betonung, nicht für
+Zitate, Fremdwörter, Lede oder Titel. `base.css`: `cite{font-style:italic}`.
+**Warum.** Entscheid des Inhabers 6. 12. (‹em› auf den Vorschlag im Befund
+`docs/befunde/kursive-probe-e1-2026-10-31.md`). **Wirkung.** `<cite>` steht
+überall in der echten Kursive; sonst ändert sich nichts.
+
+## 26. November 2026 — Pfeile Fassung 2.96 (Schrift, Version des Systems unverändert)
+
+**Was.** Pfeile nach Entwurf 5 (Arme 48°, flache Spitze, Verlauf mit der
+Fette) in der ‹Goetheanum Pfeile› (dünn = Flüstern, fett = Laut, gebogene neu
+auch fett) und in der Textschrift; dort neu `↱ ⬎ ↲ ⬑ ↰ ⬏ ↳ ⬐`. **Warum.**
+Entscheid des Inhabers 26. 11. (‹ns em›). **Wirkung.** Gleiche Dateinamen;
+https://werkzeuge.goetheanum.ch/schriften.html auf 2.96, Beipackzettel S. 2
+und 5 nachgezogen. Befund `docs/befunde/pfeile-schrift-entwurf-2026-11-25.md`
+§ Bau 2.96.
+
+## 26. November 2026 — Goetheanum Kursiv (Fassung 2.95; Schrift, Version des Systems unverändert)
+
+**Was.** `tokens.css` trägt ein zweites `@font-face` ‹Goetheanum› mit
+`font-style: italic` (Kursiv Klar, 440). Dazu im Paket: Office-Familie
+‹Goetheanum Kursiv›, ‹Goetheanum Kursiv Variabel› 190–725. **Warum.**
+Entscheid des Inhabers 25./26. 11.: Kursive nur für Werktitel im Fliesstext.
+**Wirkung.** `<cite>` erscheint in der echten Kursive statt einer
+Schrägstellung; Seiten ohne kursiven Text laden die Datei nicht. S01 ist
+noch nicht neu gefasst (Vorschlag im Befund
+`docs/befunde/kursive-probe-e1-2026-10-31.md` § Bau 2.95).
+
+## 26. November 2026 — Hausschrift Fassung 2.94: ‰ neu, Kapitälchen-ẞ (Schrift, Version des Systems unverändert)
+
+**Was.** `‰` aus dem `%` der Schrift plus zweitem Ring, Abstand der unteren
+Ringe wie zwei `o` auf Ringhöhe (Flüstern 60, Klar 49, Schreien 34), Ringe
+folgen dem Gewicht zu 85 %; Kapitälchen `ß` → `ẞ`; Kerning von `ĳ ﬁ ﬂ` als
+Kapitälchen richtig herum. **Warum.** Inhaber 26. 11.: ‰ ab Deutlich zu fett,
+Ringe liefen ineinander; Wunsch ß-Kapitälchen. **Wirkung.** Bis Klar fast
+unverändert; https://werkzeuge.goetheanum.ch/schriften.html auf 2.94.
+
+## 25. November 2026 — Hausschrift Fassung 2.93: Konturrichtung, Kapitälchen, Adressen (Schrift, Version des Systems unverändert)
+
+**Was.** Verkehrt gedrehte Konturen umgekehrt (`‰` und 29 weitere je Schnitt,
+Icons, Pfeile); 65 Kapitälchen ergänzt (Umschrift, Pinyin, `ə ɛ ɨ ɲ ʉ`, `ĳ`,
+`π`, `ß` → `ss`); Webfonts zusätzlich ohne Fassungsnummer, alte Adressen v2.7/v2.8
+mit der neuesten Fassung; `Befund/` nicht mehr ausgeliefert; Mac-Installer
+auch «nur für mich». Dateinamen v2.9, intern 2.93. **Warum.** Entscheide des
+Inhabers 25. 11.: ein kaputtes `%` in einem Dashboard (alte Kopie v2.7) führte
+auf den falsch gedrehten Ring von `‰`, der bei synthetischem Fett zuläuft; in
+Umschrift-Texten fielen Kapitälchen auf Gemeine zurück. **Wirkung.**
+Schriftbild sonst unverändert; Befund
+`docs/befunde/konturrichtung-kapitaelchen-2026-11-25.md`, Adressen auf
+https://werkzeuge.goetheanum.ch/schrift-webfont.html.
+
 ## 21. November 2026 — Logos als feste Dateien, Mac zuerst, Cover-Generator geparkt (Version des Systems unverändert)
 
 - **`logos.json`:** `tools/build-logos-static.mjs` rendert im Deploy (Chromium) alle 38 Einheiten

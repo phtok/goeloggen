@@ -178,3 +178,175 @@ Black müsste dort gezeichnet, nicht gerechnet werden.
 Bei ja folgt: Kursiv-Variable aus den drei Mastern (sobald der Bold-Master
 vollständig ist), Kerning für ɑ/l, die 8 fehlenden Zeichen, Kapitälchen
 entscheiden, Paket und Beschreibungen.
+
+## E1b: Probe nur in der Hausschrift (25. 11. 2026)
+
+Rückmeldung des Inhabers (25. 11.): ‹In der Probe sind Source und Hausschrift
+vermischt. Es lässt sich nicht gut sehen, was die kursive Hausschrift leisten
+würde.› Neu gesetzt: https://werkzeuge.goetheanum.ch/kursive-probe.html
+
+- **Alles in der Hausschrift**, auch Beschriftungen (vorher Source in den
+  Rollen-Labels). Die Längenregel (Source ab dem zweiten Absatz) gilt auf
+  dieser Treibhaus-Seite bewusst nicht.
+- **Vier Kursiv-Schnitte** statt einem: Ruhig, Klar, Deutlich, Laut
+  (`build_kursiv_probe.py`, `BAUEN`). I-Stamm je Ziel: 68,0 (68,5) · 83,5
+  (83,8) · 112,0 (112,5) · 132,0 (131,9). Klar umrissgleich zum Stand vom
+  31. 10. (869 von 869 Glyphen), eingecheckte Datei unverändert. Deutlich und
+  Laut stützen sich bei 21 Glyphen auf den fortgeschriebenen Bold-Master
+  (§ 3); für die Probe unsichtbar, für ein Paket die echten Master nötig.
+- **Aufbau:** Formen · Schnitte (aufrecht neben kursiv, je 26–34 px und
+  Lesegrad) · Grade 16–48 px in Klar · Rollen: Werktitel im Fliesstext und
+  im Titel (Deutlich, ein Merkmal: G01), Fremdwort, Zitat im Fliesstext
+  (Leise neben Kursiv Klar) und abgesetzt (Leise neben Kursiv Ruhig) · Im
+  Satz, zwei Absätze.
+- Geprüft: typo-check, ds-lint 100 %, `barrierefreiheit.mjs` ohne Verstoss;
+  angesehen 1280 und 375 px, hell und dunkel.
+
+Beobachtet am Blatt: Laut kursiv läuft am breitesten (der Lesesatz bricht
+bei 1280 als einziger um); Zitat in Kursiv Klar läuft länger als in Leise
+(Kursive 2,7 % breiter, § 1). Die Entscheidvorlage oben bleibt offen.
+
+## Entscheid des Inhabers zur Rolle (25. 11. 2026)
+
+‹Als Rolle nur: Werktitel im Fliesstext. Da hilft es, sonst schlechter
+lesbar.›
+
+- Kursive nur für **Werktitel im Fliesstext**. Nicht für Werktitel im
+  Titel, Fremdwort, Zitat (bleibt Leise) oder Lede.
+- Damit braucht ein Einbau nur **Kursiv Klar** (Fliesstext-Schnitt); Ruhig,
+  Deutlich und Laut bleiben Probe.
+- Offen: Einbau (Webfont, S01 neu fassen) und Form der Grundform (Upright-
+  oder Text-Formen, siehe § 2).
+
+## Grundform und Textform, berichtigt (25. 11. 2026)
+
+Blatt: https://werkzeuge.goetheanum.ch/kursive-probe.html (Abschnitt
+‹Grundform und Textform›).
+
+**Fehler gefunden:** Im Sprachsystem latn/DEU der Quelle fehlten ss01/ss02
+(und liga, ccmp, case …). Auf Seiten mit `lang="de"` griffen die Textformen
+darum nie; die Spalte ‹Text-Formen› der Probe vom 31. 10. zeigte die
+Grundform. `build_kursiv_probe.py` gibt jetzt jedem Sprachsystem die
+Features von latn/dflt; alle vier Schnitte neu gebaut.
+
+**§ 2 berichtigt:** Beide a sind einstöckig. Am gerenderten Blatt:
+
+| | a | l |
+|---|---|---|
+| Klar aufrecht | einstöckig, kleiner Fuss rechts | gerade |
+| Kursiv, Grundform | einstöckig, mit Fuss (wie aufrecht) | gerade |
+| Kursiv, Textform (ss01, ss02) | einstöckig, ohne Fuss | mit Bogen am Fuss |
+
+Gemessen: l und I unterscheiden sich in Klar und in der Kursiv-Grundform
+nur in der Höhe (716 zu 691, Kursiv 730 zu 701), sonst gleich. Die
+Textform-l mit Bogen ist das einzige Zeichen, das l von I trennt.
+
+**Was die Sonderformen bringen:**
+- l mit Bogen: unterscheidet l von I (Illustration, Il1). Echter Gewinn.
+- a ohne Fuss: kein Gewinn; weniger Familie (die aufrechte a hat den Fuss),
+  kein Lesevorteil.
+- Für die Rolle Werktitel im Fliesstext kommt die Abhebung fast ganz aus der
+  Neigung; zwei Buchstaben ändern daran wenig.
+
+**Empfehlung:** keine Stilsets, eine feste Form: a mit Fuss (Grundform),
+l mit Bogen (Textform) als Grundform der Kursiven (G03 Weglassen: wer nur
+eine Rolle hat, braucht keine Wahl).
+
+## Entscheid Form und Frage Name, Datei, Achse (26. 11. 2026)
+
+Inhaber: ‹Ich bevorzuge die Textform, noch mehr deine Mischform, die
+nüchterne Form darf nur für Spezialisten/Designer zugänglich sein via
+alternativem Set.›
+
+- **Grundform jetzt Mischform:** a mit Fuss, l mit Bogen. `ss01` = a ohne
+  Fuss, `ss02` = gerades l (nüchtern). Alle vier Probe-Schnitte neu gebaut;
+  Blatt ‹Grundform und Varianten›.
+
+**Name.** ‹Goetheanum Kursiv› ist zulässig. Die Titillium Pro nennt keinen
+Reserved Font Name (`LICENSE.txt`, Copyright The Titillium Pro Project
+Authors); ‹Titillium› bleibt ohnehin draussen, wie in der Hausschrift. Pflicht
+nach OFL: Copyright-Zeile der Pro und Lizenz mitliefern, Schrift nicht allein
+verkaufen. ‹Kursiv› trifft es, nicht ‹Schräg›: eigene Formen (a, l, f mit
+Unterlänge), keine geneigte Aufrechte. Im Web heisst sie gar nicht eigens,
+sondern ist ‹Goetheanum› mit `font-style: italic`.
+
+**Alle Fetten.** Geht: Die drei Kursiv-Master (Thin, Regular, Bold) sind
+kompatibel. Gemessen: Flüstern (190) braucht geneigt Stamm 36,8, Thin hat 35
+(innerhalb); Schreien (725) braucht 141, Bold hat 137 (3 % Fortschreibung).
+Bedingung: der Bold-Master vollständig (heute 152 Glyphen fehlen, 21 sind
+fortgeschrieben, § 3).
+
+**Achse in der Variable oder eigene Datei.** Eigene Datei, aus drei Gründen:
+1. Aufrechte (Titillium Upright) und Kursive (Pro) haben verschiedene
+   Konturen; eine echte `ital`-Achse ginge nur als Umschalter per
+   FeatureVariations: doppelte Datei, uneinheitlich in Browsern und Office.
+2. **Sparsam:** Der Browser lädt eine `@font-face` erst, wenn Text sie
+   braucht. Eine eigene Kursiv-Datei kostet auf Seiten ohne Werktitel nichts;
+   als Achse wöge sie in jeder Seite mit.
+3. In Office stellt eine eigene Familie die Kursive nicht auf ⌘I – das hält
+   sie selten (⌘I bleibt Leise).
+
+**Empfehlung:** ‹Goetheanum Kursiv Variabel› (wght 190–725) für Gestalter,
+dazu statisch nur **Kursiv Klar** für Web und Office (die eine Rolle: Werktitel
+im Fliesstext). S01 neu fassen: ‹Kursiv nur für Werktitel im Fliesstext›.
+
+## Entscheid Bau (26. 11. 2026, Inhaber: ‹em›)
+
+Bauen wie empfohlen: ‹Goetheanum Kursiv Variabel› (wght 190–725, eigene
+Datei, keine Achse in der Variable) für Gestalter; statisch nur **Kursiv
+Klar** für Web (`@font-face` ‹Goetheanum›, `font-style: italic`) und Office
+(eigene Familie, ⌘I bleibt Leise). Grundform Mischform, ss01/ss02 wie oben.
+S01 neu fassen: ‹Kursiv nur für Werktitel im Fliesstext›. Vorher den
+Bold-Master vervollständigen (152 fehlende Glyphen) oder bei Chialab anfragen
+(Handlung nach aussen: Inhaber fragen).
+
+## Bau 2.95 (26. 11. 2026)
+
+Gebaut nach dem Entscheid oben. Skript
+`tools/goetheanum-fontfix/build_kursiv.py` (idempotent, dreimal gebaut,
+gleiche Prüfsumme). Die Probe-Dateien unter `Probe/` bleiben unverändert.
+
+| Datei | Inhalt |
+|---|---|
+| `Variable/Goetheanum-Kursiv-Variabel-v2.9.otf` | ‹Goetheanum Kursiv Variabel›, wght 190–725, sieben Instanzen, Standard Klar |
+| `Office/GoetheanumKursiv.ttf` | eigene Familie ‹Goetheanum Kursiv› (Kursiv Klar), ⌘I bleibt Leise |
+| `Webfonts/woff2/Goetheanum-Kursiv-v2.9-Klar.woff2` (47 KB), `.woff`, ohne Fassung `Goetheanum-Kursiv-Klar.*` | in `tokens.css` als ‹Goetheanum›, `font-style: italic`, 440 |
+| `Fonts/Goetheanum-Kursiv-v2.9-Klar.otf` | Bauquelle für Office und Web, nicht im Paket |
+
+**Bold-Master vervollständigt, nichts mehr fortgeschrieben.** Von den 152
+fehlenden Glyphen: 39 reine Komponenten (vom Regular), 109 aus der
+mitgelieferten `BoldItalic.woff2`. Die Probe hatte 21 davon (B, D, G und ihre
+Akzente, Listenzeichen ss06) fortgeschrieben, weil der Compiler in der woff2
+Konturen umsortiert und Startpunkte versetzt hatte; die Punkte sind dieselben.
+Die Fortschreibung lag bis 108 Einheiten neben der echten Zeichnung (D, G
+und B in Laut sichtbar schmaler). Ç und M.ss03 aus den Bold-Glyphen C,
+Cedille und der woff2 eingepasst; Jacute und Lslashcomb sind unerreichbar
+(kein Unicode, kein Feature, keine Komponente) und entfallen. **Chialab
+anfragen ist damit nicht mehr nötig.**
+
+**Gewicht.** I-Stamm je Instanz (Ziel): Flüstern 37,0 (36,8) · Leise 51,0
+(51,1) · Ruhig 68,0 (68,5) · Klar 83,5 (83,8) · Deutlich 112,0 (112,5) · Laut
+132,0 (131,9) · Schreien 137,0 (141,1). Schreien endet am Bold-Master (3 %
+leichter als die Rechnung): eine Variable kann nicht über ihre Master hinaus.
+
+**Zeichen.** 614 Zeichen. Ergänzt: ‐ ‑ (auf das Divis), ‒ (Divis-lang auf
+Ziffernbreite), Wortverbinder U+2060, Ǻ ǻ. Nicht übernommen: die
+umkreisten Ziffern und Buchstaben der Hausschrift (① …, Ⓐ …, 78 Zeichen; die
+Pro führt dieselben Formen als ss03–ss06), Kapitälchen und Mediävalziffern
+(fehlen der Quelle), zwei Altlasten im Privatbereich. Für die eine Rolle
+(Werktitel im Fliesstext) entbehrlich (G03).
+
+**Offen.** Das Kerning der Pro ist für das a ohne Fuss eingestellt; das a mit
+Fuss erbt es (Unterschied nur am Fuss rechts). Nachziehen, falls es im Satz
+auffällt.
+
+### Vorschlag S01 neu (eingesetzt 6. 12. 2026, Inhaber: ‹em›)
+
+Heute: ‹Keine echte Kursive; mehrere Ziffernsätze …›. Vorschlag:
+
+> Kursiv nur für Werktitel im Fliesstext (Goetheanum Kursiv Klar, im Web
+> `<cite>`); nie zur Betonung (G05: Laut), nicht für Zitate (Leise),
+> Fremdwörter, Lede oder Titel. Mehrere Ziffernsätze …
+
+Mit S01 ginge in `base.css` `cite{font-style:italic}` (heute Browser-Vorgabe)
+und in `typo-regeln.yaml` dieselbe Fassung.

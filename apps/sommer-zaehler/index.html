@@ -69,11 +69,25 @@
   <!-- ══ 3 · WER BLEIBT ══════════════════════════════════════════════════
        Der einzige Teil, der sich bis November noch bewegt. -->
   <section id="bleiben">
-    <div class="shead"><h2>Wer bleibt</h2><p>Bis November entscheiden die Kohorten; dann wird aus der Umsatz-Spanne eine Zahl.</p></div>
+    <div class="shead"><h2>Wer bleibt</h2></div>
     <div class="panel">
       <div class="cohort" id="cohortCard"><div class="empty">lädt …</div></div>
 
-      <div class="mh" style="margin-top:var(--s8)">Kündigungen im Gratis-Zeitraum</div>
+      <div class="mh" style="margin-top:var(--s8)">Wochenschrift nach der Gratiszeit</div>
+      <p class="note" id="wosLede">lädt …</p>
+      <div class="kennzahlen" id="wosZahlen"><div class="empty">lädt …</div></div>
+      <details class="zb-form">
+        <summary>Nach Ausgabe</summary>
+        <div class="tablewrap" tabindex="0" style="margin-top:var(--s4)">
+          <table class="tarif schmal">
+            <thead><tr><th>Ausgabe</th><th class="num">Abos</th><th class="num">zahlen</th><th class="num">Anteil</th></tr></thead>
+            <tbody id="wosAusgabeBody"><tr><td class="empty" colspan="4">lädt …</td></tr></tbody>
+            <tfoot id="wosAusgabeFoot"></tfoot>
+          </table>
+        </div>
+      </details>
+
+      <div class="mh" style="margin-top:var(--s8)">goetheanum.tv: Kündigungen im Gratis-Zeitraum</div>
       <p class="note" id="kuendLede">lädt …</p>
       <div class="kennzahlen" id="kuendZahlen"><div class="empty">lädt …</div></div>
       <div class="puls" id="kuendPuls"></div>
@@ -238,8 +252,8 @@
           <p>Sechs goetheanum.tv-Abos standen in der Zählung, die das Aktionsangebot nie bekommen haben: vier Käufe über Apples In-App-Kauf, ein ermässigtes Jahresabo und einer, der am Anmeldetag den vollen Jahresbetrag zahlte. Auf diesen Uscreen-Angeboten gibt es keine drei Gratismonate, sondern sieben Tage Probe – fünf der sechs zahlen längst. Sie sind aus der Zählung genommen, aber nicht aus der Würdigung: Wer die Mail liest und dann in der App abonniert, ist sehr wohl Wirkung der Aktion. Fürs nächste Mal ist es eine Bauaufgabe, keine Korrektur: Wenn eine Aktion in der App nicht existiert, kann sie dort weder wirken noch gemessen werden.</p>
         </details>
         <details class="befund">
-          <summary>Dass die Wochenschrift keine einzige Kündigung zeigt, ist kein Ergebnis – dort schaut niemand hin.</summary>
-          <p>Für goetheanum.tv meldet Uscreen jede Kündigung per Webhook. Für die Wochenschrift gibt es keinen solchen Weg: Paperform sendet nur Anmeldungen, die Zoho-Anbindung ist geplant und nie gebaut worden. Alle 409 gezählten Wochenschrift-Zeilen stehen darum auf <q>neu</q>, gleichgültig was in Wirklichkeit geschieht. Als Ergebnis gelesen wäre diese 0 der beste Wert der ganzen Aktion, und sie wäre erfunden. Das trifft eine Annahme, auf der die Szenarien oben ruhen – die höhere Bleibe-Quote der Wochenschrift. Diese Annahme ist begründet (das Nein ist dort nicht zwei Klicks weit weg), aber sie ist bis heute nicht belegt, und der vermeintliche Frühindikator belegt sie auch nicht. Wer sie prüfen will, braucht vor dem Oktober einen Kündigungsstand aus Zoho.</p>
+          <summary>Die Wochenschrift hält nicht besser als goetheanum.tv – die Annahme war falsch.</summary>
+          <p>Zoho kennt 305&nbsp;Abos mit Beginn in der Aktionsfrist, das Cockpit zählt 409&nbsp;Formular-Einreichungen: Rund jede vierte Einreichung ist nie ein Abo geworden. Von den 305 zahlen am 4.&nbsp;Dezember 150, weitere 42 haben einmal bezahlt und dann beendet, 105 haben nie bezahlt – bei 83 lief die Probezeit ab, ohne dass eine Zahlung folgte. Die Szenarien hatten für die Wochenschrift 55 bis 85&nbsp;Prozent Bleibende angesetzt; gemessen sind es 49&nbsp;Prozent der Abos und 37&nbsp;Prozent der Einreichungen, auf der Höhe von goetheanum.tv. Am besten hält die englische Weekly mit 60&nbsp;Prozent, das Papier mit 39&nbsp;Prozent am schlechtesten. Fürs nächste Mal: Die Einreichung im Formular ist noch kein Abo – gezählt gehört, was in Zoho ankommt.</p>
         </details>
         <details class="befund">
           <summary>Zwei von sechs Automatisierungen trugen einen Fehler, den vor dem Versand niemand gesehen hat.</summary>
@@ -323,7 +337,7 @@
         <div style="margin-top:var(--s4)">
           <p class="provisorisch">Was <b>nicht</b> mitzählt, obwohl es in der Tabelle steht: laufende Bestandsabos, die Uscreen nicht von einem Abschluss unterscheidet (<code>verlaengerung</code>); Anmeldungen nach dem Fristende vom 11. August, die statt drei Gratismonaten nur noch drei Tage Probe bekommen (<code>nachfrist</code>); und Abos, die das Aktionsangebot nie hatten – App-Käufe, ermässigte Abos, Sofortzahler (<code>anderes_angebot</code>). Gelöscht ist nichts davon: Es steht in der Datenbank und fällt allein aus der Sicht <code>sommer2026_neuabos</code>, aus der jede Zahl dieses Berichts liest.</p>
           <p class="provisorisch">Abschlüsse und «Geblieben» zählt das Cockpit live aus den Anmeldungen (nur Summen, keine Personendaten). Reichweite und die je Aktivität erfassten Klicks kommen aus dem <a href="aktivitaeten.html">Aktivitäten-Protokoll</a>, die Kurzlink-Klicks automatisch aus dem <a href="../utm-generator/">Link-Register</a>. Reichweite heisst bei Mails <b>zugestellt</b>, Klicks heissen <b>eindeutige Klicker</b> – die Öffnungen stehen je Zeile in der Notiz. Alles mit ≈ ist eine datierte Lesart, keine Messung.</p>
-          <p class="provisorisch">Kampagne <code>summer26_trial</code>, 3. Juli bis 11. August 2026. Auf später verschoben: Social-Zahlen aus Metricool, Reichweite der Flyer, Abgleich der Wochenschrift-Anmeldungen gegen Zoho, der fehlende AGiD-Newsletter, Erscheinen der Inserate in VaG und RSV – einzeln in <code>docs/schlussbericht-datensammlung.md</code>.</p>
+          <p class="provisorisch">Kampagne <code>summer26_trial</code>, 3. Juli bis 11. August 2026. Der Wochenschrift-Stand stammt aus dem Zoho-Export vom 4.&nbsp;Dezember (<code>docs/wochenschrift-zoho-04-12.md</code>). Auf später verschoben: Social-Zahlen aus Metricool, Reichweite der Flyer, der fehlende AGiD-Newsletter, Erscheinen der Inserate in VaG und RSV – einzeln in <code>docs/schlussbericht-datensammlung.md</code>.</p>
           <div id="quelleSocial"></div>
         </div>
       </details>

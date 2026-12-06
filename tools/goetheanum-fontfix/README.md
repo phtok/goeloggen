@@ -81,6 +81,57 @@ python3 build_office_ttf.py
 python3 pack_release_zip.py
 ```
 
+## Fassung 2.93: Konturrichtung, Kapitälchen, Adressen (25. 11. 2026)
+Verkehrt gedrehte Konturen (‰ und 29 weitere je Schnitt, Icons, Pfeile)
+umgekehrt, 65 Kapitälchen ergänzt; Befund
+`docs/befunde/konturrichtung-kapitaelchen-2026-11-25.md`. Liest Fassung 2.92
+aus git, schreibt dieselben Dateinamen (intern 2.93), zweiter Lauf bitgleich.
+`konturrichtung.py DATEI.otf …` prüft jede Schrift (Variable je Master).
+```bash
+python3 build_v293.py
+python3 konturrichtung.py ../../assets/fonts/goetheanum/Fonts/*.otf ../../assets/fonts/goetheanum/Variable/*.otf
+python3 proof_variable_axis.py --alle
+python3 proof_v293.py                      # Vorher/Nachher-Bilder (Chromium)
+python3 build_beipackzettel.py             # aus der Repo-Wurzel
+python3 build_office_ttf.py
+python3 pack_release_zip.py
+python3 webfont_adressen.py                # nach JEDEM Schrift-Bau: alte und unversionierte Adressen
+```
+Vergleichsdateien früherer Fassungen liegen in `befund/` (nur im Repo, nicht
+ausgeliefert; vorher `assets/fonts/goetheanum/Befund/`).
+
+## Fassung 2.94: ‰ neu, Kapitälchen-ẞ (26. 11. 2026)
+‰ genau aus dem % der Schrift plus zweitem Ring, Abstand wie zwei o auf
+Ringhöhe, Ringe folgen dem Gewicht zu 85 %; Kapitälchen ß → ẞ. Befund
+`docs/befunde/konturrichtung-kapitaelchen-2026-11-25.md` § 4. Liest Fassung 2.93
+aus git, zweiter Lauf bitgleich.
+```bash
+python3 build_v294.py
+python3 proof_variable_axis.py --alle
+python3 proof_v294.py
+python3 build_beipackzettel.py             # aus der Repo-Wurzel
+python3 build_office_ttf.py
+python3 pack_release_zip.py
+python3 webfont_adressen.py
+```
+
+## Fassung 2.96: Pfeile nach Entwurf 5 (26. 11. 2026)
+Pfeil-Schrift neu gezeichnet (dünn = Flüstern, fett = Laut, gebogene auch fett),
+Textschrift: zehn Pfeile in derselben Form, acht gebogene dazu. Form in
+`pfeilform.py` (eine Kontur je Pfeil, Bogen als Kurve, feste Punktfolge);
+`build_pfeile.py` (Ableitung aus dem Icon-Font) ist damit abgelöst. Befund
+`docs/befunde/pfeile-schrift-entwurf-2026-11-25.md` § Bau 2.96. Liest Fassung
+2.94/2.93 aus git, zweiter Lauf bitgleich.
+```bash
+python3 build_v296.py
+python3 konturrichtung.py ../../assets/fonts/goetheanum/Fonts/Goetheanum-Pfeile-v2.9.otf
+python3 proof_variable_axis.py --alle
+python3 build_beipackzettel.py             # aus der Repo-Wurzel, Seiten 2 und 5
+python3 build_office_ttf.py Schrift Pfeile
+python3 pack_release_zip.py
+python3 webfont_adressen.py
+```
+
 ## Verifikation
 ```bash
 pip install fontbakery
@@ -93,10 +144,20 @@ Ziel: 0 FAIL bei den Textschnitten und Icons.
 
 ## Begleitschriften für den Installer (8. 11. 2026)
 Source Sans 3 statisch (Adobe 3.052R, unverändert, per SHA-256 geprüft),
-Goetheanum Kyrillisch (aus Titillium Web [RUS]) und Goetheanum Arabisch (aus
-Cairo, statisch bei wght 400/700). Nur Namen und Stilbits werden gesetzt;
+Goetheanum Kyrillisch (aus Titillium Web [RUS]): nur Namen und Stilbits;
 Herkunft in nameID 10. Zweiter Lauf bitgleich.
+
+**Goetheanum Arabisch** (27. 11. 2026, Etappe A1): `build_arabisch.py`, von
+`build_begleitschriften.py` aufgerufen, auch einzeln lauffähig. Aus Cairo
+variabel: `slnt` bei 0 fest, `wght` per `avar` auf die Hausachse 190–440–725
+(jeder Hausschnitt trifft den Alif-Stamm des gleich kräftigen Haus-l, gemessen
+gleich: Klar 81, Deutlich 107, Laut 126), sieben Named Instances mit
+Hausnamen, STAT neu. Daraus fünf Office-Schnitte im Trio (Klar Regular,
+Laut Fett, Leise Kursiv-Platz; Ruhig, Deutlich eigene Familien) und das
+woff2 für das Web. Shaping (init/medi/fina/rlig, mark/mkmk) bleibt Cairos.
+Zwei Läufe bytegleich.
 ```bash
 python3 build_begleitschriften.py   # lädt das Adobe-ZIP, oder --adobe-zip <Datei>
+python3 build_arabisch.py           # nur Arabisch
 python3 pack_release_zip.py
 ```

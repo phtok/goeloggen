@@ -63,7 +63,7 @@ Läufe bytegleich. Ausgabe nach `assets/fonts/proben/goetheanum-serif-probe/`,
   in der cmap lassen.
 - **Leerzeichen:** U+00A0, U+202F, U+2009 und weiches Trennzeichen, damit
   ` ` und Trennung nicht in die Fallback-Schrift springen.
-- Guillemets « » ‹ › und deutsche Anführung „ “ ‚ ‘ sind in der Quelle da
+- Guillemets « » ‹ › und deutsche Anführung „ “ ‚ ‘ sind in der Quelle da <!-- typo-ok -->
   und stimmen.
 
 ## Gemessen und angeschaut
@@ -141,3 +141,152 @@ S1 ist eine überschaubare Etappe (Glyphen aus vorhandenen Teilen, Kerning
       Regelwerk (`goetheanum-typo-tokens.json`, CLAUDE.md § Grenzen).
 - [ ] Chialab beobachten: zweite Serif und Gewichte (mit der halbjährlichen
       Beobachtung aus der Recherche).
+
+## Mischung und Lesbarkeit im Mengentext, gemessen (25. 11. 2026)
+
+Rückmeldung des Inhabers (25. 11.): ‹In der Probe fehlt die Mischung:
+grotesker Titel und Serifen im Mengentext sowie umgekehrt. Wie lesbar
+schätzt du diese Serif-Variante ein?› Neuer Abschnitt ‹Mischung› auf
+https://werkzeuge.goetheanum.ch/schrift-serif-probe.html#mischung: Sektionsseite,
+Artikel, Zitat im Text, je in drei Wegen (Titel Hausschrift + Text Serif ·
+Titel Serif + Text Hausschrift · Titel Serif + Text Source). Lesemass der
+Serif jetzt **30em** (66 Zeichen bei 0,458 em je Zeichen) statt 54ch – nie
+in `ch` (Skill `lesbarkeit` § 4).
+
+### Messung
+
+Metrik aus der Datei (`tools/lesbarkeit-metrik.py`, x-Höhe flach):
+
+| | Klar 440 | Serif Probe | Source Sans 3 |
+|---|--:|--:|--:|
+| x-Höhe flach | 500 | 500 | 486 (×1,03) |
+| Strich | 81 | 82 | 82 |
+| Strich/x-Höhe | 0,162 | 0,164 | 0,169 |
+| o/x (Offenheit) | 0,792 | 0,908 | 0,926 |
+| a–z im Mittel | 443 | 509 | 475 |
+| 0/O (1 = gleich) | 0,979 | 0,837 | 0,748 |
+| Kerning (`kern`) | ja | **nein** | ja |
+| Zeichen in der cmap | 677 | **118** | – |
+
+Am gerenderten Blatt (Chromium, deviceScaleFactor 1, Mengentext aus
+‹Mischung› und ‹Mengentext›; Zeichen je Zeile = Median, letzte Zeile mit):
+
+| | Grad | Zeilenhöhe | Zeichen/Zeile 375 px | 1280 px | Grauwert 1280 |
+|---|--:|--:|--:|--:|--:|
+| Serif Probe | 18,1 / 20 px | 1,66 | 35 | 60 | 0,081 · 0,076 |
+| Hausschrift Klar | 18,1 / 20 px | 1,66 | 40 | 63 | 0,081 · 0,077 |
+| Source Sans 3 | 18,1 / 20 px | 1,66 | 36 | 61 | 0,081 · 0,075 |
+
+Grauwert = Tintenanteil im Absatzrechteck (Bildschirmfoto, Graustufen),
+je Absatz. Barrierefreiheit (`barrierefreiheit.mjs --seite`): kein Verstoss.
+
+### Einschätzung (belegt, wo Zahl; Erfahrungswert, wo keine)
+
+1. **Die Buchstaben tragen Mengentext.** Gleiche x-Höhe, gleicher Strich,
+   gleicher Grauwert wie Klar und Source; offen gezeichnet wie Source
+   (o/x 0,91), viel offener als Klar (0,79). Klars Schwäche im langen Text
+   ist ihre Enge (Entscheid 5. 11.); diese Schwäche hat die Serif nicht.
+2. **Die Ausstattung trägt ihn nicht.** Kein Kerning, 118 Zeichen, keine
+   Akzente (é, à, ñ fallen aus der Schrift), kein Fett (Betonung nach G05
+   unmöglich). Das ist kein Lesbarkeits-, sondern ein Satzproblem, aber es
+   verhindert jeden echten Mengentext.
+3. **Breit.** 15 % breiter als Klar, 7 % breiter als Source: am Telefon 35
+   Zeichen je Zeile (Klar 40, Source 36) – unter G10, wie alle drei.
+4. **Platte unter einem Bildpunkt.** 45 Einheiten = 0,81 px bei 18 px,
+   0,90 px bei 20 px: bei 1× werden die Serifen als Graustufen gemalt; bei
+   2× (Telefon, Retina) 1,6–1,8 px und sauber (Medium, Skill § 7).
+5. **Mischung, angeschaut:** ‹Titel Serif + Text Source› ist der stimmigste
+   Weg – Gegensatz in der Form, beide offen, Source bringt mit, was der Serif
+   fehlt. ‹Titel Hausschrift + Text Serif› kehrt die Rollen um (die laute
+   Stimme klein, die warme gross) und wirkt wie zwei Häuser. ‹Text
+   Hausschrift + Zitat Serif› trägt: das Zitat bekommt eine zweite Stimme
+   ohne zweites Merkmal im Absatz (G01 betrifft nur Auszeichnung im
+   Fliesstext; das abgesetzte Zitat ist eigene Ebene).
+
+**Urteil:** Lesbar ja, setzbar nein. Für Mengentext auf dem Bildschirm
+schätze ich sie nach S1 (Kerning, Akzente) ab 20 px und auf 2×-Schirmen so
+lesbar wie Source; ungemessen bleibt die Lesegeschwindigkeit (kein Lesetest,
+Skill `lesbarkeit` § 9). Empfehlung unverändert **B (Stimme)**, mit dem
+Mischweg ‹Titel und Zitat Serif, Text Source›.
+
+## Entscheid des Inhabers (25. 11. 2026)
+
+‹Die Serif überzeugt mich im Bild gar nicht. Ich würde sie funktional nicht
+integrieren, nur als Ergänzung anbieten. Goetheanum Serif Beta.›
+
+- Umbenannt in **Goetheanum Serif Beta** (Familie, Dateien, Ordner
+  `assets/fonts/proben/goetheanum-serif-beta/`, Skript
+  `build_serif_beta.py`), dazu ein ZIP (zwei OTF, OFL, README), bytegleich
+  gebaut.
+- Angeboten auf https://werkzeuge.goetheanum.ch/schriften.html#download als
+  Karte ‹Ergänzung› und auf der Treibhaus-Seite.
+- **Keine Rolle im Regelwerk** (Option B entfällt), nicht im Paket. Die
+  Fragen 1–3 der Entscheidvorlage oben sind damit erledigt; S1 nur, wenn die
+  Beta später gebraucht wird.
+
+## Display-Ausbau, Fassung 0.2 (26. 11. 2026)
+
+Entscheid des Inhabers (26. 11.): ‹als Möglichkeit im Display anbieten.
+Entsprechend optimieren.› Display heisst Titel und grosse Grade, nicht
+Lesetext. Gebaut ist S1, auf Titel zugeschnitten
+(`build_serif_beta.py PFAD/titillium_pro`, zwei Läufe bytegleich):
+
+| | 0.1 | 0.2 |
+|---|--:|--:|
+| Zeichen | 118 | 300 |
+| Kerning-Paare aufrecht | 0 | 9 316 |
+| Kerning-Paare kursiv | 0 | 10 900 |
+
+- **Akzente:** Marken der Titillium Sans Pro, gesetzt über deren Anker,
+  umgerechnet auf die Mitte des Serif-Buchstabens im selben Höhenband
+  (Ogonek: rechte Kante). Punkt und Trema bleiben die der Serif. Lettische
+  Cedille als Komma unten. Ohne: ď ľ ť ģ (Hakenform), Ł Ø Æ Œ Đ.
+- **Zeichen:** & % ‰ € $ £ ¢ ¥ § ¶ @ © ® + = × ÷ ± ° · • † ‡ aus der Pro
+  (Strich 78 zu 82). In der Kursiven um die halbe x-Höhe geneigt, sonst
+  rutscht der Mittelpunkt aus der Mitte. ẞ: Pro-Form mit Fuss- und
+  Kopf-Serife des Serif-B.
+- **Kerning:** Die Breiten der Serif sind andere als in der Pro (Befund
+  oben, ‹Breiten gleich›, stimmt nicht: 0 von 117 gleich). Darum gelten die
+  Pro-Werte nur als Formkorrektur, und nur die schliessenden (≤ −10).
+  **Kollisionswache:** je Höhenband von 25 Einheiten bleiben mindestens 40
+  Einheiten Luft; 344 Paare aufrecht, 877 kursiv zurückgenommen. Gemessen
+  (HarfBuzz): Ta −91, LT −112, P. −107, AV −42, «Y −48.
+- **Angeschaut** bei 110 px: ‹Ta›, ‹P.›, ‹«Y›, ‹AVA› schliessen; ‹Tú› hält
+  105 Einheiten Luft zwischen Arm und Akzent (wie in der Pro).
+
+## Entscheid des Inhabers (26. 11. 2026) und Fassung 0.3
+
+‹Ja, ein kräftigeres Gewicht der Serif braucht es. Ja einstöckig, das andere
+nur als alternate.›
+
+- **Fassung 0.3 (gebaut):** einstöckiges a als Grundform der Aufrechten,
+  das zweistöckige der Quelle samt à á â ã ä å ā ă ą als `ss01`. Die Kursive
+  der Quelle hat schon ein einstöckiges a, dort kein Tausch.
+- **Offen, eigene Etappe S2:** ein kräftigeres Gewicht (Richtung Deutlich
+  580, Stamm etwa 107). Die Quelle hat nur einen Master; Weg: Fett-Master
+  aus dem Bold der Sans Pro plus Serifen der Beta, oder Konturversatz mit
+  eigener Plattenstärke. Probe zuerst als Bild, dann Entscheid.
+
+## Etappe S2: Probe kräftig (6. 12. 2026)
+
+Zwei Wege, beide auf Stamm 107 (n), nur A–Z a–z umgebaut, gebaut mit
+`tools/goetheanum-fontfix/probe_serif_kraeftig.py` (zwei Läufe bytegleich).
+Bild: [serif-kraeftig-probe-2026-12-06.png](serif-kraeftig-probe-2026-12-06.png).
+
+| | Beta | Weg A | Weg B | Deutlich |
+|---|--:|--:|--:|--:|
+| Stamm n | 82 | 107 | 107 | 107 |
+| Rundung o | 86 | 111 | 109 | 102 |
+| Breite n | 609 | 634 | 615 | 512 |
+
+- **Weg A, Konturversatz:** Beta waagrecht um 12,5 nach beiden Seiten
+  erweitert, senkrecht um 4 (Platte 52 → 60). Querstriche und Haarstriche
+  bleiben fein, die Serif behält ihr Gesicht; läuft um 25 Einheiten je
+  Zeichen breiter. Ganz automatisch, auch für Akzente und Kursive.
+- **Weg B, Fett-Master:** Titillium Sans Pro zwischen Regular und Bold
+  gemischt (t = 0,534), Serifen der Beta an die Stämme gesetzt. Wirkt wie
+  eine Sans mit Füssen, gleichmässiger, weniger Serif-Charakter. An
+  schrägen Stämmen (A K M N V W X Y Z k v w x y z) trifft die Übertragung
+  nicht; dort müssten die Serifen gezeichnet werden.
+- Empfehlung: **Weg A**. Offen: Entscheid des Inhabers, dann Bau (Regular-
+  und Kursiv-Gewicht, alle Zeichen, ZIP, Probe-Seite).

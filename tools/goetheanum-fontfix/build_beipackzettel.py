@@ -102,7 +102,7 @@ txt(K,"Pfeile & Kompass: eigener Font ‹Goetheanum Pfeile›, Seite 5.",9.5,RX+
 
 # footer
 S.append(f'<line x1="{M}" y1="540" x2="{W-M}" y2="540" stroke="rgba(20,24,28,.10)"/>')
-txt(K,"Goetheanum Schriften Version 2.9 (Fassung 2.92) · Goetheanum Kommunikation, basierend auf Titillium (Urbino, SIL OFL).",9,M,557,"#737a80")
+txt(K,"Goetheanum Schriften Version 2.9 (Fassung 2.95) · Goetheanum Kommunikation, basierend auf Titillium (Urbino, SIL OFL).",9,M,557,"#737a80")
 txt(K,"Ausbau & Optimierung 2026 durch Philipp Tok. Piktogramme und Icons u. a. von Severin Geißler und Philipp Tok.",9,M,570,"#737a80")
 S.append("</svg>")
 open("/tmp/beipack_p1.svg","w").write("".join(S))
@@ -155,8 +155,8 @@ row(ry+199,"Kurzziffern (onum) — Mediävalziffern im Fließtext",
     lambda y: stxt(K,HB["Klar"],"0123456789 · im Jahr 1923",18,RX+18,y,{"onum":True},"#23272b"))
 row(ry+242,"Kapitälchen (smcp / c2sc)",
     lambda y: stxt(K,HB["Klar"],"Goetheanum Dornach",18,RX+18,y,{"smcp":True},"#23272b"))
-row(ry+285,"Pfeile ← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙ — der Strich folgt dem Schnitt",
-    lambda y: txt(K,"Ausgang → Saal 12 ↑  ·  ← zurück",18,RX+18,y,"#23272b"))
+row(ry+285,"Pfeile ← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙ ↰ ↱ ↲ ↳ ⬏ ⬎ ⬑ ⬐ — der Strich folgt dem Schnitt",
+    lambda y: txt(K,"Ausgang → Saal 12 ↑  ·  ↱ Foyer  ·  ← zurück",18,RX+18,y,"#23272b"))
 
 # --- bottom: Strichvergleich (volle Breite) ---
 sy=440; sh=90
@@ -199,7 +199,8 @@ KB_ROWS=[
   (58, [("<",">"),("y","Y"),("x","X"),("c","C"),("v","V"),("b","B"),("n","N"),("m","M"),(",",";"),(".",":"),("-","_")]),
 ]
 KW,KH,KG=52,52,7; KB_TOP=176; KB_LEFT=M
-FAT_SHIFT={"6":"&","t":"T","u":"U","h":"H"}   # fette Richtungspfeile (Umschalt) – als Gold-Ecke
+FAT_SHIFT={"6":"&","t":"T","u":"U","h":"H",   # fette Pfeile (Umschalt) – als Gold-Ecke; gebogen seit 2.96
+           "2":chr(34),"0":"=","q":"Q","e":"E","o":"O","ü":"Ü","s":"S","ö":"Ö"}
 
 def cap(x,y,active):
     stroke="rgba(160,122,51,.55)" if active else "rgba(20,24,28,.16)"
@@ -278,7 +279,7 @@ def render5():
     keyboard(PF,"base",fat=FAT_SHIFT)        # dünn gross, fett als Gold-Ecke oben rechts (wie im Web)
     txt(K,"Eigener Font ‹Goetheanum Pfeile›: Taste tippen. Der kleine Gold-Pfeil oben rechts = mit Umschalt (fett).",9.5,M,458,"#737a80")
 kbpage("Pfeile & Kompass","Eigener Font ‹Goetheanum Pfeile› – auf normalen Tasten, nicht Option/Alt",render5,
-       "Grund: dünne Pfeile (6 t u h), gebogene (2 0 q e o ü s ö), Kompass (y x c v). Umschalt (Gold-Ecke): fette Pfeile.",
+       "Grund: Pfeile (6 t u h), gebogene (2 0 q e o ü s ö), Kompass (y x c v). Umschalt (Gold-Ecke): fett.",
        "Installieren wie die anderen Schnitte. Web: eingebettet, direkt tippbar – siehe icons.html.")
 open("/tmp/beipack_p5.svg","w").write("".join(S))
 cairosvg.svg2pdf(url="/tmp/beipack_p5.svg",write_to="/tmp/beipack_p5.pdf")
@@ -309,10 +310,40 @@ cairosvg.svg2pdf(url="/tmp/beipack_p6.svg",write_to="/tmp/beipack_p6.pdf")
 cairosvg.svg2png(url="/tmp/beipack_p6.svg",write_to="/tmp/beipack_p6.png",output_width=1100)
 print("page6 rendered")
 
-# splice: alle sechs Seiten frisch gerendert (voll reproduzierbar, keine Fremd-PDF mehr)
+# --- Seite 7: Kursiv (Fassung 2.95) ---
+KUP=FD+"Goetheanum-Kursiv-v2.9-Klar.otf"; KU=L(KUP)
+KVF="assets/fonts/goetheanum/Variable/Goetheanum-Kursiv-Variabel-v2.9.otf"
+def kvarL(w):
+    ft=TTFont(KVF); instantiateVariableFont(ft,{"wght":w},inplace=True); return (ft,ft.getGlyphSet(),ft.getBestCmap(),ft["head"].unitsPerEm)
+def render7():
+    lw=360; card(M,128,lw,300)
+    txt(K,"Kursiv Klar",12,M+16,154,"#23272b"); rtxt(K,"Werktitel · 440",9.5,M+lw-16,154,"#a07a33")
+    txt(KU,"Philosophie der Freiheit",22,M+16,198,"#23272b")
+    for i,zeile in enumerate(["ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz","1234567890 & € @ % ß ä ö ü"]):
+        txt(KU,zeile,14,M+16,236+i*24,"#23272b")
+    cx=txt(K,"In der ",13,M+16,334,"#23272b"); cx=txt(KU,"Philosophie der Freiheit",13,cx,334,"#23272b")
+    txt(K," fragt Steiner",13,cx,334,"#23272b")
+    txt(K,"nach dem Ursprung des freien Handelns.",13,M+16,352,"#23272b")
+    txt(K,"Nur für Werktitel im Fliesstext. Betont wird mit Laut, nie kursiv.",9.5,M+16,410,"#737a80")
+    rx=M+lw+22; rw=360; card(rx,128,rw,300)
+    txt(K,"Kursiv Variabel",12,rx+16,154,"#23272b"); rtxt(K,"Achse 190–725",9.5,rx+rw-16,154,"#a07a33")
+    for i,(w,lab) in enumerate([(190,"Flüstern"),(265,"Leise"),(350,"Ruhig"),(440,"Klar"),(580,"Deutlich"),(680,"Laut"),(725,"Schreien")]):
+        yy=190+i*30
+        txt(kvarL(w),"Goetheanum kursiv",16,rx+16,yy,"#23272b")
+        rtxt(K,lab,8.5,rx+rw-16,yy,"#9aa1a7")
+    txt(K,"Für die Gestaltung. Gleiche Stufen wie die aufrechte Variable.",9.5,rx+16,410,"#737a80")
+kbpage("Kursiv","Goetheanum Kursiv – eigene Familie, nur für Werktitel im Fliesstext",render7,
+       "Office: Familie ‹Goetheanum Kursiv› (Cmd+I bleibt Leise). Web: ‹Goetheanum› mit font-style: italic. Gestaltung: ‹Goetheanum Kursiv Variabel›.",
+       "Stilsets: ss01 a ohne Fuss, ss02 gerades l. Aus Titillium Sans Pro Italic (Chialab, SIL OFL).")
+open("/tmp/beipack_p7.svg","w").write("".join(S))
+cairosvg.svg2pdf(url="/tmp/beipack_p7.svg",write_to="/tmp/beipack_p7.pdf")
+cairosvg.svg2png(url="/tmp/beipack_p7.svg",write_to="/tmp/beipack_p7.png",output_width=1100)
+print("page7 rendered")
+
+# splice: alle sieben Seiten frisch gerendert (voll reproduzierbar, keine Fremd-PDF mehr)
 from pypdf import PdfReader, PdfWriter
 w=PdfWriter()
-for n in (1,2,3,4,5,6):
+for n in (1,2,3,4,5,6,7):
     w.add_page(PdfReader(f"/tmp/beipack_p{n}.pdf").pages[0])
 out="assets/fonts/goetheanum/Beipackzettel-Goetheanum-Schriften.pdf"
 with open(out,"wb") as f: w.write(f)

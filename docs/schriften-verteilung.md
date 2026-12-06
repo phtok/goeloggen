@@ -18,11 +18,17 @@ Session `session_01T4o46dFfUS14G6XEbxFo2k`; die Folge-Sessions lesen hier.
   - Source Sans 3 statisch, Adobe 3.052R unverändert: Regular, It, Bold,
     BoldIt (Familie «Source Sans 3») und Semibold, SemiboldIt (bei Adobe schon
     eigene Familie «Source Sans 3 Semibold»). Im Installer **Standard**.
-  - **Goetheanum Kyrillisch** (Regular, Bold) aus Titillium Web [RUS],
-    **Goetheanum Arabisch** (Regular, Bold) aus Cairo bei wght 400/700. Nur
+  - **Goetheanum Kyrillisch** (Regular, Bold) aus Titillium Web [RUS]. Nur
     Namen und Stilbits; die überlaufende alte `kern`-Tabelle von Titillium RUS
     fällt weg (Paare stehen im GPOS). Im Installer `-Kyrillisch`/`-Arabisch`
     bzw. `--kyrillisch`/`--arabisch`; schon installierte kommen von selbst mit.
+  - **Goetheanum Arabisch** (27. 11., Etappe A1, `build_arabisch.py`): aus
+    Cairo variabel auf der Hausachse (Flüstern 190 bis Schreien 725, `avar`
+    nach Stamm), fünf Office-Schnitte im Trio wie das Haus: Klar, Laut als
+    Fett, Leise als Kursiv; Ruhig und Deutlich eigene Familien. Die Installer
+    legen die fünf mit `-Arabisch`/`--arabisch` ab, die variable dazu mit
+    `-Variabel`/`--variabel`. Die alten `GoetheanumArabisch-Regular/-Bold.ttf`
+    räumt das Aufräumen ab (Muster `*goetheanum*`).
   - Aufräumen erfasst jede Kopie von Source Sans 3 (auch die variable und die
     fehlerhaft benannte `Fallback/SourceSans3-Regular.ttf`, intern
     «ExtraLight»), Source Sans Pro nicht. Systemweite Source Sans 3 ohne
@@ -87,6 +93,10 @@ Session `session_01T4o46dFfUS14G6XEbxFo2k`; die Folge-Sessions lesen hier.
   Lesetest.
 
 ## Befunde
+
+- **3.0 (26. 11.):** Entscheidvorlage Kyrillisch in die Hausschrift,
+  Arabisch als variable Schwesterdatei, Griechisch offen:
+  `docs/befunde/schriftsysteme-3.0-2026-11-26.md`.
 
 - Die Hausschrift deckt **kein** Griechisch (1/57), Kyrillisch, Hebräisch,
   Arabisch; Vietnamesisch nur 4/90. Source Sans 3 deckt Griechisch und
@@ -176,6 +186,28 @@ Session `session_01T4o46dFfUS14G6XEbxFo2k`; die Folge-Sessions lesen hier.
      Papiergruppe, nach 20–30 Durchgängen auswerten und dem Inhaber eine
      Regel «ab etwa N Wörtern Source Sans 3» vorschlagen (nicht ins
      Regelwerk ohne Freigabe).
+3. **Noto als Lesetext für alle Schriftsysteme** (Treibhaus, Frage des
+   Inhabers 31. 10.): https://werkzeuge.goetheanum.ch/lesetext-noto.html
+   Köpfe in der Hausschrift, darunter Lesetext in Source Sans 3 und Noto,
+   gleicher Grad, zehn Systeme (Latein, Griechisch, Kyrillisch direkt
+   nebeneinander; sonst Latein-Source neben dem Noto-System).
+   - **Befund Abdeckung:** Noto (Google, seit 2012) deckt rund 150
+     Schriftsysteme; Source Sans 3 nur Latein, Griechisch, Kyrillisch
+     (und Vietnamesisch). Noto Sans CJK **ist** Source Han Sans (Adobe und
+     Google gemeinsam), also für CJK keine Wahl zwischen beiden.
+   - **Befund Bild:** Noto Sans ist keine Einzelzeichnung, sondern eine
+     Sippe vieler Entwerfer mit abgestimmten Massen. Das Latein läuft
+     beim gleichen Grad sichtbar **grösser und breiter** als Source Sans 3
+     (höhere x-Höhe, offenere Weiten): derselbe deutsche Absatz in 18 px
+     ist in einer Zeile 1775 statt 1573 px lang, **13 % mehr Platz**
+     (gemessen 31. 10.). Noto Sans Arabic wirkt dagegen klein.
+   - **Empfehlung der Session:** Source Sans 3 bleibt die Lese-Grotesk für
+     Latein, Griechisch, Kyrillisch (schmaler, näher an der Hausschrift,
+     schon im Fundament). Noto ist die Reserve für jedes System, das
+     Source nicht hat (Hebräisch, Arabisch, Georgisch, Armenisch …), und
+     für CJK ohnehin dasselbe wie Source Han Sans. Entscheid beim Inhaber.
+   - Neue Probeschnitte: `notosans`, `notoarabic` (OFL, kein RFN laut
+     google/fonts), in `LIZENZEN.md` nachgetragen.
 
 3. **Schriftgrenze** (Treibhaus, gebaut 31. 10.): Blick-Werkzeug ohne Test
    und ohne Datenbank, Anschauungsmittel für das Lesbarkeits-Skillset:
@@ -207,5 +239,10 @@ Session `session_01T4o46dFfUS14G6XEbxFo2k`; die Folge-Sessions lesen hier.
 5. Signieren, sobald die Konten geklärt sind: Mac Developer ID Installer
    (`productsign`) und Notarisierung, Windows Trusted Signing. Braucht
    Secrets → vor dem Merge fragen. Danach die Warn-Schritte von der Seite.
-6. Offen, ob Mac-Benutzer ohne Adminrechte ein Paket pro Benutzer brauchen
-   (`enable_currentUserHome`); erst nach Antwort der EDV.
+6. ~~Mac-Paket auch «nur für mich»~~ (erledigt 25. 11., Entscheid des
+   Inhabers): `enable_currentUserHome` neben «für alle Benutzer». Der Weg
+   läuft als Benutzer, ruft `mac.sh --nur-ich` und installiert nach
+   `~/Library/Fonts`. Grenze: eine alte Fassung in `/Library/Fonts` kann er
+   nicht entfernen; `mac.sh` meldet sie und lässt sie stehen (auf
+   https://werkzeuge.goetheanum.ch/schriften-installieren.html gesagt). Im
+   CI geprüft als dritter Lauf (`installer -target CurrentUserHomeDirectory`).

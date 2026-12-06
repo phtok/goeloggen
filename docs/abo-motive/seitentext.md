@@ -101,8 +101,8 @@ Diese Einwände sind berechtigt und gehören auf die Seite:
 - **Der Vergleich fehlt.** Wie viele ohne Gratiszeit gekommen wären, weiss
   niemand. Die Sommer-Aktion hatte keine Gegengruppe.
 - **Die Zahl ist vorläufig.** 204 Juli-Probeabos haben weder Zahlung noch
-  Kündigung gemeldet. Für die Wochenschrift fehlt die Quote ganz; dort
-  hatte bis Mitte August niemand gekündigt.
+  Kündigung gemeldet. Bei der Wochenschrift zahlen laut Zoho am
+  4. Dezember 150 von 305 Probeabos.
 
 ### Rechenbeispiel
 
@@ -163,7 +163,7 @@ mit den Beschenkten im Herbst 2027 jetzt schon einplanen.
 ## Offen
 
 - Die 21 % sind vorläufig: 204 Juli-Probeabos ohne Zahlung oder Kündigung.
-- Wochenschrift-Konversion fehlt: 409 Probeabos stehen auf «neu».
+- Wochenschrift-Konversion aus Zoho, Stand 4. Dezember: 150 von 305 Probeabos zahlen.
 - Keine Reichweitenzahl zeigen: Die Mediadaten nennen je nach Fassung 57 000
   oder 50 600 Besuche im Monat.
 - Zwei Tonlagen: die eigene Liste über Zugehörigkeit ansprechen, die

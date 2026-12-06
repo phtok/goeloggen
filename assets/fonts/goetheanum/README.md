@@ -17,6 +17,7 @@ SIL OFL). Reparaturen und Begründung siehe
 | **Laut**  | 680 | Titel, **Wegleitung, Signaletik**, Hervorhebungen — Office-Fett (⌘B) von Klar |
 | **Icons** | — | Piktogramme & Logos (Tastatur-Belegung im Beipackzettel) |
 | **Variabel** | 190–725 | Gewichtsachse `wght` – inkl. der Extreme **Flüstern**/**Schreien** (nur hier, der Grafik vorbehalten) |
+| **Kursiv** | 440 | Nur Werktitel im Fliesstext. Office: eigene Familie ‹Goetheanum Kursiv› (⌘I bleibt Leise); Gestaltung: ‹Goetheanum Kursiv Variabel› 190–725 |
 
 ## Verwendung im Web
 
@@ -34,6 +35,69 @@ SIL OFL). Reparaturen und Begründung siehe
 ```
 
 Für Signaletik (z. B. das Kartentool) ist **Laut** der richtige Schnitt.
+
+## Neu in Fassung 2.96 (26. 11. 2026)
+
+Gleiche Dateinamen v2.9, intern Version 2.96 (aufrechte Schnitte, Variable,
+Pfeil-Schrift; die Kursive bleibt 2.95).
+
+- **Pfeile neu gezeichnet** (Entwurf 5): Arme 48°, flache Spitze, Schaft zum
+  Ende schlanker, mit der Fette deutlicher. In der Textschrift
+  `← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙`, neu dazu die gebogenen
+  `↱ ⬎ ↲ ⬑ ↰ ⬏ ↳ ⬐` (U+21B0–21B3, U+2B0E–2B11); 685 Codepunkte.
+- **‹Goetheanum Pfeile›** in derselben Form: Taste = Strich von Flüstern,
+  Umschalt = Laut. Gebogene Pfeile jetzt auch fett: Umschalt auf
+  `2 0 q e o ü s ö` (`" = Q E O Ü S Ö`, Schweizer Tastatur `è é` für ü ö).
+  Kompass unverändert. Befund `docs/befunde/pfeile-schrift-entwurf-2026-11-25.md`
+  § Bau 2.96.
+
+## Neu in Fassung 2.95 (26. 11. 2026)
+
+- **Goetheanum Kursiv.** Aus Titillium Sans Pro Italic (Chialab, SIL OFL),
+  12° Neigung, Gewichte auf die Hausschnitte abgestimmt. a mit Fuss, l mit
+  Bogen; `ss01` a ohne Fuss, `ss02` gerades l. Dateien:
+  `Office/GoetheanumKursiv.ttf`, `Variable/Goetheanum-Kursiv-Variabel-v2.9.otf`,
+  `Webfonts/woff2/Goetheanum-Kursiv-Klar.woff2` (ebenso `.woff`, und mit
+  `-v2.9-`). Im Web gleiche Familie wie die Aufrechte:
+
+  ```css
+  @font-face { font-family: "Goetheanum";
+    src: url("Webfonts/woff2/Goetheanum-Kursiv-Klar.woff2") format("woff2");
+    font-weight: 440; font-style: italic; font-display: swap; }
+  ```
+- Aufrechte Schnitte unverändert (intern 2.94). Bau:
+  `tools/goetheanum-fontfix/build_kursiv.py`, Befund
+  `docs/befunde/kursive-probe-e1-2026-10-31.md` § Bau 2.95.
+
+## Neu in Fassung 2.94 (26. 11. 2026)
+
+Gleiche Dateinamen v2.9, intern Version 2.94.
+
+- **‰ neu gebaut:** genau das `%` der Schrift plus ein zweiter Ring. Die
+  unteren Ringe stehen so weit auseinander wie zwei `o` (auf Ringgrösse) und
+  werden im Fetten etwas leichter gehalten; bisher liefen sie ab Deutlich
+  ineinander.
+- **Kapitälchen ß → ẞ** (statt `ss`): Namen bleiben unterscheidbar (Weiß, Weiss).
+
+## Neu in Fassung 2.93 (25. 11. 2026)
+
+Gleiche Dateinamen v2.9, intern Version 2.93; Codepunkte unverändert (677).
+Befund `docs/befunde/konturrichtung-kapitaelchen-2026-11-25.md`.
+
+- **Konturrichtung.** Der obere Ring von `‰` lief verkehrt herum (geerbt aus
+  v1.4.43) und lief bei synthetischem Fett zu. Mit ihm 29 weitere Glyphen je
+  Schnitt (`Ď Ŕ Ř ñ ń ź ż ; ● Ģ Ķ Ļ Ņ Ș Ț ļ ŗ ș ț` und ihre Kapitälchen,
+  Kommaakzent), 46 Icons und 8 Pfeile. Das Schriftbild ist unverändert.
+- **65 Kapitälchen** (`smcp`, mit `c2sc` für die Versalien): Umschrift
+  (`ḍ ḥ ḷ ḹ ṃ ṇ ṅ ṛ ṝ ṣ ṭ` …), Pinyin `ǎ ǐ ǒ ǔ`, `ǧ ǩ ǫ ǹ ȟ ȯ ȳ`, Punkt
+  und Strich über und unter, `ẁ ẃ ẅ ỳ ỹ ẽ ṽ ẗ`, `ə ɛ ɨ ɲ ʉ`, `ĳ`, `π`,
+  `İ`, Kapitälchen-`ẞ`. `ß` wird zu `ss`, `ﬁ ﬂ` zu `fi fl`, `µ μ` zu `m`,
+  `ȷ` zu `j`. `ƒ` bleibt (Gulden-Zeichen, kein `Ƒ` in der Schrift).
+- **Adressen.** Ohne Fassungsnummer, immer die neueste Fassung:
+  `Webfonts/woff2/Goetheanum-Variabel.woff2`,
+  `Goetheanum-Schrift-Leise|Ruhig|Klar|Deutlich|Laut.woff2`,
+  `Goetheanum-Icons.woff2`, `Goetheanum-Pfeile.woff2` (ebenso `.woff`). Die
+  alten Adressen (v2.7, v2.8) liefern ebenfalls die neueste Fassung.
 
 ## Neu in Fassung 2.92 (2. 11. 2026)
 
@@ -83,7 +147,8 @@ Abgleich mit Titillium Sans Pro (Chialab, OFL; Befund
   `Ŀ ŀ ŉ`, `₪` (in der Pro falsch geformt, Chialab-Issue #12). `¨` wächst
   jetzt mit dem Gewicht (Vorschub schrumpfte bisher). Vertikalmetriken unverändert (750/−250).
 - Für schon versandte Mails bleibt `Goetheanum-Schrift-v2.8-Deutlich`
-  (woff/woff2) erreichbar, nicht im ZIP. Vergleichskopien der v2.8 in `Befund/`.
+  (woff/woff2) erreichbar, nicht im ZIP. Vergleichskopien der v2.8 in
+  `tools/goetheanum-fontfix/befund/` (nur im Repo).
 
 ## Neu in v2.8
 

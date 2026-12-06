@@ -17,8 +17,9 @@
 #      drei Master). Zielwert = senkrechte Stammdicke des Hausschnitts
 #      (Klar: 82) geteilt durch cos(12°) – so ist der geneigte Stamm
 #      quer zur Strichrichtung so dick wie der aufrechte.
-#   2. Upright-Formen: ss01 (einstöckiges a) und ss02 (gerades l) der Pro
-#      werden zur Grundform; die Text-Formen bleiben über ss01/ss02 erreichbar.
+#   2. Mischform (Entscheid Inhaber 26. 11. 2026): a mit Fuss (ss01 der Pro,
+#      wie die aufrechte a) wird Grundform, l mit Bogen (Grundform der Pro)
+#      bleibt. ss01 = a ohne Fuss, ss02 = gerades l (nüchtern, für Gestalter).
 #      g, y, t der Pro-Kursiven entsprechen schon der Hausform.
 #   3. Vertikalmetriken wie die Hausschnitte (typo 750/−250, lineGap 0,
 #      USE_TYPO_METRICS, win/hhea gleich) – gleiche Zeilenhöhe im Satz.
@@ -26,6 +27,9 @@
 # Idempotent: feste Zeitstempel, gleicher Eingang ergibt gleiche Dateien.
 #
 # Gewichtstabelle für alle fünf Schnitte: `--tabelle` (baut nichts).
+# Seit 25. 11. 2026 (E1b) vier Schnitte: Ruhig, Klar, Deutlich, Laut – für die
+# Probe in mehreren Schnitten (kursive-probe.html). Deutlich und Laut stützen
+# sich bei 21 Glyphen auf den fortgeschriebenen Bold-Master (siehe fill_bold).
 import math, os, shutil, sys, tempfile, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,7 +39,7 @@ OUT = os.path.join(REPO, "assets/fonts/goetheanum/Probe")
 COMMIT = "65ca1530fcc8ab4a864e4f3bc87672e5b8da821f"
 MASTERS = [("Thin", 100), ("Regular", 400), ("Bold", 700)]
 SCHNITTE = [("Leise", 265), ("Ruhig", 350), ("Klar", 440), ("Deutlich", 580), ("Laut", 680)]
-BAUEN = ["Klar"]
+BAUEN = ["Ruhig", "Klar", "Deutlich", "Laut"]  # Probe E1b (25. 11.): vier Schnitte
 FAMILY = "Goetheanum Kursiv Probe"
 VERSION = "0.100"
 EPOCH = 3_844_800_000  # 31. 10. 2025 in Mac-Epoche (Sekunden seit 1904), fest
@@ -188,9 +192,9 @@ def designspace(paths, stems, instances):
 
 
 def swap_upright(font):
-    """ss01/ss02-Formen (einstöckiges a, gerades l) werden Grundform."""
+    """ss01-Form (a mit Fuss) wird Grundform, die Pro-a geht auf ss01."""
     pairs = []
-    for tag in ("ss01", "ss02"):
+    for tag in ("ss01",):  # nur das a; l bleibt mit Bogen (Mischform, Inhaber 26. 11.)
         block = re.search(r"feature %s \{(.*?)\} %s;" % (tag, tag), font.features.text, re.S)
         for base, alt in re.findall(r"sub (\S+) by (\S+);", block.group(1)):
             if base in font and alt in font and (base, alt) not in pairs:
@@ -209,8 +213,8 @@ def swap_upright(font):
         a.width, b.width = wb, wa
         a.anchors, b.anchors = anb, ana
     fea = font.features.text
-    fea = fea.replace('name "One story a";', 'name "Titillium-a (Text-Form)";')
-    fea = fea.replace('name "Straight l";', 'name "l mit Bogen (Text-Form)";')
+    fea = fea.replace('name "One story a";', 'name "a ohne Fuss (Textform)";')
+    fea = fea.replace('name "Straight l";', 'name "gerades l (nüchtern)";')
     font.features.text = fea
     return [p[0] for p in pairs]
 
@@ -254,10 +258,29 @@ def set_info(font, name, weight, angle):
     i.openTypeOS2Type = []
 
 
+def stilsets_alle_sprachen(otf):
+    """Im Sprachsystem latn/DEU der Quelle fehlen ss01/ss02, liga, ccmp, case …:
+    auf Seiten mit lang="de" griffen die Text-Formen nie (gefunden
+    25. 11. 2026). Jedes Sprachsystem bekommt die Features von latn/dflt,
+    die ihm fehlen (eigene, etwa locl, bleiben)."""
+    g = otf["GSUB"].table; fr = g.FeatureList.FeatureRecord
+    for sr in g.ScriptList.ScriptRecord:
+        d = sr.Script.DefaultLangSys
+        if not d: continue
+        ss = list(d.FeatureIndex)
+        for lr in sr.Script.LangSysRecord:
+            have = {fr[i].FeatureTag for i in lr.LangSys.FeatureIndex}
+            for i in ss:
+                if fr[i].FeatureTag not in have:
+                    lr.LangSys.FeatureIndex.append(i)
+            lr.LangSys.FeatureIndex.sort(); lr.LangSys.FeatureCount = len(lr.LangSys.FeatureIndex)
+
+
 def compile_font(font, name):
     import ufo2ft
     otf = ufo2ft.compileOTF(font, removeOverlaps=True, optimizeCFF=0,
                             useProductionNames=True)
+    stilsets_alle_sprachen(otf)
     otf["head"].created = otf["head"].modified = EPOCH
     otf.recalcTimestamp = False
     os.makedirs(OUT, exist_ok=True)

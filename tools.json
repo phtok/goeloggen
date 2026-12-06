@@ -61,6 +61,17 @@
   ],
   "tools": [
     {
+      "slug": "lesetext-noto",
+      "cat": "treibhaus",
+      "beet": "schrift",
+      "status": "intern",
+      "tag": "Treibhaus",
+      "title": "Lesetext Noto",
+      "href": "lesetext-noto.html",
+      "desc": "Source Sans 3 und Noto als Lesetext unter Köpfen in der Hausschrift, in zehn Schriftsystemen.",
+      "such": "Noto Source Sans Lesetext Lese-Grotesk Schriftsystem Griechisch Kyrillisch Hebräisch Arabisch Georgisch Armenisch Chinesisch Japanisch Koreanisch Treibhaus"
+    },
+    {
       "slug": "begleitschriften",
       "cat": "treibhaus",
       "beet": "schrift",
@@ -79,7 +90,7 @@
       "tag": "Treibhaus",
       "title": "Kursive, Probe",
       "href": "kursive-probe.html",
-      "desc": "Probe-Schnitt Goetheanum Kursiv Klar aus Titillium Sans\u00a0Pro Italic, neben Klar in Werktitel, Zitat, Fremdwort und Lede.",
+      "desc": "Probe-Schnitte Goetheanum Kursiv Ruhig, Klar, Deutlich und Laut neben der aufrechten Hausschrift: Schnitte, Grade, Werktitel, Fremdwort, Zitat.",
       "such": "Kursive Kursiv Italic Titillium Pro Probe Schnitt Werktitel Zitat Fremdwort Lede Upright Treibhaus Labor"
     },
     {
@@ -88,11 +99,23 @@
       "beet": "schrift",
       "status": "intern",
       "tag": "Treibhaus",
-      "title": "Serif-Probe",
-      "short": "Serif-Probe",
+      "title": "Serif Beta",
+      "short": "Serif Beta",
       "href": "schrift-serif-probe.html",
-      "desc": "Der Serif-Prototyp der Titillium-Familie als Goetheanum Serif Probe neben der Hausschrift: Titel, Sektionsseite, Zitat, Lede, Mengentext, Karte.",
+      "desc": "Goetheanum Serif Beta, eine Serif der Titillium-Familie für Titel und grosse Grade: Titel, Sektionsseite, Mischung mit Hausschrift und Source, Zitat, Mengentext, Karte, Zeichenvorrat.",
       "such": "Serif Antiqua Slab Titillium Pro Serif Probe Zitat Lede Mengentext Sektion Schöne Wissenschaften Treibhaus Labor"
+    },
+    {
+      "slug": "arabisch-probe",
+      "cat": "treibhaus",
+      "beet": "schrift",
+      "status": "intern",
+      "tag": "Treibhaus",
+      "title": "Goetheanum Arabisch",
+      "short": "Arabisch",
+      "href": "schrift-arabisch-probe.html",
+      "desc": "Goetheanum Arabisch, variabel auf der Achse der Hausschrift: Titel, Lede und Absatz neben Latein, gemischter Satz, sieben Schnitte, Zeichen.",
+      "such": "Arabisch Arabic Cairo Schriftsystem RTL rechts nach links Variable Schwester Probe Treibhaus"
     },
     {
       "slug": "lesetest",
@@ -520,8 +543,8 @@
       "title": "Schriften",
       "short": "Überblick",
       "href": "schriften.html",
-      "desc": "Sieben Schnitte von Flüstern bis Schreien, Variable Font und Icon-Satz – mit Download.",
-      "such": "Schrift Font Hausschrift Variable Webfont Gewichte Icons"
+      "desc": "Sieben Schnitte von Flüstern bis Schreien, Kursive, Variable Font und Icon-Satz – mit Download.",
+      "such": "Schrift Font Hausschrift Variable Webfont Gewichte Kursiv Kursive Italic Werktitel Icons"
     },
     {
       "slug": "schriften-installieren",
@@ -917,6 +940,18 @@
       "href": "apps/seelenkalender/",
       "desc": "Der Wochenspruch des Anthroposophischen Seelenkalenders — jede Woche neu, mit Blättern, Teilen und Vertiefungs-Verweisen. Erste Schleife der Lead-Maschine.",
       "such": "Seelenkalender Wochenspruch Steiner Spruch Woche Ostern Michaeli Johanni Kalender Lead"
+    },
+    {
+      "slug": "buehne-startseite",
+      "cat": "treibhaus",
+      "beet": "farbe",
+      "status": "entwurf",
+      "tag": "Stilprobe",
+      "title": "Bühne: neue Startseite",
+      "short": "Bühne Startseite",
+      "href": "buehne-startseite.html",
+      "desc": "Entwurf einer Startseite für die Goetheanum-Bühne in vier Tönen aus dem Bühnengold: Gold, Petrol, Sand und Umbra.",
+      "such": "Bühne Startseite Entwurf Spielplan Palette Bühnengold Petrol Sand Umbra Goldener Schnitt Treibhaus Labor"
     }
   ],
   "docs": [

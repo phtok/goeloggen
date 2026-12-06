@@ -773,3 +773,48 @@ comment on function public.sommer2026_kuendigungen() is
   'Sommer-Aktion 2026: gekündigte Anmeldungen als Aggregat – Tag der Kündigung, Ende des Zugangs (Uscreen access_ends_at), Abstand zur Anmeldung. Grundgesamtheit wie sommer2026_stats (View sommer2026_neuabos). Nur Summen, keine Personendaten.';
 
 grant execute on function public.sommer2026_kuendigungen() to anon, authenticated;
+
+-- =============================================================================
+-- Wochenschrift nach der Gratiszeit (Migration «sommer2026_zoho_stand»,
+-- 5. Dezember 2026)
+--
+-- Zoho ist der Wahrheitsstand für Wochenschrift-Abos. Der Export vom
+-- 4. Dezember 2026 liegt hier als eigene Tabelle, eine Zeile je Abo, ohne
+-- Namen. Er trägt keine E-Mail und lässt sich darum nicht an
+-- sommer2026_signups heften: Die Einreichungen dort bleiben auf 'neu', das
+-- Cockpit liest die Quote aus dieser Tabelle (campaign.js, wosMessQuote).
+--
+-- zustand: zahlt = aktiv oder Mahnung, mit Zahlung · laeuft_aus = bezahlt,
+-- ohne Verlängerung · gekuendigt_bezahlt = nach mindestens einer Zahlung
+-- gekündigt · nicht_umgewandelt = Probezeit abgelaufen oder vor der ersten
+-- Zahlung gekündigt · offen = Rechnung offen, noch keine Zahlung.
+create table if not exists public.sommer2026_zoho_stand (
+  id            bigint generated always as identity primary key,
+  stand         date not null default '2026-12-04',
+  beginn        date not null,
+  plan          text not null,
+  format        text not null check (format in ('papier','digital')),
+  sprache       text not null check (sprache in ('de','en')),
+  intervall     text not null check (intervall in ('monatlich','jaehrlich')),
+  waehrung      text not null check (waehrung in ('eur','chf')),
+  status_zoho   text not null,
+  zustand       text not null check (zustand in ('zahlt','laeuft_aus','gekuendigt_bezahlt','nicht_umgewandelt','offen')),
+  kuendigung    date,
+  erste_zahlung date,
+  betrag        numeric,
+  bezahlt       numeric
+);
+alter table public.sommer2026_zoho_stand enable row level security;
+revoke all on table public.sommer2026_zoho_stand from anon, authenticated;
+
+-- Nur Abos mit Beginn in der Aktionsfrist (aktion_ende), nur Summen.
+create or replace function public.sommer2026_wos_stand()
+returns table(stand date, zustand text, format text, sprache text, intervall text, waehrung text, n bigint, bezahlt numeric)
+language sql security definer set search_path to 'public' as $$
+  select max(z.stand) over (), z.zustand, z.format, z.sprache, z.intervall, z.waehrung,
+         count(*)::bigint, coalesce(sum(z.bezahlt), 0)
+    from public.sommer2026_zoho_stand z
+   where z.beginn <= coalesce((select nullif(value,'')::timestamptz from public.sommer2026_config where key = 'aktion_ende'), '2026-08-11 23:59:59+02')::date
+   group by z.stand, z.zustand, z.format, z.sprache, z.intervall, z.waehrung;
+$$;
+grant execute on function public.sommer2026_wos_stand() to anon, authenticated;
