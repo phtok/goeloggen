@@ -5,34 +5,31 @@ Etappe K1. Bild: `docs/befunde/kyrillisch-k1-probe.png` (SVG daneben),
 gebaut mit `tools/goetheanum-fontfix/proof_kyrillisch_k1.py --png`; zwei
 Läufe ergeben dasselbe SVG.
 
-## Ergebnis
+## Entscheid des Inhabers (6. 12. 2026)
 
-| Gruppe | Zahl | Herkunft |
-|---|---|---|
-| Aus Hausbuchstaben | 24 | 22 laut Plan (А В Е Ё І Ї К М Н О Р С Т Х, е ё і ї о р с х) + а у in Upright-Logik |
-| Neu zu zeichnen | 50 | Form nach Goetheanum Kyrillisch Regular (Titillium Web [RUS]) |
-| Zusammen | 74 | Russisch und Ukrainisch vollständig |
+‹Ich würde so wenig wie möglich mischen! Das Kyrillisch orientiert sich
+nicht an der Titillium Upright.› Auf die Rückfrage: alle 74 Zeichen aus der
+Vorlage (‹em›).
 
-Der Plan nannte 51 neue Zeichen; mit а = a des Hauses sind es 50 (die
-Vorlage vom 26. 11. zählte 23 Hausbuchstaben, а war schon dabei), mit у = y
-des Hauses ebenfalls aus dem Bestand.
-
-## Zum Entscheid
-
-1. **а einstöckig wie das a des Hauses** (Vorlage: zweistöckig). Vorschlag ja:
-   sonst stehen im selben Satz zwei verschiedene a.
-2. **у gerade wie das y des Hauses** (Vorlage: gebogener Abstrich).
-   Vorschlag ja, aus demselben Grund.
-3. **Die übrigen 50 folgen der Vorlage** (russische Grundformen: д und л mit
-   flachem Fuss bzw. gebogenem Bein; bulgarische Formen über `locl` später).
+- **Alle 74 Zeichen nach Vorlage** Goetheanum Kyrillisch Regular (Titillium
+  Web [RUS]): а zweistöckig, у mit gebogenem Abstrich, russische Grundformen.
+- **Keine Komponenten aus Hausbuchstaben**, auch nicht für А В Е К … е о р с
+  х. Der Plan vom 26. 11. (22 Komponenten, Upright-Logik für а у) ist damit
+  ersetzt.
+- **Bewusster Preis:** Die Vorlage ist breiter als das Haus (Н 675 gegen
+  619, е 505 gegen 454, um 40 bis 55 Einheiten). In gemischten Zeilen ist
+  das kyrillische К breiter als das lateinische K.
 
 ## Grenzen der Probe
 
-- Blau ist Vorlage, nicht gezeichnet: Strich 77 statt 82 (Klar), darum
-  wirken die blauen Zeichen leichter.
+- Gezeigt ist die Vorlage, nicht der Bau: Strich 77 statt 82 (Klar), darum
+  wirken die blauen Zeichen leichter als das Latein.
 - Satz ohne Kerning, nur Vorschübe.
 
 ## Danach (K2)
 
-50 Zeichen in sechs Mastern, к aus k des Hauses abgeleitet, Kerning,
-`proof_variable_axis.py --alle`.
+74 Zeichen aus der Vorlage auf die Hausachse bringen: Strich und Gewicht je
+Master (Flüstern bis Schreien), sechs Master gleich gebaut (die Quelle ist
+nicht interpolationsfähig, 40 von 74 Zeichen mit anderer Punktzahl je
+Gewicht), Kerning, `proof_variable_axis.py --alle`. Bulgarisch (`locl`)
+später.
