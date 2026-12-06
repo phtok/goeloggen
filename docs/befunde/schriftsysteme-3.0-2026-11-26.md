@@ -101,4 +101,5 @@ Arabisch extra ist sehr gut. Griechisch in Source Sans reicht aus.›
 | A1 | Cairo variabel umbenennen, `avar` auf die Hausachse, fünf statische Schnitte, Installer, `unicode-range` in `tokens.css` | Goetheanum Arabisch variabel, Probe-Seite |
 | | **A1 erledigt (27. 11.)**; `tokens.css` am 1. 12. nach Freigabe des Inhabers (Design-System 1.33.0). Bau `tools/goetheanum-fontfix/build_arabisch.py`; Probe https://werkzeuge.goetheanum.ch/schrift-arabisch-probe.html | |
 | K1 | 22 Komponenten-Zeichen und Plan der 51 Formen (Upright-Logik für а у), Probe in Klar | Probe-Bild, Entscheid zu den Formen |
+| | **K1 Probe (6. 12.)**: `docs/befunde/kyrillisch-k1-2026-12-06.md`, Bild `kyrillisch-k1-probe.png`; Entscheid des Inhabers zu а у offen | |
 | K2 | 51 Zeichen in sechs Mastern, Kerning, Prüfer (`proof_variable_axis.py --alle`) | Hausschrift 3.0-Kandidat |
