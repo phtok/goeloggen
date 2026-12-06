@@ -328,3 +328,14 @@ OFL, @fontsource-variable/source-serif-4) neben Hausschrift und Beta:
   Daten trägt.
 - Offen: Entscheid des Inhabers, welche Mischung (Bild, fünf Felder); vor
   einer Aufnahme Abgleich mit dem Regelwerk (Lesbarkeit, Schrift-Grenze).
+
+## Zurückgestellt (6. 12. 2026)
+
+Inhaber nach Ansicht der Serif-Kursive als Zitat-Block (#813, geschlossen,
+nicht gemergt): ‹Ich habe mich geirrt. Sieht nicht gut aus. Wir stellen das
+ganze Serif-Projekt zurück. Alle Spuren von den zugänglichen Seiten
+entfernen.› Entfernt: Probe-Seite `schrift-serif-probe.html`, Eintrag
+`serif-probe` in `tools.json`, Download-Karte in `schriften.html`. Im Repo
+bleiben als Archiv: Fonts und ZIP unter `assets/fonts/proben/goetheanum-serif-beta/`
+(nicht mehr verlinkt), Bauskripte `build_serif_beta.py`,
+`probe_serif_kraeftig.py`, dieser Befund. Kein Teil von 3.0.

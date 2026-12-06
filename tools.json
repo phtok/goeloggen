@@ -94,18 +94,6 @@
       "such": "Kursive Kursiv Italic Titillium Pro Probe Schnitt Werktitel Zitat Fremdwort Lede Upright Treibhaus Labor"
     },
     {
-      "slug": "serif-probe",
-      "cat": "treibhaus",
-      "beet": "schrift",
-      "status": "intern",
-      "tag": "Treibhaus",
-      "title": "Serif Beta",
-      "short": "Serif Beta",
-      "href": "schrift-serif-probe.html",
-      "desc": "Goetheanum Serif Beta, eine Serif der Titillium-Familie für Titel und grosse Grade: Titel, Sektionsseite, Mischung mit Hausschrift und Source, Zitat, Mengentext, Karte, Zeichenvorrat.",
-      "such": "Serif Antiqua Slab Titillium Pro Serif Probe Zitat Lede Mengentext Sektion Schöne Wissenschaften Treibhaus Labor"
-    },
-    {
       "slug": "arabisch-probe",
       "cat": "treibhaus",
       "beet": "schrift",
