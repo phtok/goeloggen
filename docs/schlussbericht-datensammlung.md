@@ -267,7 +267,9 @@ anfallen — niemand muss sie aktiv beschaffen:
   ob sie überhaupt erschienen sind, ist unbestätigt.
 - **Abgleich Wochenschrift gegen Zoho** — erledigt am 5. Dezember 2026:
   305 Abos in Zoho gegen 409 gezählte Einreichungen, 150 zahlen
-  (`docs/wochenschrift-zoho-04-12.md`). Stand davor: 359 WoS-Anmeldungen sind Paperform-
+  (`docs/wochenschrift-zoho-04-12.md`). Am 6. Dezember ergänzt um das
+  Bleiben je Weg, Welle und Gruppe, über die Anlagezeit statt E-Mail
+  (`docs/wochenschrift-zoho-06-12.md`). Stand davor: 359 WoS-Anmeldungen sind Paperform-
   Einreichungen; Zoho ist der Wahrheitsstand für Abonnements. Ohne Abgleich
   bleibt offen, wie viele Dubletten oder Fehleinträge die 406 WoS-Anmeldungen
   enthalten. (goetheanum.tv braucht das nicht — dort schreibt der Webhook
