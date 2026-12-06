@@ -305,3 +305,26 @@ und kursiv, im selben Lauf wie Regular und Italic
 - Im ZIP (vier OTF) und auf https://werkzeuge.goetheanum.ch/schrift-serif-probe.html.
 - Grenze: x-Höhe und Versalhöhe wachsen um 4, die Grundlinie sinkt um 4
   (senkrechter Versatz symmetrisch); bei Titelgraden nicht sichtbar.
+
+## Urteil und Gegenprobe Source Serif 4 (6. 12. 2026)
+
+Auf Frage des Inhabers (‹Beurteile diese Serifenschrift ehrlich!›): Als
+Hausschrift trägt die Beta nicht, als gelegentliche Titelschrift ist sie
+vertretbar. Gründe: Sans-Gerüst mit angesetzten Platten (52 zu Stamm 82),
+24 % breiter als die Hausschrift Deutlich (Titel brechen früher), Akzente,
+Zeichen und Kerning aus der Sans entliehen, Deutlich maschinell, Quelle ein
+Prototyp ohne Weiterentwicklung. Empfehlung: Beta einfrieren; falls eine
+Serif gebraucht wird, Source Serif 4 prüfen. ‹em›.
+
+Gegenprobe (Bild: [serif-source-serif-4-probe-2026-12-06.png](serif-source-serif-4-probe-2026-12-06.png)),
+Titel 54 px, Text 19 px, Source Serif 4 variabel (wght 200–900, opsz 8–60,
+OFL, @fontsource-variable/source-serif-4) neben Hausschrift und Beta:
+
+- Source Serif 4 Semibold hält den Titel auf einer Zeile wie die
+  Hausschrift; die Beta Deutlich bricht in zwei.
+- Satz: Latein mit Ł Ø Œ, Kyrillisch, Griechisch, echte Kursive, optische
+  Grössen (Titel feiner, Text offener) aus einer Datei.
+- Familie: Schwester der Source Sans 3, die im System schon Lesetext und
+  Daten trägt.
+- Offen: Entscheid des Inhabers, welche Mischung (Bild, fünf Felder); vor
+  einer Aufnahme Abgleich mit dem Regelwerk (Lesbarkeit, Schrift-Grenze).
