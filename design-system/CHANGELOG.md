@@ -34,6 +34,14 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
   das System über das freie Plugin „Tokens Studio for Figma" importieren
   wollen – ohne Figma-API, ohne Zugriff auf unsere Konten.
 
+## 6. Dezember 2026 — Serif-Projekt zurückgestellt (Version des Systems unverändert)
+
+**Was.** Probe-Seite, Werkzeug-Eintrag und Download-Karte der Serif Beta
+entfernt; die Serif-Kursive für Zitate (#813) nicht aufgenommen. **Warum.**
+Inhaber 6. 12.: ‹Sieht nicht gut aus. Wir stellen das ganze Serif-Projekt
+zurück.› **Wirkung.** Keine Serif auf zugänglichen Seiten; Fonts und Skripte
+bleiben als Archiv (`docs/befunde/serif-probe-2026-10-31.md`).
+
 ## 6. Dezember 2026 — Serif Beta 0.4: Deutlich (Ergänzung, Version des Systems unverändert)
 
 **Was.** Serif Beta im Schnitt Deutlich (580), aufrecht und kursiv, durch
