@@ -35,6 +35,7 @@
     --b-petrol:#509696; /* # ds-ok Probe, Akzent */
     --b-sand:#cfc4aa;   /* # ds-ok Probe, Hell */
     --b-umbra:#4f4b41;  /* # ds-ok Probe, Kontrast */
+    --b-rand:clamp(20px,5vw,56px);
   }
   .artkopf{padding-block:clamp(28px,5vw,48px) var(--s6)}
   .artkopf h1{max-width:20ch;text-wrap:balance}
@@ -46,7 +47,7 @@
 
   /* --- Der Entwurf: volle Breite, eigener Rahmen -------------------------------- */
   .blatt{margin-block:var(--s6) var(--s8);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--paper)}
-  .b-in{max-width:var(--maxw);margin:0 auto;padding-inline:clamp(20px,5vw,56px)}
+  .b-in{max-width:var(--maxw);margin:0 auto;padding-inline:var(--b-rand)}
   .blatt a{color:inherit;text-decoration:none}
   .blatt h2,.blatt h3,.blatt p,.blatt span{hyphens:manual}
   .blatt img{height:auto;max-width:100%}
@@ -59,12 +60,13 @@
   .b-nav{display:flex;flex-wrap:wrap;gap:0 var(--s5);font-family:var(--font-display);font-size:var(--t-small);font-weight:var(--w-klar)}
   .b-nav a{display:inline-flex;align-items:center;min-height:var(--tap)}
   .b-nav a:hover,.b-nav a:focus-visible{color:var(--b-sand)}
-  .b-heute{padding-block:clamp(28px,6vw,80px) clamp(36px,7vw,88px);display:grid;gap:var(--s6)}
-  .b-heute figure{margin:0;order:-1}
+  .b-heute{padding-block:0 clamp(36px,7vw,88px);display:grid;gap:var(--s6)}
+  .b-heute figure{margin:0 calc(-1 * var(--b-rand));order:-1;background:var(--b-gold);padding:var(--b-rand)}
   .blatt .b-heute figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
   @media(min-width:820px){
-    .b-heute{grid-template-columns:minmax(0,1fr) minmax(0,24rem);align-items:end;gap:var(--s8)}
-    .b-heute figure{order:0}
+    .b-heute{grid-template-columns:minmax(0,1fr) minmax(0,26rem);align-items:stretch;gap:var(--s8);padding-block:0}
+    .b-heute > div{align-self:end;padding-block:clamp(28px,6vw,80px) clamp(36px,7vw,88px)}
+    .b-heute figure{order:0;margin:0;display:flex;align-items:flex-end;padding:var(--s7) var(--s6)}
   }
   .b-wann{display:flex;align-items:center;gap:var(--s3);font-family:var(--font-display);font-size:var(--t-small);font-weight:var(--w-deutlich);color:var(--b-sand)}
   .b-wann::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--b-petrol);flex:none}
@@ -78,9 +80,9 @@
   /* Spielplan: Papier, Ziffern in Gold */
   .b-plan{padding-block:clamp(36px,6vw,72px)}
   .b-titel{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s6);margin-bottom:var(--s5)}
-  .b-titel h2{font-family:var(--font-display);font-weight:var(--w-deutlich);font-size:var(--t-h1);line-height:var(--lh-tight)}
+  .b-titel h2{font-family:var(--font-display);font-weight:var(--w-deutlich);font-size:var(--t-h1);line-height:var(--lh-tight);color:var(--b-gold)}
   .b-titel p{font-family:var(--font-text);font-size:var(--t-small);color:var(--muted)}
-  .b-reihe{list-style:none;margin:0;padding:0;border-top:2px solid var(--b-gold)}
+  .b-reihe{list-style:none;margin:0;padding:0;border-top:3px solid var(--b-gold)}
   .b-reihe li{display:grid;grid-template-columns:minmax(3.4rem,auto) minmax(0,1fr);gap:var(--s1) var(--s4);padding-block:var(--s5);border-bottom:1px solid var(--line)}
   .b-reihe li > *{grid-column:2}
   .b-reihe .b-bild{display:none;grid-column:3;grid-row:1 / span 3;width:72px;height:72px;object-fit:cover;align-self:start}
@@ -110,8 +112,8 @@
   @media(min-width:820px){.b-drei{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .b-drei article{border-top:3px solid var(--b-umbra);padding-top:var(--s4)}
   .blatt .b-drei .b-plakat{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;margin-bottom:var(--s4);background:var(--b-umbra)}
-  .blatt .b-drei .b-schrift{display:flex;align-items:flex-end;padding:var(--s4)}
-  .b-drei .b-schrift h3{margin:0;color:var(--on-accent)}
+  .blatt .b-drei .b-schrift{display:flex;align-items:flex-end;padding:var(--s4);background:var(--b-gold)}
+  .b-drei .b-schrift h3{margin:0;color:var(--on-accent);font-size:max(1.5rem,var(--t-h2))}
   .b-drei .b-jahr{font-family:var(--font-text);font-size:var(--t-small);font-weight:600;color:var(--b-umbra)}
   .b-drei h3{margin-top:var(--s1);font-family:var(--font-display);font-weight:var(--w-laut);font-size:var(--t-h2);line-height:1.1;color:var(--b-umbra);text-wrap:balance}
   .b-drei p{margin-top:var(--s3);font-family:var(--font-display);font-size:var(--t-body);font-weight:var(--w-klar);line-height:var(--lh-min);color:var(--b-umbra);max-width:30ch}
@@ -123,7 +125,7 @@
   @media(min-width:820px){.b-ensemble{grid-template-columns:minmax(0,16rem) minmax(0,1.2fr) minmax(0,1fr);align-items:end;column-gap:var(--s8)}}
   .b-ensemble h2{font-family:var(--font-display);font-weight:var(--w-laut);font-size:clamp(2rem,1.3rem + 3.4vw,3.6rem);line-height:1;max-width:12ch;text-wrap:balance}
   .b-ensemble .b-progr{margin-top:var(--s4);font-family:var(--font-display);font-size:var(--t-lede);line-height:var(--lh-min);color:var(--muted);max-width:28ch;text-wrap:balance}
-  .b-wege{list-style:none;margin:0;padding:0;border-top:2px solid var(--b-gold)}
+  .b-wege{list-style:none;margin:0;padding:0;border-top:3px solid var(--b-gold)}
   .blatt .b-wege a{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid var(--line);font-family:var(--font-display);font-size:var(--t-body);font-weight:var(--w-deutlich);color:var(--ink)}
 
   /* Fuss: Umbra */
