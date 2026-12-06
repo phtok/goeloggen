@@ -67,6 +67,15 @@ Rolle im Regelwerk, nicht im Paket; Angebot auf
 https://werkzeuge.goetheanum.ch/schriften.html#download, Seite
 https://werkzeuge.goetheanum.ch/schrift-serif-probe.html.
 
+## 6. Dezember 2026 — S01: Kursiv für Werktitel (Regel)
+
+**Was.** S01 neu gefasst: Kursiv nur für Werktitel im Fliesstext
+(Goetheanum Kursiv Klar, im Web `<cite>`); nie zur Betonung, nicht für
+Zitate, Fremdwörter, Lede oder Titel. `base.css`: `cite{font-style:italic}`.
+**Warum.** Entscheid des Inhabers 6. 12. (‹em› auf den Vorschlag im Befund
+`docs/befunde/kursive-probe-e1-2026-10-31.md`). **Wirkung.** `<cite>` steht
+überall in der echten Kursive; sonst ändert sich nichts.
+
 ## 26. November 2026 — Pfeile Fassung 2.96 (Schrift, Version des Systems unverändert)
 
 **Was.** Pfeile nach Entwurf 5 (Arme 48°, flache Spitze, Verlauf mit der
