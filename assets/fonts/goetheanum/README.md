@@ -36,6 +36,12 @@ SIL OFL). Reparaturen und Begründung siehe
 
 Für Signaletik (z. B. das Kartentool) ist **Laut** der richtige Schnitt.
 
+## Icons: Pfeile in der Form von 2.96 (6. 12. 2026)
+
+Die 16 Pfeil-Icons (U+E260–E26F, Einzeldateien `pfeil-*`) tragen die Form der
+‹Goetheanum Pfeile› 2.96; es gibt nur noch eine Pfeilform. Kompass unverändert.
+Gleiche Dateinamen, Icon-Font intern 2.96, Einzeldateien-ZIP neu gepackt.
+
 ## Neu in Fassung 2.96 (26. 11. 2026)
 
 Gleiche Dateinamen v2.9, intern Version 2.96 (aufrechte Schnitte, Variable,

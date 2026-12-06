@@ -101,6 +101,11 @@ Zitate, Fremdwörter, Lede oder Titel. `base.css`: `cite{font-style:italic}`.
 `docs/befunde/kursive-probe-e1-2026-10-31.md`). **Wirkung.** `<cite>` steht
 überall in der echten Kursive; sonst ändert sich nichts.
 
+## 6. Dezember 2026 — Icon-Pfeile in der Form von 2.96 (Schrift, Version des Systems unverändert)
+
+Die 16 Pfeil-Icons (Icon-Font U+E260–E26F, Einzeldateien `pfeil-*`) übernehmen
+die Pfeilform der Pfeil-Schrift 2.96; eine Pfeilform im ganzen Paket.
+
 ## 26. November 2026 — Pfeile Fassung 2.96 (Schrift, Version des Systems unverändert)
 
 **Was.** Pfeile nach Entwurf 5 (Arme 48°, flache Spitze, Verlauf mit der

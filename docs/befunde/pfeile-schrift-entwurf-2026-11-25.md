@@ -231,3 +231,9 @@ Laut 0,72). Bauplan wie empfohlen:
   von ↱ ↰ eher als Haken. Die Unicode-Vorbilder biegen um 90°.
 - **Nicht angefasst:** Icon-Font und Einzeldateien (`pfeil-*.svg/png/pdf`)
   zeigen die alte Form; die Kursive (2.95) trägt die Pfeile der Pro.
+
+## Icons in 2.96 (6. 12. 2026)
+
+Die 16 Pfeil-Icons des Icon-Fonts (U+E260–E26F) stammen jetzt aus der
+Pfeil-Schrift 2.96 (`tools/goetheanum-fontfix/build_v296_icons.py`); dieselben
+Glyphnamen, derselbe Kasten, Kompass unverändert. Einzeldateien und ZIP neu.

@@ -115,6 +115,21 @@ python3 pack_release_zip.py
 python3 webfont_adressen.py
 ```
 
+## Fassung 2.96, Icon-Font (6. 12. 2026)
+Die 16 PUA-Pfeile des Icon-Fonts (U+E260–E26F) aus der Pfeil-Schrift 2.96
+übernommen (gleiche Glyphnamen, gleicher Kasten). Liest Icons und Pfeile aus
+git, zweiter Lauf bitgleich.
+```bash
+python3 build_v296_icons.py
+python3 konturrichtung.py ../../assets/fonts/goetheanum/Fonts/Goetheanum-Icons-v2.9.otf
+python3 build_office_ttf.py Icons
+python3 webfont_adressen.py
+python3 normalize_icon_svgs.py             # Einzeldateien + ZIP
+python3 pack_release_zip.py
+```
+Die Neuerzeugung der Einzeldateien zieht auch zwölf ältere Icons nach
+(Konturrichtung aus 2.93, `bioabfall`, `wc-*` u. a.); Form unverändert.
+
 ## Fassung 2.96: Pfeile nach Entwurf 5 (26. 11. 2026)
 Pfeil-Schrift neu gezeichnet (dünn = Flüstern, fett = Laut, gebogene auch fett),
 Textschrift: zehn Pfeile in derselben Form, acht gebogene dazu. Form in
