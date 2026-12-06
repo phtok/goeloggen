@@ -35,6 +35,7 @@
     --b-petrol:#509696; /* # ds-ok Probe, Akzent */
     --b-sand:#cfc4aa;   /* # ds-ok Probe, Hell */
     --b-umbra:#4f4b41;  /* # ds-ok Probe, Kontrast */
+    --b-kopfgold:#857347; /* # ds-ok Probe: Bühnengold abgedunkelt (H 43, S 30, L 40), trägt Weiss 4.6:1 */
     --b-rand:clamp(20px,5vw,56px);
   }
   .artkopf{padding-block:clamp(28px,5vw,48px) var(--s6)}
@@ -53,15 +54,15 @@
   .blatt img{height:auto;max-width:100%}
 
   /* Vorhang: Umbra trägt Weiss */
-  .b-vorhang{background:var(--b-umbra);color:var(--on-accent)}
-  /* Heute: das Bühnengold als ganzes Band; Weiss nur in grosser Schrift (≥24 px, 3.75:1) */
-  .b-goldband{background:var(--b-gold);color:var(--on-accent)}
+  .b-vorhang{background:var(--b-kopfgold);color:var(--on-accent)}
+  /* Heute: Umbra trägt Weiss und Sand; Petrol ist die eine Handlung */
+  .b-goldband{background:var(--b-umbra);color:var(--on-accent)}
   .b-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s6);padding-block:var(--s4)}
   .b-marke{display:inline-flex;align-items:center;min-height:var(--tap)}
   .b-marke img{display:block;height:44px;width:auto}
   .b-nav{display:flex;flex-wrap:wrap;gap:0 var(--s5);font-family:var(--font-display);font-size:var(--t-small);font-weight:var(--w-klar)}
   .b-nav a{display:inline-flex;align-items:center;min-height:var(--tap)}
-  .b-nav a:hover,.b-nav a:focus-visible{color:var(--b-sand)}
+  .b-nav a:hover,.b-nav a:focus-visible{box-shadow:inset 0 -2px 0 var(--on-accent)}
   .b-heute{padding-block:0 clamp(36px,7vw,88px);display:grid;gap:var(--s6)}
   .b-heute figure{margin:0 calc(-1 * var(--b-rand));order:-1}
   .blatt .b-heute figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
@@ -69,9 +70,9 @@
     .b-heute{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end;gap:var(--s8);padding-block:clamp(28px,6vw,80px) clamp(36px,7vw,88px)}
     .b-heute figure{order:0;margin:0}
   }
-  .b-wann{font-family:var(--font-display);font-size:1.5rem;line-height:1.2;font-weight:var(--w-deutlich);color:var(--on-accent)}
+  .b-wann{font-family:var(--font-display);font-size:var(--t-small);font-weight:var(--w-deutlich);color:var(--b-sand)}
   .b-heute h2{margin-top:var(--s4);font-family:var(--font-display);font-weight:var(--w-laut);font-size:clamp(2.4rem,1.6rem + 2.6vw,3.75rem);line-height:1;letter-spacing:-.01em;max-width:11ch;text-wrap:balance;color:var(--on-accent)}
-  .b-heute .b-was{margin-top:var(--s5);font-family:var(--font-display);font-size:max(1.5rem,var(--t-lede));font-weight:var(--w-klar);line-height:var(--lh-min);color:var(--on-accent);max-width:40ch}
+  .b-heute .b-was{margin-top:var(--s5);font-family:var(--font-display);font-size:var(--t-lede);font-weight:var(--w-klar);line-height:var(--lh-min);color:var(--b-sand);max-width:40ch}
   .b-tun{margin-top:var(--s7);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) var(--s6)}
   .blatt .b-karten{display:inline-flex;align-items:center;min-height:56px;padding:0 var(--s7);border-radius:var(--r-pill);background:var(--b-petrol);color:var(--on-accent);font-family:var(--font-display);font-weight:var(--w-deutlich);font-size:1.5rem;line-height:1}
   .b-karten:hover,.b-karten:focus-visible{filter:brightness(1.1)}
