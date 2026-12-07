@@ -28,6 +28,7 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
 - **Grenze:** gilt nur einzeilig; reine Text-Chips und `.seg` bleiben bei
   `--r-pill`. `1cap` liest `sCapHeight` der Schrift – in der Hausschrift vor
   breiter Nutzung messen.
+
 ## 7. Dezember 2026 — Schriften: ein Download mit allem (Version des Systems unverändert)
 
 - **Was:** `Goetheanum-Schriften.zip` ersetzt Komplett-ZIP v2.9, Office-TTF-ZIP
