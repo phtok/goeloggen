@@ -29,7 +29,7 @@ Version bleibt **3.0**, Dateinamen unverändert.
    steht mit der Oberkante auf der Versalhöhe; die Tinte von º beginnt
    drei Viertel des rechten Randes von N hinter N (so dicht wie in der
    Kursive, deren № aus der Titillium Sans Pro stammt). Rechts der Rand
-   von º. Vorschub 874 (Flüstern) bis 992 (Schreien), Klar 929. Die
+   von º, darunter der Strich (§ Strich unter º). Vorschub 874 (Flüstern) bis 992 (Schreien), Klar 929. Die
    statischen Schnitte nehmen № aus der Variable an ihrem Ort.
 2. **Kerning:** links wie N (№ tritt in jeder Klasse des kern-Features als
    zweites Zeichen dort ein, wo N steht, auch im Lookup für Kyrillisch),
@@ -39,8 +39,16 @@ Version bleibt **3.0**, Dateinamen unverändert.
 4. **OS/2:** Bit 5 (Spacing Modifier Letters) und Bit 37 (Letterlike
    Symbols).
 
-## Zur Abnahme
+## Strich unter º
 
-- **Form von №:** aufrecht ohne Strich unter º, weil das º der Hausschrift
-  keinen hat. Die Kursive (aus der Pro) und der Entwurf v2.7
-  (`assets/entwuerfe/numero.svg`) tragen einen Strich.
+**Entscheid des Inhabers 7. 12. 2026** (‹em› auf die Empfehlung nach dem
+Vergleich `qualitaet-q1b-nummer-vergleich.png`, PR #840): № mit Strich,
+wie Source Sans 3, Arial, Times, Calibri, Cambria, DejaVu, Inter,
+FreeSerif und die Hauskursive. Unicode beschreibt die kyrillische Form als
+N mit hochgestelltem, unterstrichenem o.
+
+- Strich so breit wie º, so dick wie die Rundung von º unten (63 in Klar),
+  Abstand 0,18 × Höhe von º (wie die Kursive: 56/306)
+- Der Strich folgt º, das mit dem Gewicht nach unten wächst: sein Zentrum
+  wandert Klar→Deutlich 60 Einheiten (Kursive 54). Als Ausnahme in
+  `proof_variable_axis.py` (`WEG_WIE_PRO`) eingetragen.

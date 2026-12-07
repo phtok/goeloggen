@@ -16,7 +16,10 @@ build_office_ttf.py, webfont_adressen.py, pack_release_zip.py.
    Variable. º steht mit seiner Oberkante auf der Versalhöhe (Oberkante N);
    der Abstand von N zu º ist drei Viertel des rechten Randes von N (wie in
    der Kursive, deren № aus der Titillium Sans Pro stammt: dort sitzt º
-   ebenso dicht). Rechts der Rand von º. Die Kursive hat № schon.
+   ebenso dicht). Rechts der Rand von º. Unter º ein Strich, so breit wie
+   º und so dick wie seine Rundung unten, im Abstand wie in der Kursive
+   (Entscheid Inhaber 7. 12.: mit Strich wie Source Sans 3, Arial, Times …,
+   Vergleich qualitaet-q1b-nummer-vergleich.png). Die Kursive hat № schon.
    Die statischen Schnitte nehmen № aus der neuen Variable an ihrem Ort.
  2 Kerning: links wie N (№ tritt in jeder Klasse und jedem Paar des
    kern-Features als zweites Zeichen dort ein, wo N steht, auch im Lookup
@@ -48,6 +51,18 @@ KSTAT = "assets/fonts/goetheanum/Fonts/Goetheanum-Kursiv-v3.0-Klar.otf"
 CUTS = K3.CUTS
 NUMERO, APOSTROPH = 0x2116, 0x02BC
 ABSTAND = 0.75                         # Anteil des rechten Randes von N zwischen N und º
+LUECKE = 0.18                          # Abstand º–Strich je Höhe von º (Kursive: 56/306)
+
+
+def strich(o_cs, ob, dx, dy):
+    """Strich unter º: so breit wie º, so dick wie seine Rundung unten,
+    Abstand LUECKE · Höhe von º (wie die Kursive). Rechteck, gegen den
+    Uhrzeigersinn (PostScript aussen)."""
+    innen = min(o_cs, key=lambda c: R.bbox(c)[3] - R.bbox(c)[1])
+    dick = R.bbox(innen)[1] - ob[1]
+    y1 = ob[1] - LUECKE * (ob[3] - ob[1]) + dy; y0 = y1 - dick
+    x0, x1 = ob[0] + dx, ob[2] + dx
+    return [(x0, y0), [("lineTo", [(x1, y0)]), ("lineTo", [(x1, y1)]), ("lineTo", [(x0, y1)]), ("lineTo", [(x0, y0)])]]   # Schluss explizit (R.contours)
 
 
 def numero(src):
@@ -60,7 +75,7 @@ def numero(src):
         n_adv, o_adv = src.adv(N)[i], src.adv(o)[i]
         x = nb[2] + ABSTAND * (n_adv - nb[2])          # Tinte º beginnt hier
         dx, dy = x - ob[0], nb[3] - ob[3]
-        ms.append(list(n_cs) + B.move(o_cs, dx, dy))
+        ms.append(list(n_cs) + B.move(o_cs, dx, dy) + [strich(o_cs, ob, dx, dy)])
         advs.append(x + (ob[2] - ob[0]) + (o_adv - ob[2]))
     return ms, advs
 
