@@ -42,6 +42,9 @@ WEG_WIE_PRO |= {0x042A}
 # У: wandert aufrecht 27 (Arm der Vorlage); in der Kursive kommt die Neigung
 # der senkrechten Wanderung dazu, 41 (K4, 7. 12. 2026)
 WEG_WIE_PRO |= {0x0423}
+# №: der Strich folgt º, das mit dem Gewicht nach unten wächst (Oberkante auf
+# Versalhöhe), Klar→Deutlich 60; in der Kursive (№ der Pro) 54 (Q1b, 7. 12. 2026)
+WEG_WIE_PRO |= {0x2116}
 # Gefüllte Listenzeichen (ss04, ss06; E3, Fassung 2.91): ausgespartes Zeichen wird
 # mit dem Gewicht fetter, die Tinte also weniger – Fläche muss hier FALLEN.
 INVERS_FEATS = ("ss04", "ss06")
