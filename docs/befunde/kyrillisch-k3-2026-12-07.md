@@ -5,6 +5,8 @@ Etappe K3. Quellen: K2 (`kyrillisch-k2-2026-12-07.md`, abgenommen 7. 12.).
 
 ## Ergebnis
 
+Vom Inhaber abgenommen am 7. 12. 2026 (Probe).
+
 Die 74 Zeichen aus K2 stehen in allen ausgelieferten Dateien, intern
 Fassung **2.97** (Dateinamen bleiben `v2.9`, der Sprung auf 3.0 ist V1).
 
