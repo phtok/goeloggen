@@ -127,6 +127,20 @@ D: Director of progect
 
 
 
+===========================================================================
+ORIGINAL VERSION — Titillium Web [RUS by Daymarius] (Cyrillic, since 2.97)
+===========================================================================
+
+Copyright (c) 2009-2011 by Accademia di Belle Arti di Urbino and students of
+MA course of Visual design. Some rights reserved. Cyrillic extension by
+Daymarius. No Reserved Font Name.
+
+The Cyrillic letters of the Goetheanum Schriften (U+0401–U+0491, 74
+characters) are a Modified Version of Titillium Web [RUS by Daymarius]: one
+point structure for all weights, masters on the Goetheanum weight axis,
+kerning from the Goetheanum fonts. Build:
+tools/goetheanum-fontfix/build_kyrillisch_k2.py and build_kyrillisch_k3.py.
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL

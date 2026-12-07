@@ -122,8 +122,8 @@ teilt.
 | K1 | Kyrillisch: Probe, Formen-Entscheid | | erledigt 6. 12. |
 | D1 | Ein Download mit allem, Arabisch und Kursive auf den Seiten (#821) | | erledigt 7. 12. |
 | K2 | 74 kyrillische Zeichen nach Vorlage in sechs Mastern, Kerning, `proof_variable_axis.py --alle`, Probe in allen Schnitten | Opus | erledigt 7. 12., abgenommen (#823, `kyrillisch-k2-2026-12-07.md`) |
-| **K3** | Kyrillisch einbauen: statische Schnitte, Office-TTF, Webfonts, Variable; Begleitschrift ‹Goetheanum Kyrillisch› entfällt, Installer räumt sie ab; Kerning gegen Latein und Satzzeichen | Opus | offen, Quellen aus K2 |
-| K4 | Kursive Kyrillisch, in 3.0 (Entscheid Inhaber 7. 12.); zuerst prüfen, ob es eine passende kursive kyrillische Vorlage gibt | Opus | offen, nach K3 |
+| K3 | Kyrillisch einbauen: statische Schnitte, Office-TTF, Webfonts, Variable; Begleitschrift ‹Goetheanum Kyrillisch› entfällt, Installer räumt sie ab; Kerning gegen Latein und Satzzeichen | Opus | erledigt 7. 12., Fassung 2.97, Abnahme offen (`kyrillisch-k3-2026-12-07.md`) |
+| **K4** | Kursive Kyrillisch, in 3.0 (Entscheid Inhaber 7. 12.); zuerst prüfen, ob es eine passende kursive kyrillische Vorlage gibt | Opus | offen, nach K3 |
 | V1 | Versionssprung 3.0: Dateinamen `-v3.0`, Name-Tabellen, `FASSUNG` in Installern und Workflow, alle Beschreibungen (CLAUDE-REF § Schnitt-System) | Sonnet | offen |
 | Q1 | Qualität für den Dauerbetrieb: Font-Validierung (fontbakery o. ä.), Office-Test Word/PowerPoint Mac und Windows, Einbettbarkeit, Sprachenprobe DE/EN/FR/RU/UK/AR | Opus | offen |
 | Q2 | Installer signieren vor 3.0 (Entscheid Inhaber 7. 12.): Apple Developer ID (Mac, mit Notarisierung) und Windows-Zertifikat (z. B. Azure Trusted Signing); Konten legt der Inhaber an, dann Signieren in `schrift-installer.yml`, `docs/schriften-verteilung.md` | Inhaber, dann Sonnet | offen |

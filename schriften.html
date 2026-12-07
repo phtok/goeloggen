@@ -11,15 +11,14 @@
 <link rel="stylesheet" href="design-system/base.css" />
 <link rel="stylesheet" href="design-system/nav.css" />
 <style>
-  @font-face{font-family:"G Leise";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Schrift-v2.9-Leise.woff2?v=2.94") format("woff2");font-weight:400;font-display:swap}
-  @font-face{font-family:"G Ruhig";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Schrift-v2.9-Ruhig.woff2?v=2.94") format("woff2");font-weight:400;font-display:swap}
-  @font-face{font-family:"G Klar";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Schrift-v2.9-Klar.woff2?v=2.94") format("woff2");font-weight:400;font-display:swap}
-  @font-face{font-family:"G Deutlich";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Schrift-v2.9-Deutlich.woff2?v=2.94") format("woff2");font-weight:400;font-display:swap}
-  @font-face{font-family:"G Laut";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Schrift-v2.9-Laut.woff2?v=2.94") format("woff2");font-weight:400;font-display:swap}
-  @font-face{font-family:"G Variabel";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Variabel-v2.9.woff2?v=2.94") format("woff2");font-weight:190 725;font-display:swap}
+  @font-face{font-family:"G Leise";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Schrift-v2.9-Leise.woff2?v=2.97") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"G Ruhig";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Schrift-v2.9-Ruhig.woff2?v=2.97") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"G Klar";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Schrift-v2.9-Klar.woff2?v=2.97") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"G Deutlich";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Schrift-v2.9-Deutlich.woff2?v=2.97") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"G Laut";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Schrift-v2.9-Laut.woff2?v=2.97") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"G Variabel";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Variabel-v2.9.woff2?v=2.97") format("woff2");font-weight:190 725;font-display:swap}
   @font-face{font-family:"G Kursiv";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Kursiv-v2.9-Klar.woff2?v=2.95") format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:"G Arabisch";src:url("assets/fonts/goetheanum/Webfonts/woff2/GoetheanumArabisch-Variabel.woff2") format("woff2");font-weight:190 725;font-display:swap}
-  @font-face{font-family:"G Kyrillisch";src:url("assets/fonts/goetheanum/Webfonts/woff2/GoetheanumKyrillisch-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:"G Icons";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Icons-v2.9.woff2") format("woff2");font-display:block}
 
   /* Farben, Schrift, Maße, Hell-Dunkel kommen aus tokens.css/base.css. Hier nur
@@ -81,7 +80,7 @@
 
   .arabisch{font-family:"G Arabisch";font-variation-settings:"wght" 440}
   .griechisch{font-family:var(--font-text)}
-  .kyrillisch{font-family:"G Kyrillisch"}
+  .kyrillisch{font-family:"G Variabel";font-variation-settings:"wght" 440}
   .cuts.vier{grid-template-columns:repeat(2,1fr)}
   @media(max-width:480px){.cuts.vier{grid-template-columns:1fr}}
   .neu{font-family:var(--font-text);font-size:var(--t-micro);color:var(--gold-ink);border:1px solid var(--gold);border-radius:6px;padding:1px 6px;margin-left:var(--s2)}
@@ -180,11 +179,11 @@
 
   <section id="systeme"><div class="wrap">
     <div class="shead"><h2>Vier Schriftsysteme.</h2>
-      <p>Latein und Arabisch auf der Achse der Hausschrift, Kyrillisch in Goetheanum&nbsp;Kyrillisch, Griechisch in Source&nbsp;Sans&nbsp;3.</p></div>
+      <p>Latein und Kyrillisch in der Hausschrift, Arabisch auf ihrer Achse, Griechisch in Source&nbsp;Sans&nbsp;3.</p></div>
     <div class="cuts vier">
       <div class="cut"><div class="tag"><b>Latein</b><span>Goetheanum</span></div><div class="big klar">Lebendige Formen</div></div>
       <div class="cut"><div class="tag"><b>Arabisch<span class="neu">neu</span></b><span>Goetheanum Arabisch · 190–725</span></div><div class="big arabisch" lang="ar" dir="rtl">الأشكال الحية</div></div>
-      <div class="cut"><div class="tag"><b>Kyrillisch</b><span>Goetheanum Kyrillisch</span></div><div class="big kyrillisch" lang="ru">Живые формы</div></div>
+      <div class="cut"><div class="tag"><b>Kyrillisch<span class="neu">neu</span></b><span>Goetheanum · 190–725</span></div><div class="big kyrillisch" lang="ru">Живые формы</div></div>
       <div class="cut"><div class="tag"><b>Griechisch</b><span>Source Sans&nbsp;3</span></div><div class="big griechisch" lang="el">Ζωντανές μορφές</div></div>
     </div>
   </div></section>
@@ -348,9 +347,9 @@ body{ font-family:"Goetheanum", system-ui, sans-serif; }
       <div class="featbody">
         <dl class="inhalt">
           <dt>Installiert</dt>
-          <dd>Goetheanum Schrift (Klar, Laut als Fett, Leise als Kursiv), Ruhig, Deutlich, Kursiv, Icons, Pfeile; Source&nbsp;Sans&nbsp;3. Auf&nbsp;Wunsch Arabisch, Kyrillisch, Variabel. Frühere Fassungen werden zuerst entfernt.</dd>
+          <dd>Goetheanum Schrift (Klar, Laut als Fett, Leise als Kursiv), Ruhig, Deutlich, Kursiv, Icons, Pfeile; Source&nbsp;Sans&nbsp;3. Auf&nbsp;Wunsch Arabisch, Variabel. Frühere Fassungen werden zuerst entfernt.</dd>
           <dt>Ordner Einzeldateien</dt>
-          <dd>Office-TTF, Variable Fonts aufrecht und kursiv, Webfonts, Goetheanum&nbsp;Arabisch und Kyrillisch, Icons als SVG, PNG und&nbsp;PDF, Skripte für die&nbsp;IT</dd>
+          <dd>Office-TTF, Variable Fonts aufrecht und kursiv, Webfonts, Goetheanum&nbsp;Arabisch, Icons als SVG, PNG und&nbsp;PDF, Skripte für die&nbsp;IT</dd>
           <dt>Web</dt>
           <dd><a href="schrift-webfont.html">Webfont einbinden</a></dd>
           <dt>Neue Fassung</dt>

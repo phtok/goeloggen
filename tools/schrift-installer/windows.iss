@@ -5,7 +5,7 @@
 ; Das Skript entfernt alte Fassungen und installiert pro Benutzer, ohne
 ; Adminrechte. Gebaut von .github/workflows/schrift-installer.yml.
 ;
-; Still (IT):  Goetheanum-Schriften-2.9-Windows.exe /VERYSILENT /TASKS="kyrillisch,arabisch"
+; Still (IT):  Goetheanum-Schriften-2.9-Windows.exe /VERYSILENT /TASKS="arabisch,variabel"
 
 #ifndef Fassung
   #define Fassung "2.9"
@@ -42,7 +42,6 @@ de.FinishedHeadingLabel=Fertig
 de.FinishedLabelNoIcons=Die Goetheanum-Schriften {#Fassung} sind installiert. Word, PowerPoint und Co. jetzt (neu) starten.
 
 [Tasks]
-Name: "kyrillisch"; Description: "Goetheanum Kyrillisch"; Flags: unchecked
 Name: "arabisch"; Description: "Goetheanum Arabisch"; Flags: unchecked
 Name: "variabel"; Description: "Goetheanum Variabel (für die Gestaltung)"; Flags: unchecked
 
@@ -148,7 +147,6 @@ begin
   Tmp := ExpandConstant('{tmp}');
   Protokoll := Tmp + '\protokoll.txt';
   Angaben := ' -OhneRueckfrage -Quelle "' + Tmp + '"';
-  if WizardIsTaskSelected('kyrillisch') then Angaben := Angaben + ' -Kyrillisch';
   if WizardIsTaskSelected('arabisch') then Angaben := Angaben + ' -Arabisch';
   if WizardIsTaskSelected('variabel') then Angaben := Angaben + ' -Variabel';
   Befehl := '/C ""' + ExpandConstant('{sys}') + '\WindowsPowerShell\v1.0\powershell.exe"' +

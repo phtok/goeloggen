@@ -33,7 +33,7 @@ else rm -rf "${HOME:-$3}/.goetheanum-schriften"; fi
 SKRIPT
 
 # Zusätze: je eine Marke im Ordner von root bzw. des Benutzers
-for zusatz in kyrillisch arabisch variabel; do
+for zusatz in arabisch variabel; do
   mkdir -p "$BAU/$zusatz"
   cat > "$BAU/$zusatz/postinstall" <<SKRIPT
 #!/bin/bash
@@ -55,7 +55,7 @@ cp "$HIER/postinstall" "$H/postinstall"
 
 chmod 755 "$BAU"/*/postinstall "$H/mac.sh"
 paket vorbereiten "$BAU/vorbereiten"
-for zusatz in kyrillisch arabisch variabel; do paket "$zusatz" "$BAU/$zusatz"; done
+for zusatz in arabisch variabel; do paket "$zusatz" "$BAU/$zusatz"; done
 paket "" "$H"
 
 sed "s/@FASSUNG@/$FASSUNG/g" "$HIER/distribution.xml" > "$BAU/distribution.xml"
