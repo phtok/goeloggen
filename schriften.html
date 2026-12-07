@@ -19,6 +19,7 @@
   @font-face{font-family:"G Variabel";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Variabel-v2.9.woff2?v=2.94") format("woff2");font-weight:190 725;font-display:swap}
   @font-face{font-family:"G Kursiv";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Kursiv-v2.9-Klar.woff2?v=2.95") format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:"G Arabisch";src:url("assets/fonts/goetheanum/Webfonts/woff2/GoetheanumArabisch-Variabel.woff2") format("woff2");font-weight:190 725;font-display:swap}
+  @font-face{font-family:"G Kyrillisch";src:url("assets/fonts/goetheanum/Webfonts/woff2/GoetheanumKyrillisch-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:"G Icons";src:url("assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Icons-v2.9.woff2") format("woff2");font-display:block}
 
   /* Farben, Schrift, Maße, Hell-Dunkel kommen aus tokens.css/base.css. Hier nur
@@ -80,6 +81,12 @@
 
   .arabisch{font-family:"G Arabisch";font-variation-settings:"wght" 440}
   .griechisch{font-family:var(--font-text)}
+  .kyrillisch{font-family:"G Kyrillisch"}
+  .cuts.vier{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:480px){.cuts.vier{grid-template-columns:1fr}}
+  .neu{font-family:var(--font-text);font-size:var(--t-micro);color:var(--gold-ink);border:1px solid var(--gold);border-radius:6px;padding:1px 6px;margin-left:var(--s2)}
+  .hero-dl,.sec-dl{margin-top:var(--s6)} .hero-dl .btn,.sec-dl .btn{text-decoration:none}
+  .feat summary .neu{font-family:var(--font-text)} .feat summary .sname{font-weight:400}
   .inhalt{margin-top:var(--s6);margin-bottom:0;display:grid;grid-template-columns:max-content 1fr;gap:var(--s3) var(--s6);max-width:calc(var(--measure-text) + 12em)}
   .inhalt dt{font-family:var(--font-text);color:var(--muted)}
   .inhalt dd{margin:0;font-family:var(--font-text);hyphens:manual}
@@ -125,13 +132,14 @@
 
 <script src="design-system/nav.js" data-root="./" data-section="schrift" data-active="schriften"
         data-cta="Download:#download"
-        data-onpage="Variabel:#variabel|Schnitte:#schnitte|Schriftsysteme:#systeme|Features:#features|Icons:#icons|Webfont:#web|Download:#download"></script>
+        data-onpage="Variabel:#variabel|Schnitte:#schnitte|Schriftsysteme:#systeme|Feinheiten:#features|Icons:#icons|Webfont:#web|Download:#download"></script>
 
 <main>
   <div class="wrap hero">
     <div class="kick">Hausschrift · Version 2.9 (Fassung 2.95)</div>
     <h1>Goetheanum Schriften</h1>
     <p class="lede">Sieben Schnitte von Flüstern bis Schreien, eine Kursive, Arabisch auf derselben Achse – dazu ein Icon-Satz. Ein Download mit allem.</p>
+    <p class="hero-dl"><a class="btn primary" href="assets/fonts/goetheanum/Goetheanum-Schriften.zip" download>Goetheanum Schriften herunterladen</a></p>
   </div>
 
   <section id="variabel"><div class="wrap">
@@ -158,7 +166,7 @@
     </div>
     <div class="office"><span>Im Office ohne Schriftwechsel: in Klar-Text holt <b>⌘B / Strg+B</b> das fette <b>Laut</b> und <b>⌘I / Strg+I</b> das leise <b>Leise</b>.</span></div>
     <div class="cuts" style="margin-top:26px">
-      <div class="cut"><div class="tag"><b>Kursiv</b><span>440 · nur Werktitel im Fliesstext</span></div><div class="big kursiv">Handgesetzt</div></div>
+      <div class="cut"><div class="tag"><b>Kursiv<span class="neu">neu</span></b><span>440 · nur Werktitel im Fliesstext</span></div><div class="big kursiv">Handgesetzt</div></div>
     </div>
     <p style="margin-top:12px;font-size:var(--t-small);color:var(--muted);text-wrap:balance">Office: eigene Familie ‹Goetheanum&nbsp;Kursiv›, ⌘I bleibt Leise. Gestaltung: ‹Goetheanum Kursiv&nbsp;Variabel›, Flüstern bis&nbsp;Schreien.</p>
     <div class="glyph" style="margin-top:26px">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 1234567890 &amp; € @ %</div>
@@ -168,18 +176,19 @@
   </div></section>
 
   <section id="systeme"><div class="wrap">
-    <div class="shead"><h2>Drei Schriftsysteme.</h2>
-      <p>Latein und Arabisch in der Hausschrift, Griechisch in Source&nbsp;Sans&nbsp;3.</p></div>
-    <div class="cuts">
+    <div class="shead"><h2>Vier Schriftsysteme.</h2>
+      <p>Latein und Arabisch auf der Achse der Hausschrift, Kyrillisch in Goetheanum&nbsp;Kyrillisch, Griechisch in Source&nbsp;Sans&nbsp;3.</p></div>
+    <div class="cuts vier">
       <div class="cut"><div class="tag"><b>Latein</b><span>Goetheanum</span></div><div class="big klar">Lebendige Formen</div></div>
-      <div class="cut"><div class="tag"><b>Arabisch</b><span>Goetheanum Arabisch · 190–725</span></div><div class="big arabisch" lang="ar" dir="rtl">الأشكال الحية</div></div>
+      <div class="cut"><div class="tag"><b>Arabisch<span class="neu">neu</span></b><span>Goetheanum Arabisch · 190–725</span></div><div class="big arabisch" lang="ar" dir="rtl">الأشكال الحية</div></div>
+      <div class="cut"><div class="tag"><b>Kyrillisch</b><span>Goetheanum Kyrillisch</span></div><div class="big kyrillisch" lang="ru">Живые формы</div></div>
       <div class="cut"><div class="tag"><b>Griechisch</b><span>Source Sans&nbsp;3</span></div><div class="big griechisch" lang="el">Ζωντανές μορφές</div></div>
     </div>
   </div></section>
 
   <section id="features"><div class="wrap">
     <div class="shead"><h2>Feinheiten.</h2>
-      <p>Die OpenType-Funktionen und Sonderzeichen der Schrift – zum Aufklappen, mit lebendigem Beispiel im echten Schnitt (Klar).</p></div>
+      <p>Die OpenType-Funktionen und Sonderzeichen der Schrift, jede mit Beispiel im echten Schnitt (Klar).</p></div>
 
     <details class="feat" open>
       <summary>f-Ligaturen <span>liga · calt</span></summary>
@@ -189,7 +198,7 @@
       </div>
     </details>
 
-    <details class="feat">
+    <details class="feat" open>
       <summary>Versaleszett ẞ <span>U+1E9E</span></summary>
       <div class="featbody">
         <p>Das grosse Eszett für den Versalsatz – <b>STRASSE</b> bleibt ein Wort und fällt nicht auf SS zurück. Von Hand gezeichnet, je Schnitt gewichtsrichtig.</p>
@@ -197,24 +206,24 @@
       </div>
     </details>
 
-    <details class="feat">
-      <summary>Kapitälchen <span>smcp · c2sc</span></summary>
+    <details class="feat" open>
+      <summary><b class="sname">Kapitälchen<span class="neu">neu</span></b> <span>smcp · c2sc</span></summary>
       <div class="featbody">
         <p>Echte Kapitälchen für Abkürzungen, Auszeichnung und Umschrift – mit Kapitälchen-&amp; und ß&nbsp;als&nbsp;ẞ.</p>
         <div class="demo klar"><span style="font-feature-settings:'smcp'">goetheanum dornach</span>&nbsp;· <span style="font-feature-settings:'c2sc','smcp'">GmbH &amp;&nbsp;Co.</span>&nbsp;· <span style="font-feature-settings:'smcp'">kṛṣṇa&nbsp;· bǎijiā&nbsp;· weiß</span></div>
       </div>
     </details>
 
-    <details class="feat">
-      <summary>Listenzeichen in Kreis und Quadrat <span>ss03 – ss06</span></summary>
+    <details class="feat" open>
+      <summary><b class="sname">Listenzeichen in Kreis und Quadrat<span class="neu">neu</span></b> <span>ss03 – ss06</span></summary>
       <div class="featbody">
         <p>A–Z und 1–99 in Kreis oder Quadrat, als Kontur oder gefüllt – für Karten, Leitsystem und Listen. Zwei Ziffern stehen im selben Kreis. Alle Formen auf <a href="listenzeichen.html">Listenzeichen</a>.</p>
         <div class="demo klar"><span style="font-feature-settings:'ss03'">A 7 12 99</span> · <span style="font-feature-settings:'ss04'">B 3 47</span> · <span style="font-feature-settings:'ss05'">C 5</span> · <span style="font-feature-settings:'ss06'">D 24</span></div>
       </div>
     </details>
 
-    <details class="feat">
-      <summary>Pfeile <span>U+2190 – 2199</span></summary>
+    <details class="feat" open>
+      <summary><b class="sname">Pfeile<span class="neu">neu</span></b> <span>U+2190 – 2199</span></summary>
       <div class="featbody">
         <p>Zehn Pfeile in der Form der ‹Goetheanum&nbsp;Pfeile›, auf der Mitte der Versalien und Ziffern. Der Strich folgt dem Schnitt.</p>
         <div class="demo klar">Ausgang →&nbsp;Saal · Saal&nbsp;12&nbsp;↑&nbsp;· ←&nbsp;zurück</div>
@@ -222,7 +231,7 @@
       </div>
     </details>
 
-    <details class="feat">
+    <details class="feat" open>
       <summary>Kurzziffern <span>onum</span></summary>
       <div class="featbody">
         <p>Mediäval-/Kurzziffern für den Fließtext – mit Ober- und Unterlängen.</p>
@@ -230,7 +239,7 @@
       </div>
     </details>
 
-    <details class="feat">
+    <details class="feat" open>
       <summary>Ziffern proportional &amp; tabellarisch <span>Standard · tnum</span></summary>
       <div class="featbody">
         <p>Ziffern laufen <b>proportional</b> – jede so breit, wie ihre Form verlangt; die schmale 1 drängelt im Fließtext nicht. Für Spalten schaltet <b>tabellarisch</b> (tnum) auf feste, gleiche Breiten, damit gleichrangige Stellen exakt untereinander stehen.</p>
@@ -250,7 +259,7 @@
       </div>
     </details>
 
-    <details class="feat">
+    <details class="feat" open>
       <summary>Prime &amp; Doppelprime <span>U+2032 · U+2033</span></summary>
       <div class="featbody">
         <p>Maßzeichen für Fuß/Zoll, Bogenminute/-sekunde, Koordinaten – das hochgestellte Komma der Schrift, geneigt. Kein Apostroph.</p>
@@ -258,7 +267,7 @@
       </div>
     </details>
 
-    <details class="feat">
+    <details class="feat" open>
       <summary>Schlummernde 0 <span>zero</span></summary>
       <div class="featbody">
         <p>Geschrägte Null gegen die Verwechslung mit O – als zuschaltbares Feature, die runde Null bleibt Standard.</p>
@@ -266,7 +275,7 @@
       </div>
     </details>
 
-    <details class="feat">
+    <details class="feat" open>
       <summary>Striche <span>Figure-Dash · Bindestriche</span></summary>
       <div class="featbody">
         <p>Figure-Dash ‒ auf Zifferbreite für Zahlenspannen; echte Bindestriche (U+2010) und weicher Trennstrich.</p>
@@ -286,6 +295,7 @@
       </div>
       <p class="gohnote">Voller Zeichensatz: Großbuchstaben, Kleinbuchstaben, Ziffern, Akzente, Umschrift (Sanskrit, Pinyin), Währung, Brüche, Satzzeichen, Kapitälchen, Kurzziffern, Ligaturen, Versaleszett und Maßzeichen.</p>
     </div>
+    <p class="sec-dl"><a class="btn primary" href="assets/fonts/goetheanum/Goetheanum-Schriften.zip" download>Goetheanum Schriften herunterladen</a></p>
   </div></section>
 
   <section id="icons"><div class="wrap">
