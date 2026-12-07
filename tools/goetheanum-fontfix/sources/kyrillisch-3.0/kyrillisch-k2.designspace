@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="190" maximum="725" default="440"/>
+  </axes>
+  <sources>
+    <source filename="GoetheanumKyrillischK2-Master-190.ttf">
+      <location>
+        <dimension name="Weight" xvalue="190"/>
+      </location>
+    </source>
+    <source filename="GoetheanumKyrillischK2-Master-335.ttf">
+      <location>
+        <dimension name="Weight" xvalue="335"/>
+      </location>
+    </source>
+    <source filename="GoetheanumKyrillischK2-Master-420.ttf">
+      <location>
+        <dimension name="Weight" xvalue="420"/>
+      </location>
+    </source>
+    <source filename="GoetheanumKyrillischK2-Master-440.ttf">
+      <location>
+        <dimension name="Weight" xvalue="440"/>
+      </location>
+    </source>
+    <source filename="GoetheanumKyrillischK2-Master-600.ttf">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </source>
+    <source filename="GoetheanumKyrillischK2-Master-725.ttf">
+      <location>
+        <dimension name="Weight" xvalue="725"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance familyname="Goetheanum Kyrillisch K2" stylename="Flüstern">
+      <location>
+        <dimension name="Weight" xvalue="190"/>
+      </location>
+    </instance>
+    <instance familyname="Goetheanum Kyrillisch K2" stylename="Leise">
+      <location>
+        <dimension name="Weight" xvalue="265"/>
+      </location>
+    </instance>
+    <instance familyname="Goetheanum Kyrillisch K2" stylename="Ruhig">
+      <location>
+        <dimension name="Weight" xvalue="350"/>
+      </location>
+    </instance>
+    <instance familyname="Goetheanum Kyrillisch K2" stylename="Klar">
+      <location>
+        <dimension name="Weight" xvalue="440"/>
+      </location>
+    </instance>
+    <instance familyname="Goetheanum Kyrillisch K2" stylename="Deutlich">
+      <location>
+        <dimension name="Weight" xvalue="580"/>
+      </location>
+    </instance>
+    <instance familyname="Goetheanum Kyrillisch K2" stylename="Laut">
+      <location>
+        <dimension name="Weight" xvalue="680"/>
+      </location>
+    </instance>
+    <instance familyname="Goetheanum Kyrillisch K2" stylename="Schreien">
+      <location>
+        <dimension name="Weight" xvalue="725"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

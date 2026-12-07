@@ -45,6 +45,7 @@ INVERS_CPS = {0x24FF} | set(range(0x2776, 0x2780)) | set(range(0x24EB, 0x24F5))
 def feature_outputs(ft, tags):
     """Ausgaben aller Einzelersetzungen, die die Features tags erreichen
     (auch über Kontext-Lookups)."""
+    if "GSUB" not in ft: return set()
     gsub = ft["GSUB"].table; seen = set(); todo = []
     for fr in gsub.FeatureList.FeatureRecord:
         if fr.FeatureTag in tags: todo += list(fr.Feature.LookupListIndex)
@@ -64,7 +65,9 @@ def reachable(ft, cps=None):
     """Glyphen über cmap (ggf. nur cps) plus deren Einzelersetzungen in GSUB."""
     cmap = ft.getBestCmap(); names = {v: k for k, v in cmap.items()}
     seeds = {cmap[c] for c in (cps or cmap) if c in cmap}
-    out = set(seeds); gsub = ft["GSUB"].table
+    out = set(seeds)
+    if "GSUB" not in ft: return sorted(out)
+    gsub = ft["GSUB"].table
     for fr in gsub.FeatureList.FeatureRecord:
         if cps and fr.FeatureTag not in FEATS + ("liga",): continue
         for li in fr.Feature.LookupListIndex:
@@ -112,7 +115,7 @@ def main():
     for w in STUFEN:
         ft = TTFont(path); instantiateVariableFont(ft, {"wght": w}, inplace=True)
         m[w] = measure(ft, glyphs)
-    frac = base.getBestCmap()[0x2044]
+    frac = base.getBestCmap().get(0x2044)   # fehlt im Kyrillisch-Kandidaten (K2)
     def oben(g):
         f = [m[w][g]["flaeche"] for w in (440, 580, 725)]
         return (f[2] - f[1]) / (f[1] - f[0]) if f[1] - f[0] > 1 else None
