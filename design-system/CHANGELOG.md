@@ -16,6 +16,19 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
 
 ---
 
+## 7. Dezember 2026 — Chip mit Zeichen: Radius und Abstand aus der Geometrie (1.34.0)
+
+- **Anlass:** Reel von ariakitjs (‹pill buttons›): Bei voller Rundung
+  (`999px`) sitzt ein rundes Zeichen nicht konzentrisch in der Kurve, und der
+  Abstand zum Wort misst bis zur Zeilenbox statt bis zur Versalhöhe.
+- **Tokens:** `--pille-r` = `--pille-y` + 0.5lh (exakt halbe Höhe),
+  `--pille-gap` = max(`--pille-y`, `--pille-x` − (1lh − 1cap) / 2).
+- **Baustein:** `.chip.mit-zeichen` – Zeichen 1lh, links nur `--pille-y`,
+  einzeilig. Rückfall ohne `lh`/`cap`: volle Rundung, Abstand `--s2`.
+- **Grenze:** gilt nur einzeilig; reine Text-Chips und `.seg` bleiben bei
+  `--r-pill`. `1cap` liest `sCapHeight` der Schrift – in der Hausschrift vor
+  breiter Nutzung messen.
+
 ## 7. Dezember 2026 — Schriften: ein Download mit allem (Version des Systems unverändert)
 
 - **Was:** `Goetheanum-Schriften.zip` ersetzt Komplett-ZIP v2.9, Office-TTF-ZIP

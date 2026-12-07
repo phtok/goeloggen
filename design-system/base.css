@@ -114,6 +114,16 @@ section{padding:var(--s8) 0;border-top:1px solid var(--line-soft)}
 /* --- Chips & Marken (Lese-Grotesk, kleine Grade) --------------------------- */
 .chip{font-family:var(--font-text);font-size:var(--t-small);line-height:1.35;color:var(--muted);border:1px solid var(--line);border-radius:var(--r-pill);padding:var(--pille-y) var(--pille-x)}
 .chip b{color:var(--ink);font-weight:600}
+/* Chip mit Zeichen vorn: <span class="chip mit-zeichen"><svg …/>Wort</span>.
+   Das Zeichen ist 1lh hoch und sitzt konzentrisch in der Rundung; links nur
+   --pille-y Luft, rechts --pille-x. Einzeilig (nowrap), sonst stimmt der
+   Radius nicht. Ohne lh/cap bleibt die volle Rundung (Rückfall). */
+.chip.mit-zeichen{display:inline-flex;align-items:center;gap:var(--s2);white-space:nowrap;
+  padding-inline-start:var(--pille-y)}
+.chip.mit-zeichen>svg,.chip.mit-zeichen>img{flex:none;width:1lh;height:1lh}
+@supports (width:1lh) and (width:1cap){
+  .chip.mit-zeichen{border-radius:calc(var(--pille-r) + 1px);gap:var(--pille-gap)}   /* + Rand */
+}
 /* Chip mit Ton: benennt etwas (‹Referenz›, ‹Entwurf›) statt es nur zu zeigen.
    Trägt darum ganze Sätze – und braucht dafür mehr Luft als der Etiketten-Chip:
    Innenabstand aus Tokens, Zeilenhöhe wie Lesetext, Umbruch erlaubt. Der Goldton
