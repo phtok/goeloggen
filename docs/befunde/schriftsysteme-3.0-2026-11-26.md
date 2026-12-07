@@ -135,5 +135,9 @@ teilt.
 (Inhaber 7. 12.). Behoben in Fassung 2.98 (`kyrillisch-k3-2026-12-07.md`
 § Strich-Null).
 
+**Weitere Schriftsysteme** (CJK, Hebräisch, Devanagari, Thai, Georgisch,
+Armenisch, Vietnamesisch): Entscheidvorlage
+`docs/befunde/schriftsysteme-weitere-2026-12-07.md` (7. 12.), beim Inhaber.
+
 Reihenfolge: K2 → K3 → K4 → V1 → Q1 → Q1b → R1. Q2 hängt an den Konten des
 Inhabers, läuft daneben und blockiert erst R1.
