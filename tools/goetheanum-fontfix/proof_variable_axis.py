@@ -35,7 +35,8 @@ LIGEN = ()
 MAXWEG = 40
 BEWUSST_STARR = {0x2022}                         # • (Entscheid des Inhabers 30. 10. 2026)
 BEWUSST_STARR |= {0x25CF, 0x212E}               # ● ℮ aus der Pro, dort in jedem Gewicht gleich (v2.9)
-WEG_WIE_PRO = {0x019D}                           # Ɲ: Haken wandert wie in den Pro-Mastern (v2.9)
+WEG_WIE_PRO = {0x019D,                          # Ɲ: Haken wandert wie in den Pro-Mastern (v2.9)
+               0x042A}                          # Ъ: Bauch rückt Klar→Deutlich wie in der Vorlage (K2 30, kubisch 41)
 # Gefüllte Listenzeichen (ss04, ss06; E3, Fassung 2.91): ausgespartes Zeichen wird
 # mit dem Gewicht fetter, die Tinte also weniger – Fläche muss hier FALLEN.
 INVERS_FEATS = ("ss04", "ss06")

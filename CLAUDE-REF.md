@@ -51,8 +51,10 @@ Fassungsnummer).
   `tools/goetheanum-fontfix/build_begleitschriften.py`): Source Sans 3 statisch
   aus Adobe 3.052R, **unverändert und nicht umbenannt** (Entscheid Inhaber
   31. 10. 2026; Reserved Font Name «Source»), im Installer Standard.
-  **Goetheanum Kyrillisch** (aus Titillium Web [RUS]) als Option; nur Namen
-  und Stilbits gesetzt, Copyright und OFL bleiben, Herkunft in nameID 10.
+  **Kyrillisch** steht seit 7. 12. 2026 in der Hausschrift selbst (74 Zeichen
+  aus Titillium Web [RUS] auf der Hausachse, `build_k3.py`, Befund
+  `docs/befunde/kyrillisch-k3-2026-12-07.md`); die Begleitschrift ‹Goetheanum
+  Kyrillisch› entfällt, die Installer räumen sie ab.
   **Goetheanum Arabisch** als Option: variabel auf der Hausachse (Cairo,
   `avar`, `build_arabisch.py`, Flüstern 190 bis Schreien 725) und fünf
   Office-Schnitte im Trio wie das Haus (Klar, Laut als Fett, Leise als

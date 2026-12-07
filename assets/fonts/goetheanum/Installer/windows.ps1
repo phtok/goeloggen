@@ -3,19 +3,21 @@
 # Entfernt alle frueheren Goetheanum-Schriften und installiert die aktuelle
 # Fassung: das Office-Set (Goetheanum Schrift, Ruhig, Deutlich, Kursiv, Icons, Pfeile)
 # und Source Sans 3 (Adobe 3.052R, unveraendert). Auf Wunsch dazu Goetheanum
-# Kyrillisch, Goetheanum Arabisch und die variable Schrift fuer die Gestaltung.
+# Arabisch und die variable Schrift fuer die Gestaltung. Kyrillisch steht
+# seit Dezember 2026 in der Hausschrift selbst; die fruehere Begleitschrift 'Goetheanum
+# Kyrillisch' wird wie jede alte Goetheanum-Datei entfernt.
 # Alte Kopien von Source Sans 3 (auch die variable) werden ersetzt,
-# Source Sans Pro bleibt. War Kyrillisch oder Arabisch schon da, kommt es
-# auch ohne Angabe wieder mit.
+# Source Sans Pro bleibt. War Arabisch schon da, kommt es auch ohne Angabe
+# wieder mit.
 #
 # Fuer alle (pro Benutzer, ohne Adminrechte), in PowerShell:
 #   irm https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum/Installer/windows.ps1 | iex
 # Mit variabler Schrift:
 #   & ([scriptblock]::Create((irm https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum/Installer/windows.ps1))) -Variabel
-# Ebenso -Kyrillisch und -Arabisch (kombinierbar).
+# Ebenso -Arabisch (kombinierbar).
 #
 # Fuer die IT (als Administrator, fuer alle Benutzer des Geraets):
-#   .\windows.ps1 -AlleBenutzer [-Kyrillisch] [-Arabisch] [-Variabel] [-Quelle <entpackter Ordner Goetheanum-Schriften/Einzeldateien>]
+#   .\windows.ps1 -AlleBenutzer [-Arabisch] [-Variabel] [-Quelle <entpackter Ordner Goetheanum-Schriften/Einzeldateien>]
 #
 # Ohne Fenster (Setup-App, Intune): -OhneRueckfrage fragt nicht nach offenen
 # Programmen; gesperrte Dateien enden dann mit Code 1.
@@ -29,7 +31,7 @@
 
 param(
   [switch]$Variabel,
-  [switch]$Kyrillisch,
+  [switch]$Kyrillisch,   # bis 2.9 Zusatz, heute in der Hausschrift: angenommen, ohne Wirkung
   [switch]$Arabisch,
   [switch]$AlleBenutzer,
   [switch]$OhneRueckfrage,
@@ -67,20 +69,15 @@ $SystemOrdner = Join-Path $env:WINDIR 'Fonts'
 $NutzerReg = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
 $SystemReg = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts'
 
-# Schon installierte Wahl bleiben: Kyrillisch/Arabisch kommen wieder mit
+# Schon installierte Wahl bleibt: Arabisch kommt wieder mit
 function Schon-Da([string]$teil) {
   foreach ($o in @($NutzerOrdner, $SystemOrdner)) {
     if (Get-ChildItem -Path $o -File -Filter "*$teil*" -ErrorAction SilentlyContinue) { return $true }
   }
   $false
 }
-if (-not $Kyrillisch -and (Schon-Da 'GoetheanumKyrillisch')) { $Kyrillisch = [switch]$true }
 if (-not $Arabisch -and (Schon-Da 'GoetheanumArabisch')) { $Arabisch = [switch]$true }
 
-if ($Kyrillisch) {
-  $Schriften['Begleitschriften/GoetheanumKyrillisch-Regular.ttf'] = 'Goetheanum Kyrillisch (TrueType)'
-  $Schriften['Begleitschriften/GoetheanumKyrillisch-Bold.ttf']    = 'Goetheanum Kyrillisch Bold (TrueType)'
-}
 if ($Arabisch) {
   $Schriften['Begleitschriften/GoetheanumArabischKlar.ttf']     = 'Goetheanum Arabisch (TrueType)'
   $Schriften['Begleitschriften/GoetheanumArabischLaut.ttf']     = 'Goetheanum Arabisch Bold (TrueType)'

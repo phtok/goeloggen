@@ -46,7 +46,6 @@ def einzeldateien():
     for fmt in ("woff", "woff2"):
         out += g("Webfonts", fmt, "*-v%s*.%s" % (VERSION, fmt))
         out += g("Webfonts", fmt, "GoetheanumArabisch-*.%s" % fmt)
-        out += g("Webfonts", fmt, "GoetheanumKyrillisch-*.%s" % fmt)
     return [p for p in out if os.path.isfile(p)]
 
 

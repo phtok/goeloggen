@@ -8,17 +8,14 @@ Erzeugt assets/fonts/goetheanum/Begleitschriften/:
   (31. 10. 2026): nicht umbenennen. Semibold ist bei Adobe schon eine eigene
   Office-Familie («Source Sans 3 Semibold», nameID 1), Regular/It/Bold/BoldIt
   bilden die Familie «Source Sans 3».
-- Goetheanum Kyrillisch (Regular, Bold, je auch als woff2) aus Titillium Web [RUS by Daymarius]
-  (Fallback/TitilliumRUS-Regular/-Bold.ttf).
+- (Goetheanum Kyrillisch entfällt seit 7. 12. 2026: Kyrillisch steht in der
+  Hausschrift selbst, Bau build_k3.py. Die Installer räumen die alte Datei ab.)
 - Goetheanum Arabisch: eigener Bau in build_arabisch.py (variabel auf der
   Hausachse und fünf Office-Schnitte), hier nur aufgerufen.
 
-Bei Kyrillisch wird nur die Namenstabelle in unser System
-gebracht (Familie, Regular/Bold verbunden) und die OS/2-/head-Stilbits
-gesetzt; Konturen, Metriken und GPOS/GSUB bleiben (die überlaufende alte
-'kern'-Tabelle von Titillium RUS fällt weg, ihre Paare stehen im GPOS). Copyright (nameID 0) und
-Lizenz (13/14) bleiben, die Herkunft steht in nameID 10. Beide Quellen: SIL
-OFL 1.1, kein Reserved Font Name, fsType 0 (geprüft, Abbruch sonst).
+Copyright (nameID 0) und Lizenz (13/14) bleiben, die Herkunft steht in
+nameID 10. Quelle Cairo: SIL OFL 1.1, kein Reserved Font Name, fsType 0
+(geprüft, Abbruch sonst).
 
 Ausführen (aus der Repo-Wurzel oder hier):
     pip install fonttools
@@ -58,14 +55,6 @@ VERSION = "1.0"
 
 # Familie, Quelle, Herkunftstext
 ABLEITUNGEN = {
-    "Kyrillisch": {
-        "quelle": "Titillium Web [RUS by Daymarius]",
-        "herkunft": (
-            "Goetheanum Kyrillisch is a renamed version of Titillium Web "
-            "[RUS by Daymarius] (Accademia di Belle Arti di Urbino; Cyrillic "
-            "extension by Daymarius), adopted for the Goetheanum fonts. Outlines, "
-            "metrics and features are unchanged. SIL Open Font License 1.1."),
-    },
     "Arabisch": {
         "quelle": "Cairo",
         "herkunft": build_arabisch.HERKUNFT,
@@ -127,23 +116,6 @@ def benenne(font, familie, stil, version_alt):
     name.removeUnusedNames(font)
 
 
-def baue_kyrillisch():
-    for stil in ("Regular", "Bold"):
-        datei = os.path.join(FALLBACK, "TitilliumRUS-%s.ttf" % stil)
-        f = TTFont(datei, recalcTimestamp=False)
-        pruefe_frei(f, datei)
-        alt = (f["name"].getDebugName(5) or "").split(";")[0].strip()
-        benenne(f, "Kyrillisch", stil, "%s %s" % (ABLEITUNGEN["Kyrillisch"]["quelle"], alt))
-        ziel = os.path.join(ZIEL, "GoetheanumKyrillisch-%s.ttf" % stil)
-        f.save(ziel)
-        print("gebaut:", os.path.relpath(ziel, REPO))
-        # Web: dieselbe Datei als woff2 (Schriftseite, Probe im Browser)
-        f.flavor = "woff2"
-        web = os.path.join(FONTS, "Webfonts", "woff2", "GoetheanumKyrillisch-%s.woff2" % stil)
-        f.save(web)
-        print("gebaut:", os.path.relpath(web, REPO))
-
-
 def hole_source_sans(adobe_zip):
     daten = open(adobe_zip, "rb").read() if adobe_zip else lade(ADOBE_URL)
     if hashlib.sha256(daten).hexdigest() != ADOBE_SHA256:
@@ -161,22 +133,21 @@ def hole_source_sans(adobe_zip):
 
 
 def schreibe_ofl():
-    """OFL-Datei für Kyrillisch und Arabisch: Copyright der Quellen + Volltext."""
+    """OFL-Datei für Arabisch: Copyright der Quelle + Volltext."""
     ofl = open(os.path.join(FONTS, "OFL.txt"), encoding="utf-8").read()
     volltext = ofl[ofl.index("SIL OPEN FONT LICENSE Version 1.1"):]
     kopf = []
-    for familie, datei in (("Kyrillisch", "TitilliumRUS-Regular.ttf"),
-                           ("Arabisch", "Cairo-Variable.ttf")):
+    for familie, datei in (("Arabisch", "Cairo-Variable.ttf"),):
         f = TTFont(os.path.join(FALLBACK, datei))
         kopf.append("Goetheanum %s – Original Version: %s\n%s\n\n%s\n"
                     % (familie, ABLEITUNGEN[familie]["quelle"],
                        f["name"].getDebugName(0),
                        ABLEITUNGEN[familie]["herkunft"]))
-    text = ("Goetheanum Kyrillisch und Goetheanum Arabisch sind umbenannte "
-            "Fassungen (Modified Versions)\nunter der SIL Open Font License 1.1. "
-            "Die Originale tragen keinen Reserved Font Name.\n\n"
+    text = ("Goetheanum Arabisch ist eine veränderte Fassung (Modified Version)\n"
+            "unter der SIL Open Font License 1.1. Das Original trägt keinen "
+            "Reserved Font Name.\n\n"
             + "\n".join(kopf) + "\n" + "=" * 75 + "\n\n" + volltext)
-    with open(os.path.join(ZIEL, "OFL-Kyrillisch-Arabisch.txt"), "w",
+    with open(os.path.join(ZIEL, "OFL-Arabisch.txt"), "w",
               encoding="utf-8") as fh:
         fh.write(text)
 
@@ -187,7 +158,6 @@ def main():
     args = ap.parse_args()
     os.makedirs(ZIEL, exist_ok=True)
     hole_source_sans(args.adobe_zip)
-    baue_kyrillisch()
     build_arabisch.main()
     schreibe_ofl()
 

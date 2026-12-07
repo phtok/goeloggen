@@ -16,6 +16,19 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
 
 ---
 
+## 7. Dezember 2026 — Kyrillisch in der Hausschrift, Strich-Null ohne Überlappung (Schrift, Fassung 2.97; Version des Systems unverändert)
+
+**Was.** Die 74 kyrillischen Zeichen aus K2 stehen in allen Lieferformen
+der Hausschrift: Variable, fünf statische Schnitte, Office-TTF, Webfonts,
+Download-ZIP. Kerning der Vorlage unter Kyrillisch, gegen Satzzeichen und
+Ziffern wie der formgleiche lateinische Buchstabe. Die Begleitschrift
+‹Goetheanum Kyrillisch› entfällt; die Installer räumen sie ab. Die
+Strich-Null (`zero`) ist neu gebaut: Ring und zwei Innenraum-Hälften, ohne
+Überlappung. **Warum.** Auftrag des Inhabers 7. 12. (‹Kyrillisch
+integrieren!›, ‹0-Strich macht negative Formen›). **Wirkung.** Gleiche
+Dateinamen; Kyrillisch in jeder Seite, die die Hausschrift lädt. Befund:
+`docs/befunde/kyrillisch-k3-2026-12-07.md`.
+
 ## 7. Dezember 2026 — Chip mit Zeichen: Radius und Abstand aus der Geometrie (1.34.0)
 
 - **Anlass:** Reel von ariakitjs (‹pill buttons›): Bei voller Rundung

@@ -53,7 +53,7 @@ jobs:
           & $iscc "/DFassung=$env:FASSUNG" "/O$env:GITHUB_WORKSPACE\dist" tools\schrift-installer\windows.iss
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
-      - name: Testen (still, mit Kyrillisch, dann ohne Zusatz)
+      - name: Testen (still, mit Arabisch, dann ohne Zusatz; alte Begleitschrift Kyrillisch weg)
         shell: pwsh
         run: |
           $exe = (Get-Item "dist\Goetheanum-Schriften-$env:FASSUNG-Windows.exe").FullName
@@ -66,16 +66,19 @@ jobs:
           }
           function Da($datei) { if (-not (Test-Path "$ordner\$datei")) { throw "fehlt: $datei" } }
 
-          Lauf 'kyrillisch' "$env:RUNNER_TEMP\lauf1.log"
+          # Altbestand bis 2.9: Begleitschrift Goetheanum Kyrillisch (Attrappe)
+          New-Item -ItemType Directory -Force -Path $ordner | Out-Null
+          Copy-Item 'assets\fonts\goetheanum\Office\GoetheanumPfeile.ttf' "$ordner\GoetheanumKyrillisch-Regular.ttf"
+          Lauf 'arabisch' "$env:RUNNER_TEMP\lauf1.log"
           'GoetheanumSchriftKlar.ttf','GoetheanumIcons.ttf','SourceSans3-Regular.ttf',
-          'SourceSans3-SemiboldIt.ttf','GoetheanumKyrillisch-Bold.ttf' | ForEach-Object { Da $_ }
-          if (Test-Path "$ordner\GoetheanumArabischKlar.ttf") { throw 'Arabisch ohne Wahl installiert' }
+          'SourceSans3-SemiboldIt.ttf','GoetheanumArabischLaut.ttf' | ForEach-Object { Da $_ }
+          if (Test-Path "$ordner\GoetheanumKyrillisch-Regular.ttf") { throw 'alte Begleitschrift Kyrillisch nicht entfernt' }
           if (-not (Get-ItemProperty $reg).'Goetheanum Schrift (TrueType)') { throw 'Registry-Eintrag fehlt' }
 
-          # Zweiter Lauf ohne Zusatz: ersetzt die Fassung, Kyrillisch bleibt
+          # Zweiter Lauf ohne Zusatz: ersetzt die Fassung, Arabisch bleibt
           Lauf '' "$env:RUNNER_TEMP\lauf2.log"
           if (-not (Select-String -Path "$env:RUNNER_TEMP\lauf2.log" -Pattern 'entfernt: GoetheanumSchriftKlar.ttf' -Quiet)) { throw 'alte Fassung nicht entfernt' }
-          Da 'GoetheanumKyrillisch-Regular.ttf'
+          Da 'GoetheanumArabischKlar.ttf'
           Da 'GoetheanumSchriftKlar.ttf'
           'Windows: beide Läufe in Ordnung'
 
@@ -111,11 +114,13 @@ jobs:
           XML
           da() { [ -f "/Library/Fonts/$1" ] || { echo "fehlt: $1"; sudo tail -60 /var/log/install.log; exit 1; }; }
 
+          # Altbestand bis 2.9: Begleitschrift Goetheanum Kyrillisch (Attrappe)
+          sudo cp assets/fonts/goetheanum/Office/GoetheanumPfeile.ttf /Library/Fonts/GoetheanumKyrillisch-Regular.ttf
           sudo installer -pkg "$pkg" -target / -applyChoiceChangesXML "$RUNNER_TEMP/wahl.xml"
           for f in GoetheanumSchriftKlar.ttf GoetheanumPfeile.ttf SourceSans3-Regular.ttf \
                    SourceSans3-SemiboldIt.ttf GoetheanumArabischLaut.ttf \
                    GoetheanumArabischLeise.ttf GoetheanumArabischDeutlich.ttf; do da "$f"; done
-          if ls /Library/Fonts | grep -qi kyrillisch; then echo 'Kyrillisch ohne Wahl installiert'; exit 1; fi
+          if ls /Library/Fonts | grep -qi kyrillisch; then echo 'alte Begleitschrift Kyrillisch nicht entfernt'; exit 1; fi
 
           # Zweiter Lauf ohne Zusatz: ersetzt die Fassung, Arabisch bleibt
           sudo installer -pkg "$pkg" -target /
