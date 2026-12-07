@@ -91,6 +91,9 @@
   .inhalt dt{font-family:var(--font-text);color:var(--muted)}
   .inhalt dd{margin:0;font-family:var(--font-text);hyphens:manual}
   @media (max-width:520px){.inhalt{grid-template-columns:1fr;gap:var(--s1) 0}.inhalt dd{margin-bottom:var(--s3)}}
+  .schritte{margin:var(--s6) 0 0;padding-left:1.4em;display:grid;gap:var(--s2);line-height:var(--lh-body);max-width:var(--measure-text)}
+  .fach{margin-top:var(--s6)}
+  .fach .inhalt{margin-top:0} .fach .inhalt a{color:var(--gold-ink);text-decoration:underline}
   .dl-meta{margin-top:var(--s6);font-size:var(--t-small);color:var(--muted);max-width:var(--measure-text);text-wrap:balance}
   /* .btn (inkl. .primary, Hover) kommt vollständig aus base.css. */
 
@@ -334,19 +337,27 @@ body{ font-family:"Goetheanum", system-ui, sans-serif; }
   <section id="download"><div class="wrap">
     <div class="shead"><h2>Download.</h2></div>
     <a class="btn primary" href="assets/fonts/goetheanum/Goetheanum-Schriften.zip" download>Goetheanum Schriften herunterladen</a>
-    <dl class="inhalt">
-      <dt>Obenauf</dt>
-      <dd>Für&nbsp;Mac&nbsp;installieren · Für&nbsp;Windows&nbsp;installieren · Beipackzettel</dd>
-      <dt>Installiert</dt>
-      <dd>Goetheanum Schrift (Klar, Laut als Fett, Leise als Kursiv), Ruhig, Deutlich, Kursiv, Icons, Pfeile; Source&nbsp;Sans&nbsp;3. Auf&nbsp;Wunsch Arabisch, Kyrillisch, Variabel.</dd>
-      <dt>Frühere Fassungen</dt>
-      <dd>werden zuerst entfernt</dd>
-      <dt>Einzeldateien</dt>
-      <dd>Office-TTF, Variable Fonts aufrecht und kursiv, Webfonts, Goetheanum&nbsp;Arabisch, Icons als SVG, PNG und&nbsp;PDF, Skripte für die&nbsp;IT</dd>
-      <dt>Danach</dt>
-      <dd>Word, PowerPoint und Co. neu starten</dd>
-    </dl>
-    <p class="dl-meta">Warnt der Mac oder Windows beim Öffnen: <a href="schriften-installieren.html">Schritt für&nbsp;Schritt</a>.<br />Neue Fassung: das <a href="abo.html">Werkzeug-Abo</a> meldet&nbsp;sie.</p>
+    <ol class="schritte">
+      <li>ZIP öffnen.</li>
+      <li><q>Für&nbsp;Mac&nbsp;installieren</q> oder <q>Für&nbsp;Windows&nbsp;installieren</q> doppelklicken.</li>
+      <li>Word, PowerPoint und Co. neu&nbsp;starten.</li>
+    </ol>
+    <p class="dl-meta">Warnt der Mac oder Windows beim Öffnen: <a href="schriften-installieren.html">Schritt für&nbsp;Schritt</a>.</p>
+    <details class="feat fach">
+      <summary>Für Gestalter und Entwickler</summary>
+      <div class="featbody">
+        <dl class="inhalt">
+          <dt>Installiert</dt>
+          <dd>Goetheanum Schrift (Klar, Laut als Fett, Leise als Kursiv), Ruhig, Deutlich, Kursiv, Icons, Pfeile; Source&nbsp;Sans&nbsp;3. Auf&nbsp;Wunsch Arabisch, Kyrillisch, Variabel. Frühere Fassungen werden zuerst entfernt.</dd>
+          <dt>Ordner Einzeldateien</dt>
+          <dd>Office-TTF, Variable Fonts aufrecht und kursiv, Webfonts, Goetheanum&nbsp;Arabisch und Kyrillisch, Icons als SVG, PNG und&nbsp;PDF, Skripte für die&nbsp;IT</dd>
+          <dt>Web</dt>
+          <dd><a href="schrift-webfont.html">Webfont einbinden</a></dd>
+          <dt>Neue Fassung</dt>
+          <dd>Das <a href="abo.html">Werkzeug-Abo</a> meldet&nbsp;sie.</dd>
+        </dl>
+      </div>
+    </details>
   </div></section>
 </main>
 
