@@ -17,7 +17,7 @@ else
   export GOETHEANUM_NUTZER_ORDNER="$ICH/Library/Fonts"
   ANGABEN=(--nur-ich --quelle "$HIER")
 fi
-for zusatz in kyrillisch arabisch variabel; do
+for zusatz in arabisch variabel; do
   [ -e "$MARKEN/$zusatz" ] && ANGABEN+=("--$zusatz")
 done
 rm -rf "$MARKEN"

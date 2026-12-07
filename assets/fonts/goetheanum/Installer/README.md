@@ -7,15 +7,16 @@ verformte Schnitte).
 
 | Was | Woher | Angabe |
 |---|---|---|
-| Goetheanum Schrift (Klar, Laut als Fett, Leise als Kursiv), Ruhig, Deutlich, Kursiv, Icons, Pfeile | `../Office` | Standard |
+| Goetheanum Schrift (Klar, Laut als Fett, Leise als Kursiv), Ruhig, Deutlich, Kursiv, Icons, Pfeile; Latein und Kyrillisch | `../Office` | Standard |
 | Source Sans 3, Source Sans 3 Semibold (je mit Kursiv) | `../Begleitschriften`, Adobe 3.052R unverändert | Standard |
-| Goetheanum Kyrillisch (Regular, Bold) | `../Begleitschriften` | `-Kyrillisch` / `--kyrillisch` |
 | Goetheanum Arabisch (Klar, Laut als Fett, Leise als Kursiv), Ruhig, Deutlich | `../Begleitschriften` | `-Arabisch` / `--arabisch` |
 | Goetheanum Variabel, Goetheanum Kursiv Variabel | `../Variable` | `-Variabel` / `--variabel` |
 | Goetheanum Arabisch Variabel | `../Begleitschriften` | Arabisch und Variabel zusammen |
 
-- Kyrillisch und Arabisch, die schon installiert sind, kommen auch ohne Angabe
-  wieder mit.
+- Arabisch, schon installiert, kommt auch ohne Angabe wieder mit.
+- Kyrillisch steckt seit Fassung 2.97 in der Hausschrift. Die frühere
+  Begleitschrift ‹Goetheanum Kyrillisch› räumt das Aufräumen mit ab;
+  `-Kyrillisch`/`--kyrillisch` wird noch angenommen und ist ohne Wirkung.
 - Die variable Schrift gehört der Gestaltung (Flüstern bis Schreien); Office
   stellt die variable CFF2-Schrift nicht zuverlässig dar.
 - Das Aufräumen erfasst auch die variable `SourceSans3-*.ttf` und alte
@@ -39,8 +40,8 @@ Workflow von `tools/goetheanum-fontfix/pack_release_zip.py --apps`).
 |---|---|---|
 | Installiert | pro Benutzer, ohne Adminrechte | für alle Benutzer, mit Passwort |
 | Ruft auf | `windows.ps1 -OhneRueckfrage -Quelle …` | `mac.sh --alle --quelle …` |
-| Zusätze | Häkchen Kyrillisch, Arabisch, Variabel | Auswahl unter ‹Installationstyp› |
-| Still | `/VERYSILENT /TASKS="kyrillisch,arabisch"` | `installer -pkg … -target /` (Auswahl über `-applyChoiceChangesXML`) |
+| Zusätze | Häkchen Arabisch, Variabel | Auswahl unter ‹Installationstyp› |
+| Still | `/VERYSILENT /TASKS="arabisch,variabel"` | `installer -pkg … -target /` (Auswahl über `-applyChoiceChangesXML`) |
 
 Offene Programme fragt die Windows-App vor dem Installieren ab; das Mac-Paket
 installiert ohne Rückfrage.
@@ -59,15 +60,14 @@ Mac, im Terminal:
 curl -fsSL https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum/Installer/mac.sh | bash
 ```
 
-Mit Zusätzen (hier Kyrillisch und Arabisch; `-Variabel` bzw. `--variabel`
-ebenso):
+Mit Zusätzen (hier Arabisch und Variabel):
 
 ```powershell
-& ([scriptblock]::Create((irm https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum/Installer/windows.ps1))) -Kyrillisch -Arabisch
+& ([scriptblock]::Create((irm https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum/Installer/windows.ps1))) -Arabisch -Variabel
 ```
 
 ```bash
-curl -fsSL https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum/Installer/mac.sh | bash -s -- --kyrillisch --arabisch
+curl -fsSL https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum/Installer/mac.sh | bash -s -- --arabisch --variabel
 ```
 
 Über den kopierten Befehl gibt es keine Warnung von SmartScreen oder
@@ -78,11 +78,11 @@ Gatekeeper; ein heruntergeladenes, unsigniertes Skript würde sie auslösen.
 Als Administrator bzw. root, auch über Intune oder Jamf:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File windows.ps1 -AlleBenutzer [-Kyrillisch] [-Arabisch] [-Variabel] [-Quelle <Ordner>] [-OhneRueckfrage]
+powershell -ExecutionPolicy Bypass -File windows.ps1 -AlleBenutzer [-Arabisch] [-Variabel] [-Quelle <Ordner>] [-OhneRueckfrage]
 ```
 
 ```bash
-sudo bash mac.sh --alle [--kyrillisch] [--arabisch] [--variabel] [--quelle <Ordner>]
+sudo bash mac.sh --alle [--arabisch] [--variabel] [--quelle <Ordner>]
 ```
 
 - `-AlleBenutzer`/`--alle` installiert in den Systemordner (Windows:

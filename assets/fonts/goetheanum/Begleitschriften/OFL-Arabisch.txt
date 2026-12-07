@@ -1,10 +1,5 @@
-Goetheanum Kyrillisch und Goetheanum Arabisch sind umbenannte Fassungen (Modified Versions)
-unter der SIL Open Font License 1.1. Die Originale tragen keinen Reserved Font Name.
-
-Goetheanum Kyrillisch – Original Version: Titillium Web [RUS by Daymarius]
-Copyright (c) 2009-2011 by Accademia di Belle Arti di Urbino and students of MA course of Visual design. Some rights reserved.
-
-Goetheanum Kyrillisch is a renamed version of Titillium Web [RUS by Daymarius] (Accademia di Belle Arti di Urbino; Cyrillic extension by Daymarius), adopted for the Goetheanum fonts. Outlines, metrics and features are unchanged. SIL Open Font License 1.1.
+Goetheanum Arabisch ist eine umbenannte Fassung (Modified Version)
+unter der SIL Open Font License 1.1. Das Original trägt keinen Reserved Font Name.
 
 Goetheanum Arabisch – Original Version: Cairo
 Copyright 2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)

@@ -115,6 +115,22 @@ python3 pack_release_zip.py
 python3 webfont_adressen.py
 ```
 
+## Fassung 2.97: Kyrillisch in der Hausschrift (7. 12. 2026)
+74 Zeichen aus K2 (`sources/kyrillisch-3.0/`) in Variable, statische Schnitte,
+Office-TTF und Webfonts; eigenes Kerning gegen Latein, Ziffern, Satzzeichen
+und Kyrillisch; Begleitschrift ‹Goetheanum Kyrillisch› entfällt. Befund
+`docs/befunde/kyrillisch-k3-2026-12-07.md`. Liest Fassung 2.94 aus git,
+zweiter Lauf bitgleich.
+```bash
+python3 build_kyrillisch_k3.py
+python3 konturrichtung.py ../../assets/fonts/goetheanum/Fonts/Goetheanum-Schrift*.otf ../../assets/fonts/goetheanum/Variable/Goetheanum-Variabel-v2.9.otf
+python3 proof_variable_axis.py --alle
+python3 proof_kyrillisch_k3.py             # Probe 1280/375 px, --messen
+python3 build_office_ttf.py Schrift
+python3 pack_release_zip.py
+python3 webfont_adressen.py
+```
+
 ## Verifikation
 ```bash
 pip install fontbakery
@@ -126,9 +142,9 @@ Ziel: 0 FAIL bei den Textschnitten und Icons.
 `fonttools`, `brotli` (woff2); optional `fontbakery` (QA). Nicht ins Repo gepinnt.
 
 ## Begleitschriften für den Installer (8. 11. 2026)
-Source Sans 3 statisch (Adobe 3.052R, unverändert, per SHA-256 geprüft),
-Goetheanum Kyrillisch (aus Titillium Web [RUS]): nur Namen und Stilbits;
-Herkunft in nameID 10. Zweiter Lauf bitgleich.
+Source Sans 3 statisch (Adobe 3.052R, unverändert, per SHA-256 geprüft).
+Zweiter Lauf bitgleich. (Goetheanum Kyrillisch aus Titillium Web [RUS] ist
+seit Fassung 2.97 entfallen.)
 
 **Goetheanum Arabisch** (27. 11. 2026, Etappe A1): `build_arabisch.py`, von
 `build_begleitschriften.py` aufgerufen, auch einzeln lauffähig. Aus Cairo

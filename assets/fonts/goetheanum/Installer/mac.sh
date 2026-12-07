@@ -4,23 +4,26 @@
 # Entfernt alle früheren Goetheanum-Schriften und installiert die aktuelle
 # Fassung: das Office-Set (Goetheanum Schrift, Ruhig, Deutlich, Kursiv, Icons, Pfeile)
 # und Source Sans 3 (Adobe 3.052R, unverändert). Auf Wunsch dazu Goetheanum
-# Kyrillisch, Goetheanum Arabisch und die variable Schrift für die Gestaltung.
+# Arabisch und die variable Schrift für die Gestaltung. Kyrillisch steckt
+# seit Fassung 2.97 in der Hausschrift; die frühere Begleitschrift ‹Goetheanum
+# Kyrillisch› wird wie jede alte Goetheanum-Schrift abgeräumt.
 # Alte Kopien von Source Sans 3 (auch die variable) werden ersetzt,
-# Source Sans Pro bleibt. War Kyrillisch oder Arabisch schon da, kommt es
-# auch ohne Angabe wieder mit.
+# Source Sans Pro bleibt. War Arabisch schon da, kommt es auch ohne Angabe
+# wieder mit.
 #
 # Für alle (pro Benutzer, ohne Adminrechte), im Terminal:
 #   curl -fsSL https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum/Installer/mac.sh | bash
 # Mit variabler Schrift:
 #   curl -fsSL https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum/Installer/mac.sh | bash -s -- --variabel
-# Ebenso --kyrillisch und --arabisch (kombinierbar).
+# Ebenso --arabisch (kombinierbar). --kyrillisch wird angenommen und ist
+# ohne Wirkung (frühere Aufrufe der IT laufen weiter).
 #
 # Nur für mich, ohne jede Rückfrage nach dem Passwort (so ruft es das
 # Mac-Paket im Weg «nur für mich»): --nur-ich. Eine alte Fassung für alle
 # Benutzer (/Library/Fonts) bleibt dann stehen und wird gemeldet.
 #
 # Für die IT (als root, für alle Benutzer des Geräts):
-#   sudo bash mac.sh --alle [--kyrillisch] [--arabisch] [--variabel] [--quelle <entpackter Ordner Goetheanum-Schriften/Einzeldateien>]
+#   sudo bash mac.sh --alle [--arabisch] [--variabel] [--quelle <entpackter Ordner Goetheanum-Schriften/Einzeldateien>]
 #
 # Exit-Codes: 0 fertig · 1 Fehler (Download, Datei gesperrt) ·
 #             2 alte Fassung für alle Benutzer gefunden, Löschen abgelehnt
@@ -56,11 +59,11 @@ PROFIL_WURZEL="${GOETHEANUM_PROFIL_WURZEL:-/Users}"
 # Programme, die Schriften festhalten
 PROGRAMME='/Contents/MacOS/(Microsoft (Word|PowerPoint|Excel|Outlook|OneNote)|Adobe (InDesign|Illustrator|Photoshop|Acrobat)|Affinity|Keynote|Pages|Numbers|Figma)'
 
-VARIABEL=0; KYRILLISCH=0; ARABISCH=0; ALLE=0; NUR_ICH=0; QUELLE=""
+VARIABEL=0; ARABISCH=0; ALLE=0; NUR_ICH=0; QUELLE=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --variabel) VARIABEL=1 ;;
-    --kyrillisch) KYRILLISCH=1 ;;
+    --kyrillisch) ;;                      # steckt in der Hausschrift (2.97)
     --arabisch) ARABISCH=1 ;;
     --alle) ALLE=1 ;;
     --nur-ich) NUR_ICH=1 ;;
@@ -70,16 +73,12 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-# Schon installierte Wahl bleibt: Kyrillisch/Arabisch kommen wieder mit
+# Schon installierte Wahl bleibt: Arabisch kommt wieder mit
 schon_da() {
   ls "$NUTZER_ORDNER" "$SYSTEM_ORDNER" 2>/dev/null | grep -qi "$1"
 }
-schon_da goetheanumkyrillisch && KYRILLISCH=1
 schon_da goetheanumarabisch && ARABISCH=1
 
-[ "$KYRILLISCH" = 1 ] && SCHRIFTEN="$SCHRIFTEN
-Begleitschriften/GoetheanumKyrillisch-Regular.ttf
-Begleitschriften/GoetheanumKyrillisch-Bold.ttf"
 [ "$ARABISCH" = 1 ] && SCHRIFTEN="$SCHRIFTEN
 Begleitschriften/GoetheanumArabischKlar.ttf
 Begleitschriften/GoetheanumArabischLaut.ttf
