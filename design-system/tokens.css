@@ -19,8 +19,8 @@
 /* --- Hausschrift: Goetheanum Variable (Display) ---------------------------- */
 @font-face{
   font-family:"Goetheanum";
-  src:url("../assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Variabel-v2.9.woff2") format("woff2"),
-      url("../assets/fonts/goetheanum/Webfonts/woff/Goetheanum-Variabel-v2.9.woff") format("woff");
+  src:url("../assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Variabel-v3.0.woff2") format("woff2"),
+      url("../assets/fonts/goetheanum/Webfonts/woff/Goetheanum-Variabel-v3.0.woff") format("woff");
   font-weight:190 725; font-style:normal; font-display:swap;
   /* B5: Zeilenbox auf die Typo-Metrik normieren (750/-250). Die Schrift trägt
      usWinAscent 1114 (hohe Streukontur) – ohne Override entstünde je Face ein
@@ -55,8 +55,8 @@
    wenn Text sie braucht – Seiten ohne Kursive kostet sie nichts. */
 @font-face{
   font-family:"Goetheanum";
-  src:url("../assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Kursiv-v2.9-Klar.woff2") format("woff2"),
-      url("../assets/fonts/goetheanum/Webfonts/woff/Goetheanum-Kursiv-v2.9-Klar.woff") format("woff");
+  src:url("../assets/fonts/goetheanum/Webfonts/woff2/Goetheanum-Kursiv-v3.0-Klar.woff2") format("woff2"),
+      url("../assets/fonts/goetheanum/Webfonts/woff/Goetheanum-Kursiv-v3.0-Klar.woff") format("woff");
   font-weight:440; font-style:italic; font-display:swap;
   ascent-override:75%; descent-override:25%; line-gap-override:0%;
 }

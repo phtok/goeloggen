@@ -27,7 +27,16 @@ Kommt die Seite nicht ans Backend (die Sandbox lässt es nicht immer), die
 RPC-Antworten mit `page.route('**/rest/v1/rpc/**', …)` unterlegen — mit **echten**
 Daten aus der Datenbank, sonst prüft man eine Attrappe.
 
-## § Schnitt-System (Stand v2.9, Paketstruktur Trio)
+## § Schnitt-System (Stand v3.0, Paketstruktur Trio)
+
+- **Dateinamen `-v3.0`** (seit 7. 12. 2026), intern überall Version 3.0.
+  **Alte Adressen laufen weiter und liefern die neue Fassung** (Entscheid
+  Inhaber 7. 12.): Webfonts v2.7/v2.8/v2.9, OTF-Pfade v2.9 (`Fonts/`,
+  `Variable/`) und die Setup-Apps `Goetheanum-Schriften-2.9-*` entstehen als
+  Kopien aus `tools/goetheanum-fontfix/webfont_adressen.py` bzw. dem
+  Release-Schritt in `schrift-installer.yml`. Nach jedem Schrift-Bau
+  `bump_v30.py` (nur beim Sprung), dann `webfont_adressen.py` laufen lassen.
+  Kopien nie ins ZIP (`pack_release_zip.py` nimmt nur `-v3.0`).
 
 - Statische Schnitte: **Leise (265) · Ruhig (350) · Klar (440) ·
   Deutlich (580) · Laut (680)**. Ruhig = ruhiger Lese-/Buchschnitt (füllt den

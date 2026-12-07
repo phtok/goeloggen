@@ -11,12 +11,21 @@
 import os, re, shutil, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 WF = os.path.normpath(os.path.join(HERE, "..", "..", "assets/fonts/goetheanum/Webfonts"))
-AKTUELL = "v2.9"
+AKTUELL = "v3.0"
 CUTS = ("Leise", "Ruhig", "Klar", "Deutlich", "Laut")
 # alte Adressen, die draussen verlinkt sind (je woff und woff2, wo vorhanden)
 ALT = ["Goetheanum-Schrift-v2.7-Deutlich", "Goetheanum-Schrift-v2.7-Klar",
        "Goetheanum-Schrift-v2.8-Deutlich", "Goetheanum-Variabel-v2.7",
-       "Goetheanum-Icons-v2.7", "Goetheanum-Pfeile-v2.7"]
+       "Goetheanum-Icons-v2.7", "Goetheanum-Pfeile-v2.7"] + \
+      ["Goetheanum-Schrift-v2.9-%s" % c for c in CUTS] + \
+      ["Goetheanum-Kursiv-v2.9-Klar", "Goetheanum-Variabel-v2.9",
+       "Goetheanum-Icons-v2.9", "Goetheanum-Pfeile-v2.9"]
+# Entscheid Inhaber 7. 12. 2026: alle alten Links und Codes laufen weiter, mit der
+# neuen Fassung. Gilt auch für die OTF-Pfade von v2.9 (Fonts/, Variable/).
+ALT_OTF = [("Fonts", "Goetheanum-Schrift-v2.9-%s" % c) for c in CUTS] + \
+          [("Fonts", "Goetheanum-Kursiv-v2.9-Klar"), ("Fonts", "Goetheanum-Icons-v2.9"),
+           ("Fonts", "Goetheanum-Pfeile-v2.9"), ("Variable", "Goetheanum-Variabel-v2.9"),
+           ("Variable", "Goetheanum-Kursiv-Variabel-v2.9")]
 
 
 def quelle(name):
@@ -30,11 +39,16 @@ def quelle(name):
 
 def main():
     n = 0
+    for d, z in ALT_OTF:
+        src = os.path.join(WF, "..", d, "%s.otf" % z.replace("v2.9", AKTUELL))
+        shutil.copyfile(src, os.path.join(WF, "..", d, "%s.otf" % z)); n += 1
+        print("  %s/%s.otf ← v3.0" % (d, z))
     for flv in ("woff", "woff2"):
         ziele = ["Goetheanum-Schrift-%s" % c for c in CUTS] + \
                 ["Goetheanum-Kursiv-Klar", "Goetheanum-Variabel", "Goetheanum-Icons",
                  "Goetheanum-Pfeile"]
-        ziele += [a for a in ALT if os.path.exists(os.path.join(WF, flv, "%s.%s" % (a, flv)))]
+        ziele += [a for a in ALT if os.path.exists(os.path.join(WF, flv, "%s.%s" % (a, flv)))
+                  or "v2.9" in a]
         for z in ziele:
             src = os.path.join(WF, flv, "%s.%s" % (quelle(z), flv))
             dst = os.path.join(WF, flv, "%s.%s" % (z, flv))

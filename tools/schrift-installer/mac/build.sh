@@ -9,7 +9,7 @@
 # Gebaut von .github/workflows/schrift-installer.yml.
 set -euo pipefail
 
-FASSUNG="${1:-2.9}"
+FASSUNG="${1:-3.0}"
 HIER="$(cd "$(dirname "$0")" && pwd)"
 WURZEL="$HIER/../../../assets/fonts/goetheanum"
 AUS="${2:-$HIER/../../../dist}"

@@ -21,7 +21,7 @@ from fontTools.pens.boundsPen import BoundsPen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets/logos/medien/wochenschrift")
-FONT = os.path.join(ROOT, "assets/fonts/goetheanum/Variable/Goetheanum-Variabel-v2.9.otf")
+FONT = os.path.join(ROOT, "assets/fonts/goetheanum/Variable/Goetheanum-Variabel-v3.0.otf")
 KREIS_SVG = os.path.join(ROOT, "assets/logos/goetheanum-icon-kreis.svg")
 TEXT = "Das Goetheanum"
 H = 960.0                     # Logohöhe der Bildmarken-Form in Einheiten (24 px × 40)

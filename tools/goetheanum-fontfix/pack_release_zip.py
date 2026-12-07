@@ -22,7 +22,7 @@ import argparse, glob, os, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 ROOT = os.path.join(REPO, "assets/fonts/goetheanum")
-VERSION = "2.9"
+VERSION = "3.0"
 TOP = "Goetheanum-Schriften"
 NAME = TOP + ".zip"
 TEIL = "Einzeldateien"
@@ -36,13 +36,13 @@ def einzeldateien():
     out = []
     out += g("Begleitschriften", "*")
     out += g("Fallback", "*")
-    out += g("Fonts", "Goetheanum-Icons-*.otf")
-    out += g("Fonts", "Goetheanum-Pfeile-*.otf")
+    out += g("Fonts", "Goetheanum-Icons-v%s.otf" % VERSION)
+    out += g("Fonts", "Goetheanum-Pfeile-v%s.otf" % VERSION)
     out += g("Icons-Einzeldateien", "**", "*")
     out += g("Installer", "*.md") + g("Installer", "*.sh") + g("Installer", "*.ps1")
     out += g("Office", "*.ttf")
     out += [os.path.join(ROOT, "OFL.txt"), os.path.join(ROOT, "README.md")]
-    out += g("Variable", "*.otf")
+    out += g("Variable", "*-v%s.otf" % VERSION)
     for fmt in ("woff", "woff2"):
         out += g("Webfonts", fmt, "*-v%s*.%s" % (VERSION, fmt))
         out += g("Webfonts", fmt, "GoetheanumArabisch-*.%s" % fmt)

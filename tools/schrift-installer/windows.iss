@@ -5,10 +5,10 @@
 ; Das Skript entfernt alte Fassungen und installiert pro Benutzer, ohne
 ; Adminrechte. Gebaut von .github/workflows/schrift-installer.yml.
 ;
-; Still (IT):  Goetheanum-Schriften-2.9-Windows.exe /VERYSILENT /TASKS="arabisch,variabel"
+; Still (IT):  Goetheanum-Schriften-3.0-Windows.exe /VERYSILENT /TASKS="arabisch,variabel"
 
 #ifndef Fassung
-  #define Fassung "2.9"
+  #define Fassung "3.0"
 #endif
 #define Wurzel "..\..\assets\fonts\goetheanum"
 

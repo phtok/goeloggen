@@ -21,7 +21,7 @@
     {
       "id": "schrift",
       "title": "Schrift & Typografie",
-      "intro": "Die Hausschrift v2.9 und die Regeln dazu – nachschlagen, vergleichen, einbinden."
+      "intro": "Die Hausschrift v3.0 und die Regeln dazu – nachschlagen, vergleichen, einbinden."
     },
     {
       "id": "anwendung",
@@ -986,10 +986,10 @@
       "desc": "Epics, User-Stories, Sprint-Vorschlag."
     },
     {
-      "title": "Hausschrift v2.9 – Dokumentation",
+      "title": "Hausschrift v3.0 – Dokumentation",
       "tag": "Schrift",
       "href": "https://github.com/phtok/goeloggen/blob/main/assets/fonts/goetheanum/README.md",
-      "desc": "Schnitte, Variable Font, Neuerungen in v2.9."
+      "desc": "Schnitte, Variable Font, Neuerungen in v3.0."
     },
     {
       "title": "Hausschrift – Audit",

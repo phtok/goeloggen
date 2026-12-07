@@ -37,7 +37,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  FASSUNG: '2.9'
+  FASSUNG: '3.0'
 
 jobs:
   windows:
@@ -171,5 +171,9 @@ jobs:
           gh release view schrift-installer >/dev/null 2>&1 || \
             gh release create schrift-installer --target "$GITHUB_SHA" --latest=false \
               --title 'Schrift-Installer' --notes "$notiz"
+          # Alte Links laufen weiter (Entscheid 7. 12. 2026): die Setup-Apps der
+          # früheren Fassung 2.9 liefern unter ihrem alten Namen die neue Fassung.
+          cp "dist/Goetheanum-Schriften-$FASSUNG-Mac.pkg" "dist/Goetheanum-Schriften-2.9-Mac.pkg"
+          cp "dist/Goetheanum-Schriften-$FASSUNG-Windows.exe" "dist/Goetheanum-Schriften-2.9-Windows.exe"
           gh release upload schrift-installer dist/* --clobber
           gh release edit schrift-installer --notes "$notiz"
