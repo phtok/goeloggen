@@ -139,7 +139,9 @@ The Cyrillic letters of the Goetheanum Schriften (U+0401–U+0491, 74
 characters) are a Modified Version of Titillium Web [RUS by Daymarius]: one
 point structure for all weights, masters on the Goetheanum weight axis,
 kerning from the Goetheanum fonts. Build:
-tools/goetheanum-fontfix/build_kyrillisch_k2.py and build_kyrillisch_k3.py.
+tools/goetheanum-fontfix/build_kyrillisch_k2.py and build_kyrillisch_k3.py;
+the italic (Goetheanum Kursiv, since 2.99) slants them by 12 degrees:
+build_kyrillisch_k4.py.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

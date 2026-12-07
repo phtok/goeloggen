@@ -91,7 +91,7 @@ wie T. Die Vorlage füllt nur noch 38 bis 48 Paare.
   im Cache sehen Kyrillisch erst nach Ablauf; mit V1 (`-v3.0`) erledigt.
 - `schriften.html` nur nachgeführt (Probe aus der Hausschrift); Kyrillisch
   im Beipackzettel und auf den Seiten ist R1.
-- Bulgarisch (`locl`), Kapitälchen und Kursive Kyrillisch (K4) später.
+- Bulgarisch (`locl`), Kapitälchen später; Kursive Kyrillisch: K4 (`kyrillisch-k4-2026-12-07.md`).
 
 ## Strich-Null (Fassung 2.98, 7. 12. 2026)
 
