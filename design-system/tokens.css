@@ -235,6 +235,12 @@
      Geviert, weil eine volle Rundung (--r-pill) die Ecken frisst: Was bei
      einem Rechteck noch Abstand ist, berührt im Oval schon die Kurve. */
   --pille-y:0.4em; --pille-x:0.95em;
+  /* Pille mit Zeichen (Icon vorn): Radius = exakt halbe Höhe, damit ein
+     1lh-Zeichen konzentrisch in der Rundung sitzt (ringsum --pille-y).
+     Der Abstand zum Wort misst bis zur Versalhöhe, nicht bis zur Zeilenbox.
+     Nur einzeilig gültig; em/lh/cap lösen am Element auf. */
+  --pille-r:calc(var(--pille-y) + 0.5lh);
+  --pille-gap:max(var(--pille-y), var(--pille-x) - (1lh - 1cap) / 2);
 
   /* --- Radien, Maße, Fingerziel ------------------------------------------ */
   --r-control:10px; --r-card:14px; --r-pill:999px;

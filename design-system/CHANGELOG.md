@@ -16,6 +16,19 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
 
 ---
 
+## 7. Dezember 2026 — Chip mit Zeichen: Radius und Abstand aus der Geometrie (1.34.0)
+
+- **Anlass:** Reel von ariakitjs (‹pill buttons›): Bei voller Rundung
+  (`999px`) sitzt ein rundes Zeichen nicht konzentrisch in der Kurve, und der
+  Abstand zum Wort misst bis zur Zeilenbox statt bis zur Versalhöhe.
+- **Tokens:** `--pille-r` = `--pille-y` + 0.5lh (exakt halbe Höhe),
+  `--pille-gap` = max(`--pille-y`, `--pille-x` − (1lh − 1cap) / 2).
+- **Baustein:** `.chip.mit-zeichen` – Zeichen 1lh, links nur `--pille-y`,
+  einzeilig. Rückfall ohne `lh`/`cap`: volle Rundung, Abstand `--s2`.
+- **Grenze:** gilt nur einzeilig; reine Text-Chips und `.seg` bleiben bei
+  `--r-pill`. `1cap` liest `sCapHeight` der Schrift – in der Hausschrift vor
+  breiter Nutzung messen.
+
 ## 6. Dezember 2026 — `tokens.json` für externe Figma-Nutzung vervollständigt (Version des Systems unverändert)
 
 - **Anlass:** Vergleich mit den Design-Systemen der Deutschen Bahn (DB Neo)
