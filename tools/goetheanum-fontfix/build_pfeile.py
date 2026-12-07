@@ -93,7 +93,7 @@ def build():
 
 
 def _office_ttf():
-    """Office-TTF (glyf/cu2qu) bauen und in Office/ + Office-TTF.zip aufnehmen."""
+    """Office-TTF (glyf/cu2qu) bauen und in Office/ ablegen."""
     import sys, glob, zipfile
     sys.path.insert(0, HERE)
     from build_office_ttf import otf_to_ttf, setname
@@ -102,36 +102,14 @@ def _office_ttf():
     ft = TTFont(OUT_OTF); otf_to_ttf(ft); setname(ft, "Goetheanum Pfeile", "GoetheanumPfeileOffice")
     ft.save(out_ttf)
     print("  →", os.path.relpath(out_ttf, ROOT))
-    # Office-TTF.zip: die eine TTF ergänzen (übrige Einträge unverändert lassen).
-    zpath = os.path.join(FONTS, "Goetheanum-Office-TTF.zip")
-    z = zipfile.ZipFile(zpath); items = {n: z.read(n) for n in z.namelist()}; z.close()
-    items["GoetheanumPfeile.ttf"] = open(out_ttf, "rb").read()
-    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as zo:
-        for n in sorted(items):
-            zi = zipfile.ZipInfo(n, date_time=(1980, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
-            zo.writestr(zi, items[n])
-    print("  → Goetheanum-Office-TTF.zip (+ GoetheanumPfeile.ttf)")
 
 
 def _bundle_zips():
-    """Die vier Pfeile-Dateien ins Komplett-Bündel Goetheanum-Schriften-v2.9.zip legen."""
-    import zipfile
-    zpath = os.path.join(FONTS, "Goetheanum-Schriften-v2.9.zip")
-    z = zipfile.ZipFile(zpath); items = {n: z.read(n) for n in z.namelist()}; z.close()
-    base = "Goetheanum-Schriften-v%s/" % VERSION
-    add = {
-        base + "Fonts/Goetheanum-Pfeile-v%s.otf" % VERSION: OUT_OTF,
-        base + "Webfonts/woff/Goetheanum-Pfeile-v%s.woff" % VERSION: OUT_WOFF,
-        base + "Webfonts/woff2/Goetheanum-Pfeile-v%s.woff2" % VERSION: OUT_WOFF2,
-        base + "Office/GoetheanumPfeile.ttf": os.path.join(FONTS, "Office/GoetheanumPfeile.ttf"),
-    }
-    for arc, src in add.items():
-        items[arc] = open(src, "rb").read()
-    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as zo:
-        for n in sorted(items):
-            zi = zipfile.ZipInfo(n, date_time=(1980, 1, 1, 0, 0, 0)); zi.compress_type = zipfile.ZIP_DEFLATED
-            zo.writestr(zi, items[n])
-    print("  → Goetheanum-Schriften-v%s.zip (+ 4 Pfeile-Dateien)" % VERSION)
+    """Das eine Download-ZIP Goetheanum-Schriften.zip neu packen."""
+    import sys
+    sys.path.insert(0, HERE)
+    from pack_release_zip import pack
+    pack()
 
 
 if __name__ == "__main__":

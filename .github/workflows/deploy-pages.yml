@@ -98,6 +98,11 @@ jobs:
             -D _site/assets/fonts/goetheanum/Installer -p '*.exe' -p '*.pkg' --clobber \
             || echo '::warning::Release schrift-installer fehlt noch'
           ls -l _site/assets/fonts/goetheanum/Installer
+          # Der eine Download mit den Setup-Apps ersetzt die eingecheckte Fassung ohne Apps
+          gh release download schrift-installer -R "${{ github.repository }}" \
+            -D _site/assets/fonts/goetheanum -p 'Goetheanum-Schriften.zip' --clobber \
+            || echo '::warning::Goetheanum-Schriften.zip fehlt im Release, eingecheckte Fassung bleibt'
+          ls -l _site/assets/fonts/goetheanum/Goetheanum-Schriften.zip
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

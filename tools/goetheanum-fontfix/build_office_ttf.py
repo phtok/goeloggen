@@ -136,23 +136,9 @@ WOFF/WOFF2 sind reine Web-Dateien und lassen sich NICHT installieren.
 """
 
 def pack_zip():
-    """Office-TTF-ZIP reproduzierbar: die TTF + Beipackzettel + LIESMICH."""
-    import zipfile
-    root = os.path.join(REPO, "assets/fonts/goetheanum")
-    beipack = os.path.join(root, "Beipackzettel-Goetheanum-Schriften.pdf")
-    out = os.path.join(root, "Goetheanum-Office-TTF.zip")
-    members = sorted(glob.glob(os.path.join(OUT, "*.ttf")))
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in members:
-            zi = zipfile.ZipInfo(os.path.basename(p), date_time=(1980, 1, 1, 0, 0, 0))
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            with open(p, "rb") as fh: z.writestr(zi, fh.read())
-        if os.path.isfile(beipack):
-            zi = zipfile.ZipInfo("Beipackzettel-Goetheanum-Schriften.pdf", date_time=(1980, 1, 1, 0, 0, 0))
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            with open(beipack, "rb") as fh: z.writestr(zi, fh.read())
-        z.writestr(zipfile.ZipInfo("LIESMICH.txt", date_time=(1980, 1, 1, 0, 0, 0)), LIESMICH)
-    print("  Goetheanum-Office-TTF.zip (%d TTF + Beipackzettel + LIESMICH)" % len(members))
+    """Das eine Download-ZIP neu packen (pack_release_zip.py)."""
+    from pack_release_zip import pack
+    pack()
 
 def main():
     # Aufruf ohne Argument baut alle; mit Argument nur die Quellen, deren Name

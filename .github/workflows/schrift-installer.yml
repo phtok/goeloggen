@@ -5,27 +5,27 @@ name: Schrift-Installer bauen
 # Mac .pkg (pkgbuild/productbuild, tools/schrift-installer/mac/build.sh).
 # Beide rufen die Skripte in assets/fonts/goetheanum/Installer/ auf.
 # Jeder Lauf installiert die frische App auf dem Runner und prüft das Ergebnis.
-# Auf main landen beide im Release «schrift-installer»; deploy-pages.yml holt
-# sie von dort nach werkzeuge.goetheanum.ch. Unsigniert, bis die Konten
+# Auf main landen beide im Release «schrift-installer», dazu der eine
+# Download Goetheanum-Schriften.zip mit beiden Apps obenauf
+# (tools/goetheanum-fontfix/pack_release_zip.py --apps); deploy-pages.yml holt
+# alles von dort nach werkzeuge.goetheanum.ch. Unsigniert, bis die Konten
 # geklärt sind (docs/schriften-verteilung.md).
 
 on:
   push:
     branches: [main]
     paths:
-      - 'assets/fonts/goetheanum/Office/**'
-      - 'assets/fonts/goetheanum/Begleitschriften/**'
-      - 'assets/fonts/goetheanum/Variable/**'
-      - 'assets/fonts/goetheanum/Installer/**'
+      - 'assets/fonts/goetheanum/**'
+      - '!assets/fonts/goetheanum/*.zip'
       - 'tools/schrift-installer/**'
+      - 'tools/goetheanum-fontfix/pack_release_zip.py'
       - '.github/workflows/schrift-installer.yml'
   pull_request:
     paths:
-      - 'assets/fonts/goetheanum/Office/**'
-      - 'assets/fonts/goetheanum/Begleitschriften/**'
-      - 'assets/fonts/goetheanum/Variable/**'
-      - 'assets/fonts/goetheanum/Installer/**'
+      - 'assets/fonts/goetheanum/**'
+      - '!assets/fonts/goetheanum/*.zip'
       - 'tools/schrift-installer/**'
+      - 'tools/goetheanum-fontfix/pack_release_zip.py'
       - '.github/workflows/schrift-installer.yml'
   workflow_dispatch:
 
@@ -145,10 +145,15 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
+
+      - name: Ein Download mit allem (Setup-Apps obenauf)
+        run: python3 tools/goetheanum-fontfix/pack_release_zip.py --apps dist --out dist/Goetheanum-Schriften.zip
 
       - name: Release «schrift-installer» erneuern
         env:

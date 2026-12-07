@@ -22,7 +22,7 @@ Erzeugt je Icon svg/ + png/ (512 px Kante) + pdf/ und packt das
 Einzeldateien-ZIP deterministisch neu (Beipackzettel bleibt enthalten).
 Idempotent: zweiter Lauf ändert nichts.
 """
-import os, json, zipfile, io
+import os, sys, json, zipfile, io
 import cairosvg
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -33,7 +33,6 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 FONTS = os.path.join(ROOT, "assets/fonts/goetheanum")
 OTF = os.path.join(FONTS, "Fonts/Goetheanum-Icons-v2.9.otf")
 D = os.path.join(FONTS, "Icons-Einzeldateien")
-ZIPP = os.path.join(FONTS, "Goetheanum-Icons-v2.9-Einzeldateien.zip")
 BOX = "-2 -1002 1004 1004"            # einheitliche Em-Box (2 Einheiten Rand)
 WORTMARKE = "icon-0021"                # Ausnahme: proportionale Box
 
@@ -83,32 +82,10 @@ def main():
         n += 1
     print(f"{n} Icons regeneriert (Box {BOX}; Ausnahme {WORTMARKE} proportional)")
 
-    # ZIP deterministisch neu packen: Beipackzettel aus dem alten ZIP übernehmen.
-    beipack = None
-    if os.path.exists(ZIPP):
-        with zipfile.ZipFile(ZIPP) as z:
-            for name in z.namelist():
-                if name.endswith(".pdf") and "/" not in name:
-                    beipack = (name, z.read(name))
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w") as z:
-        def put(name, data):
-            zi = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            z.writestr(zi, data)
-        if beipack:
-            put(*beipack)
-        for sub in ("pdf", "png", "svg"):
-            for f in sorted(os.listdir(os.path.join(D, sub))):
-                put(f"{sub}/{f}", open(os.path.join(D, sub, f), "rb").read())
-    neu = buf.getvalue()
-    alt_zip = open(ZIPP, "rb").read() if os.path.exists(ZIPP) else b""
-    if neu != alt_zip:
-        open(ZIPP, "wb").write(neu)
-    with zipfile.ZipFile(ZIPP) as z:
-        print("ZIP:", len(z.namelist()), "Einträge",
-              "(unverändert)" if neu == alt_zip else "(neu gepackt)",
-              "->", os.path.relpath(ZIPP, ROOT))
+    # Ausgeliefert werden die Einzeldateien im einen Download-ZIP.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from pack_release_zip import pack
+    pack()
 
 if __name__ == "__main__":
     main()
