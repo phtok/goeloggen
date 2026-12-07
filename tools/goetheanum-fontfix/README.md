@@ -144,6 +144,21 @@ python3 pack_release_zip.py
 python3 webfont_adressen.py
 ```
 
+## Fassung 2.99: Kyrillisch in der Kursive (7. 12. 2026)
+Die 74 Zeichen aus K3, schräg gestellt (12°) und je Master an Stamm, Höhe
+und Zurichtung der Hauskursive angeglichen; Kerning wie K3 aus dem
+Kerning der Kursive. Befund `docs/befunde/kyrillisch-k4-2026-12-07.md`.
+Liest Kursive und aufrechte Variable aus git, zweiter Lauf bitgleich.
+```bash
+python3 build_kyrillisch_k4.py
+python3 konturrichtung.py ../../assets/fonts/goetheanum/Variable/Goetheanum-Kursiv-Variabel-v2.9.otf ../../assets/fonts/goetheanum/Fonts/Goetheanum-Kursiv-v2.9-Klar.otf
+python3 proof_variable_axis.py --alle ../../assets/fonts/goetheanum/Variable/Goetheanum-Kursiv-Variabel-v2.9.otf
+python3 proof_kyrillisch_k4.py             # Probe 1280/375 px, --messen
+python3 build_office_ttf.py Kursiv
+python3 pack_release_zip.py
+python3 webfont_adressen.py
+```
+
 ## Verifikation
 ```bash
 pip install fontbakery
