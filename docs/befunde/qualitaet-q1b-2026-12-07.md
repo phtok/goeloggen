@@ -44,3 +44,7 @@ Version bleibt **3.0**, Dateinamen unverändert.
 - **Form von №:** aufrecht ohne Strich unter º, weil das º der Hausschrift
   keinen hat. Die Kursive (aus der Pro) und der Entwurf v2.7
   (`assets/entwuerfe/numero.svg`) tragen einen Strich.
+- Vergleich: `docs/befunde/qualitaet-q1b-nummer-vergleich.png`. Source
+  Sans 3, Arial, Times, Calibri, Cambria, DejaVu, Inter, FreeSerif und die
+  Hauskursive tragen den Strich; Unicode beschreibt die kyrillische Form als
+  N mit hochgestelltem, unterstrichenem o. Empfehlung darum: Strich setzen.
