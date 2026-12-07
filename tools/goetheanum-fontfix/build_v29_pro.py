@@ -54,7 +54,7 @@ SKIP |= {0x1EAA, 0x1EAB, 0x1EB0, 0x1EC4, 0x1EC5, 0x1ED6, 0x1ED7}   # Vietnamesis
 SKIP |= {0x013F, 0x0140, 0x0149}                        # Ŀ ŀ ŉ: von Unicode abgeraten
 SKIP |= {0x0312, 0x0313, 0x0335, 0x0338}                # Akzente ohne zusammengesetztes Zeichen
 SKIP |= {0x20AA}                                        # ₪: in der Pro falsch geformt (chialab/titillium_pro#12)
-SKIP |= {0x2116}                                        # №: bewusst weggelassen, im deutschen Satz gilt «Nr.»
+SKIP |= {0x2116}                                        # №: in 2.9 weggelassen; seit 3.0 aus N + º (build_q1b_nummer.py)
 BORROW_LETTER = [0x018F, 0x0190, 0x025B, 0x0197, 0x0268, 0x0244, 0x0289, 0x019D, 0x0272,
                  0x212E]                                 # Ə Ɛ ɛ Ɨ ɨ Ʉ ʉ Ɲ ɲ ℮
 BORROW_FIGURE = [0x20B9, 0x20BD, 0x20B4, 0x0E3F, 0x25CB, 0x25CF, 0x25CC]   # ₹ ₽ ₴ ฿ ○ ● ◌

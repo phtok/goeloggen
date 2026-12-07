@@ -160,7 +160,7 @@ Abgleich mit Titillium Sans Pro (Chialab, OFL; Befund
   Versalien, Ziffern, Satzzeichen, Gemeine ausser `a g y t l` –, auf die
   schmalere Hausproportion skaliert. Paare mit `a g y t l` und den
   Guillemets behalten das Hauskerning. Der Variable Font kernt je Gewicht.
-- Bewusst nicht übernommen: `№` (im deutschen Satz «Nr.»), Pfeile (Hausform
+- Bewusst nicht übernommen: Pfeile (Hausform
   ist ‹Goetheanum Pfeile›), Kreisziffern (Etappe E3), Vietnamesisch gestapelt,
   `Ŀ ŀ ŉ`, `₪` (in der Pro falsch geformt, Chialab-Issue #12). `¨` wächst
   jetzt mit dem Gewicht (Vorschub schrumpfte bisher). Vertikalmetriken unverändert (750/−250).
