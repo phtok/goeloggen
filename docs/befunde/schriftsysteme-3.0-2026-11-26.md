@@ -123,11 +123,11 @@ teilt.
 | D1 | Ein Download mit allem, Arabisch und Kursive auf den Seiten (#821) | | erledigt 7. 12. |
 | **K2** | 74 kyrillische Zeichen nach Vorlage in sechs Mastern, Kerning, `proof_variable_axis.py --alle`, Probe in allen Schnitten | Opus | läuft ab 7. 12. |
 | K3 | Kyrillisch einbauen: statische Schnitte, Office-TTF, Webfonts, Variable; Begleitschrift ‹Goetheanum Kyrillisch› entfällt, Installer räumt sie ab | Opus | offen |
-| K4 | Kursive Kyrillisch? (Entscheid Inhaber; Vorlage Titillium hat keine kursive kyrillische Quelle prüfen) | Opus | Frage offen |
+| K4 | Kursive Kyrillisch, in 3.0 (Entscheid Inhaber 7. 12.); zuerst prüfen, ob es eine passende kursive kyrillische Vorlage gibt | Opus | offen, nach K3 |
 | V1 | Versionssprung 3.0: Dateinamen `-v3.0`, Name-Tabellen, `FASSUNG` in Installern und Workflow, alle Beschreibungen (CLAUDE-REF § Schnitt-System) | Sonnet | offen |
 | Q1 | Qualität für den Dauerbetrieb: Font-Validierung (fontbakery o. ä.), Office-Test Word/PowerPoint Mac und Windows, Einbettbarkeit, Sprachenprobe DE/EN/FR/RU/UK/AR | Opus | offen |
-| Q2 | Installer signieren (Apple Developer ID, Windows-Zertifikat): Konten klären, `docs/schriften-verteilung.md` | Inhaber, dann Sonnet | offen |
+| Q2 | Installer signieren vor 3.0 (Entscheid Inhaber 7. 12.): Apple Developer ID (Mac, mit Notarisierung) und Windows-Zertifikat (z. B. Azure Trusted Signing); Konten legt der Inhaber an, dann Signieren in `schrift-installer.yml`, `docs/schriften-verteilung.md` | Inhaber, dann Sonnet | offen |
 | R1 | Release 3.0: Beipackzettel, `schriften.html` (Kyrillisch als viertes System), Webfont-Seite, Abo-Meldung, Ledger | Opus | offen |
 
-Reihenfolge: K2 → K3 → V1 → Q1 → R1. K4 und Q2 sind Entscheide und
-Konten des Inhabers; sie laufen daneben und blockieren erst R1.
+Reihenfolge: K2 → K3 → K4 → V1 → Q1 → R1. Q2 hängt an den Konten des
+Inhabers, läuft daneben und blockiert erst R1.
