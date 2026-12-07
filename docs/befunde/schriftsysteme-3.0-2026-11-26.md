@@ -126,6 +126,7 @@ teilt.
 | K4 | Kursive Kyrillisch, in 3.0 (Entscheid Inhaber 7. 12.): keine kursive Vorlage, K3 schräg gestellt und an die Hauskursive angeglichen (Entscheid 7. 12.) | Opus | erledigt 7. 12., Fassung 2.99, abgenommen (#833, `kyrillisch-k4-2026-12-07.md`) |
 | V1 | Versionssprung 3.0: Dateinamen `-v3.0`, Name-Tabellen, `FASSUNG` in Installern und Workflow, alle Beschreibungen (CLAUDE-REF § Schnitt-System) | Sonnet | erledigt 7. 12., alte Adressen liefern die neue Fassung |
 | Q1 | Qualität für den Dauerbetrieb: Font-Validierung (fontbakery o. ä.), Office-Test Word/PowerPoint Mac und Windows, Einbettbarkeit, Sprachenprobe DE/EN/FR/RU/UK/AR | Opus | erledigt 7. 12.: Office-TTF STAT und Dropout behoben; Prüfliste Word/PowerPoint beim Inhaber; Entscheid № und ʼ offen (`qualitaet-q1-2026-12-07.md`) |
+| Q1b | № (U+2116) in den aufrechten Schnitten und ʼ (U+02BC, Form wie ’) in allen; Entscheid Inhaber 7. 12. (‹em› auf Q1-Empfehlung, hebt den 2.9-Verzicht auf №): Bau-Skript wie K3, alle Schnitte, Variable, Office, Web, Kerning | Opus | offen |
 | Q2 | Installer signieren vor 3.0 (Entscheid Inhaber 7. 12.): Apple Developer ID (Mac, mit Notarisierung) und Windows-Zertifikat (z. B. Azure Trusted Signing); Konten legt der Inhaber an, dann Signieren in `schrift-installer.yml`, `docs/schriften-verteilung.md` | Inhaber, dann Sonnet | offen |
 | R1 | Release 3.0: Beipackzettel, `schriften.html` (Kyrillisch als viertes System), Webfont-Seite, Abo-Meldung, Ledger | Opus | offen |
 
@@ -134,5 +135,5 @@ teilt.
 (Inhaber 7. 12.). Behoben in Fassung 2.98 (`kyrillisch-k3-2026-12-07.md`
 § Strich-Null).
 
-Reihenfolge: K2 → K3 → K4 → V1 → Q1 → R1. Q2 hängt an den Konten des
+Reihenfolge: K2 → K3 → K4 → V1 → Q1 → Q1b → R1. Q2 hängt an den Konten des
 Inhabers, läuft daneben und blockiert erst R1.
