@@ -41,7 +41,7 @@ Version bleibt **3.0**, Dateinamen unverändert.
 
 ## Strich unter º
 
-**Entscheid des Inhabers 7. 12. 2026** (‹em› auf die Empfehlung nach dem
+**Entscheid des Inhabers 7. 12. 2026**, Probe abgenommen (‹passt so›) (‹em› auf die Empfehlung nach dem
 Vergleich `qualitaet-q1b-nummer-vergleich.png`, PR #840): № mit Strich,
 wie Source Sans 3, Arial, Times, Calibri, Cambria, DejaVu, Inter,
 FreeSerif und die Hauskursive. Unicode beschreibt die kyrillische Form als
