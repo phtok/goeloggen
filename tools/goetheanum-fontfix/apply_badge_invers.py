@@ -11,8 +11,8 @@ Betrifft:
   • Fonts/…-Icons-v2.8.otf              (CFF)
   • Webfonts/woff/…-Icons-v2.8.woff     (CFF)
   • Webfonts/woff2/…-Icons-v2.8.woff2   (CFF)
-  • Goetheanum-Office-TTF.zip           → GoetheanumIcons.ttf (glyf, cu2qu)
-  • Goetheanum-Schriften-v2.9.zip       → OTF · woff · woff2 · Office-TTF neu
+  • frühere Download-ZIPs, falls vorhanden (seit 7. 12. 2026 ersetzt durch
+    Goetheanum-Schriften.zip aus pack_release_zip.py)
 
 Idempotent: erneutes Laufen ändert nichts. Aufruf aus dem Repo-Wurzelverzeichnis:
   python3 tools/goetheanum-fontfix/apply_badge_invers.py
@@ -54,6 +54,8 @@ def _fix_ttf_bytes(data):
 
 def _repack(path, transform):
     """transform: name -> (new_bytes | None). Rewrites the zip only if something changed."""
+    if not os.path.exists(path):
+        return False
     z = zipfile.ZipFile(path); items = {n: z.read(n) for n in z.namelist()}
     infos = {i.filename: i for i in z.infolist()}; z.close()
     changed = False

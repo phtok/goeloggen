@@ -218,7 +218,8 @@ README, tools.json, Beipackzettel).
 ## Fonts reproduzierbar bauen
 Änderungen an Schriftdateien über die Skripte in `tools/goetheanum-fontfix/`
 (idempotent, aus sauberem Stand) — nicht freihändig Binärdateien patchen.
-Nach Font-Änderungen Webfonts (woff/woff2) und das Komplett-ZIP neu packen.
+Nach Font-Änderungen Webfonts (woff/woff2) und das eine Download-ZIP neu packen
+(`tools/goetheanum-fontfix/pack_release_zip.py`).
 
 ## Schlüsselbund: Tokens & API-Keys (schluessel.saetzerei.com)
 

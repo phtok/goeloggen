@@ -61,6 +61,14 @@ Fassungsnummer).
   je nur für arabische Zeichen (`unicode-range`, Design-System 1.33.0). Die Installer
   räumen jede Kopie von Source Sans 3 mit ab, Source Sans Pro nicht.
 
+- **Auslieferung: ein Download** (Entscheid Inhaber 7. 12. 2026):
+  `Goetheanum-Schriften.zip`, gepackt von
+  `tools/goetheanum-fontfix/pack_release_zip.py`. Obenauf die Setup-Apps
+  («Für Mac installieren.pkg», «Für Windows installieren.exe», legt
+  `schrift-installer.yml` mit `--apps` hinein, `deploy-pages.yml` holt das ZIP
+  aus dem Release) und der Beipackzettel; alles Übrige unter `Einzeldateien/`.
+  Office-TTF-ZIP, Icon-ZIP und `Goetheanum-Schriften-v2.9.zip` sind entfallen.
+
 ## § Werkzeug-Schutz (Supabase-RPCs, Stand 5. 11. 2026)
 
 **Beschluss des Inhabers (5. 11. 2026): Die Werkzeuge bleiben ohne Schlüssel

@@ -19,6 +19,31 @@ SIL OFL). Reparaturen und Begründung siehe
 | **Variabel** | 190–725 | Gewichtsachse `wght` – inkl. der Extreme **Flüstern**/**Schreien** (nur hier, der Grafik vorbehalten) |
 | **Kursiv** | 440 | Nur Werktitel im Fliesstext. Office: eigene Familie ‹Goetheanum Kursiv› (⌘I bleibt Leise); Gestaltung: ‹Goetheanum Kursiv Variabel› 190–725 |
 
+## Schriftsysteme
+
+| System | Schrift |
+|---|---|
+| Latein | Goetheanum (oben) |
+| Arabisch | Goetheanum Arabisch, variabel 190–725 und fünf Office-Schnitte (`Begleitschriften/`); im Web zweites Gesicht von «Goetheanum» per `unicode-range` |
+| Griechisch | Source Sans 3 |
+
+## Download
+
+Ein ZIP mit allem: https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum/Goetheanum-Schriften.zip
+
+```
+Goetheanum-Schriften/
+  Für Mac installieren.pkg
+  Für Windows installieren.exe
+  Beipackzettel-Goetheanum-Schriften.pdf
+  Einzeldateien/   Office, Variable, Webfonts, Begleitschriften, Fallback,
+                   Icons-Einzeldateien, Installer, OFL.txt, README.md
+```
+
+Gepackt von `tools/goetheanum-fontfix/pack_release_zip.py`. Die Setup-Apps
+legt erst der Workflow `schrift-installer.yml` hinein (`--apps`); die
+eingecheckte Fassung trägt sie nicht und dient als Rückfall.
+
 ## Verwendung im Web
 
 ```css
