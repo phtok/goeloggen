@@ -30,6 +30,10 @@ System. Beide Apps bringen die Schriften aus dem Repo-Stand mit und rufen
 diese Skripte auf; gebaut und auf echtem Windows und macOS getestet von
 `.github/workflows/schrift-installer.yml` (Quellen in `tools/schrift-installer/`),
 ausgeliefert über das Release `schrift-installer`. Noch **unsigniert**.
+Beide liegen ausserdem obenauf im einen Download
+https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum/Goetheanum-Schriften.zip
+(«Für Mac installieren», «Für Windows installieren»; gepackt im selben
+Workflow von `tools/goetheanum-fontfix/pack_release_zip.py --apps`).
 
 | | Windows `.exe` (Inno Setup) | Mac `.pkg` (pkgbuild) |
 |---|---|---|
@@ -85,7 +89,7 @@ sudo bash mac.sh --alle [--kyrillisch] [--arabisch] [--variabel] [--quelle <Ordn
   `C:\Windows\Fonts`, Mac: `/Library/Fonts`) und räumt Kopien pro Benutzer in
   allen Profilen weg.
 - `-Quelle`/`--quelle` nimmt die Dateien aus dem entpackten
-  `Goetheanum-Schriften-v2.9.zip` statt aus dem Netz.
+  `Goetheanum-Schriften.zip` (Ordner `Einzeldateien`) statt aus dem Netz.
 - `-OhneRueckfrage` (Windows) fragt nicht nach offenen Programmen; gesperrte
   Dateien enden mit Code 1. Ohne Fenster (Setup-App, Intune) nötig.
 

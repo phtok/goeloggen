@@ -15,7 +15,7 @@
 # Ebenso -Kyrillisch und -Arabisch (kombinierbar).
 #
 # Fuer die IT (als Administrator, fuer alle Benutzer des Geraets):
-#   .\windows.ps1 -AlleBenutzer [-Kyrillisch] [-Arabisch] [-Variabel] [-Quelle <entpackter Ordner Goetheanum-Schriften-v2.9>]
+#   .\windows.ps1 -AlleBenutzer [-Kyrillisch] [-Arabisch] [-Variabel] [-Quelle <entpackter Ordner Goetheanum-Schriften/Einzeldateien>]
 #
 # Ohne Fenster (Setup-App, Intune): -OhneRueckfrage fragt nicht nach offenen
 # Programmen; gesperrte Dateien enden dann mit Code 1.

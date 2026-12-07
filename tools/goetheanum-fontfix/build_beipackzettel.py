@@ -339,10 +339,50 @@ cairosvg.svg2pdf(url="/tmp/beipack_p7.svg",write_to="/tmp/beipack_p7.pdf")
 cairosvg.svg2png(url="/tmp/beipack_p7.svg",write_to="/tmp/beipack_p7.png",output_width=1100)
 print("page7 rendered")
 
-# splice: alle sieben Seiten frisch gerendert (voll reproduzierbar, keine Fremd-PDF mehr)
+# --- Seite 8: Arabisch (Goetheanum Arabisch, Stand 3.0) ---
+import io
+BS="assets/fonts/goetheanum/Begleitschriften/"
+AR_PROBE="الأشكال الحية"
+def ar_static(name):
+    path=BS+"GoetheanumArabisch%s.ttf"%name
+    return L(path),hbfont(path)
+def ar_var(w):
+    ft=TTFont(BS+"GoetheanumArabisch-Variabel.ttf"); instantiateVariableFont(ft,{"wght":w},inplace=True)
+    buf=io.BytesIO(); ft.save(buf); data=buf.getvalue()
+    ft=TTFont(io.BytesIO(data))
+    return (ft,ft.getGlyphSet(),ft.getBestCmap(),ft["head"].unitsPerEm),hb.Font(hb.Face(hb.Blob(data)))
+def artxt(FH,s,size,xr,y,fill="#23272b"):
+    """Arabisch geformt (HarfBuzz, RTL) und rechtsbündig an xr gesetzt."""
+    F,hbf=FH; _,adv=shape(F,hbf,s,size,{})
+    return stxt(F,hbf,s,size,xr-adv,y,{},fill)
+def render8():
+    lw=360; card(M,128,lw,300)
+    txt(K,"Office-Schnitte",12,M+16,154,"#23272b"); rtxt(K,"wie die Hausschrift",9.5,M+lw-16,154,"#a07a33")
+    for i,(nm,lab) in enumerate([("Leise","Leise · Kursiv (Cmd+I)"),("Ruhig","Ruhig"),("Klar","Klar · Regular"),
+                                 ("Deutlich","Deutlich"),("Laut","Laut · Fett (Cmd+B)")]):
+        yy=200+i*44
+        txt(K,lab,9.5,M+16,yy-6,"#737a80")
+        artxt(ar_static(nm),AR_PROBE,24,M+lw-16,yy)
+    rx=M+lw+22; rw=360; card(rx,128,rw,300)
+    txt(K,"Arabisch Variabel",12,rx+16,154,"#23272b"); rtxt(K,"Achse 190–725",9.5,rx+rw-16,154,"#a07a33")
+    for i,(w,lab) in enumerate([(190,"Flüstern"),(265,"Leise"),(350,"Ruhig"),(440,"Klar"),(580,"Deutlich"),(680,"Laut"),(725,"Schreien")]):
+        yy=192+i*31
+        txt(K,lab,8.5,rx+16,yy,"#9aa1a7")
+        artxt(ar_var(w),AR_PROBE,18,rx+rw-16,yy)
+    txt(K,"Für die Gestaltung. Gleiche Stufen wie die aufrechte Variable.",9.5,rx+16,410,"#737a80")
+    txt(K,"Griechisch setzt Source Sans 3.",9.5,M+16,410,"#737a80")
+kbpage("Arabisch","Goetheanum Arabisch – gleiche Achse, gleiche Schnitte wie die Hausschrift",render8,
+       "Office: Familie ‹Goetheanum Arabisch› (Cmd+B = Laut, Cmd+I = Leise), Ruhig und Deutlich eigene Familien. Installer: Zusatz Arabisch.",
+       "Web: zweites Gesicht von ‹Goetheanum›, nur für arabische Zeichen. Gestaltung: ‹Goetheanum Arabisch Variabel›. Aus Cairo (SIL OFL).")
+open("/tmp/beipack_p8.svg","w").write("".join(S))
+cairosvg.svg2pdf(url="/tmp/beipack_p8.svg",write_to="/tmp/beipack_p8.pdf")
+cairosvg.svg2png(url="/tmp/beipack_p8.svg",write_to="/tmp/beipack_p8.png",output_width=1100)
+print("page8 rendered")
+
+# splice: alle acht Seiten frisch gerendert (voll reproduzierbar, keine Fremd-PDF mehr)
 from pypdf import PdfReader, PdfWriter
 w=PdfWriter()
-for n in (1,2,3,4,5,6,7):
+for n in (1,2,3,4,5,6,7,8):
     w.add_page(PdfReader(f"/tmp/beipack_p{n}.pdf").pages[0])
 out="assets/fonts/goetheanum/Beipackzettel-Goetheanum-Schriften.pdf"
 with open(out,"wb") as f: w.write(f)

@@ -20,7 +20,7 @@
 # Benutzer (/Library/Fonts) bleibt dann stehen und wird gemeldet.
 #
 # Für die IT (als root, für alle Benutzer des Geräts):
-#   sudo bash mac.sh --alle [--kyrillisch] [--arabisch] [--variabel] [--quelle <entpackter Ordner Goetheanum-Schriften-v2.9>]
+#   sudo bash mac.sh --alle [--kyrillisch] [--arabisch] [--variabel] [--quelle <entpackter Ordner Goetheanum-Schriften/Einzeldateien>]
 #
 # Exit-Codes: 0 fertig · 1 Fehler (Download, Datei gesperrt) ·
 #             2 alte Fassung für alle Benutzer gefunden, Löschen abgelehnt

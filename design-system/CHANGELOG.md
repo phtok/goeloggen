@@ -16,6 +16,22 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
 
 ---
 
+## 7. Dezember 2026 — Schriften: ein Download mit allem (Version des Systems unverändert)
+
+- **Was:** `Goetheanum-Schriften.zip` ersetzt Komplett-ZIP v2.9, Office-TTF-ZIP
+  und Icon-ZIP. Obenauf «Für Mac installieren», «Für Windows installieren»
+  (Setup-Apps, legt `schrift-installer.yml` hinein) und der Beipackzettel;
+  alles Übrige unter `Einzeldateien/`, neu mit Installer-Skripten, Icons als
+  SVG/PNG/PDF und Arabisch-Webfonts. Packer: `pack_release_zip.py`.
+- **Warum:** Auftrag Inhaber 7. 12. 2026 (‹vereinfache den download, die
+  installation›); fünf Download-Knöpfe nebeneinander verlangten eine Wahl,
+  die niemand treffen muss, und der Installer fehlte ausgerechnet im Paket.
+- **Wirkung:** `schriften.html` mit einem Knopf und neuer Sektion
+  «Drei Schriftsysteme» (Latein, Arabisch, Griechisch);
+  `schrift-webfont.html` § 4 Arabisch; Beipackzettel S. 8 Arabisch;
+  `typografie.html` Kursive nach S01 (Entscheid 6. 12.). Alte ZIP-Adressen
+  sind entfallen.
+
 ## 6. Dezember 2026 — `tokens.json` für externe Figma-Nutzung vervollständigt (Version des Systems unverändert)
 
 - **Anlass:** Vergleich mit den Design-Systemen der Deutschen Bahn (DB Neo)
