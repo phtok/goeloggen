@@ -103,3 +103,31 @@ Arabisch extra ist sehr gut. Griechisch in Source Sans reicht aus.›
 | K1 | 22 Komponenten-Zeichen und Plan der 51 Formen (Upright-Logik für а у), Probe in Klar | Probe-Bild, Entscheid zu den Formen |
 | | **K1 erledigt (6. 12.)**: Entscheid des Inhabers ‹so wenig wie möglich mischen›: alle 74 Zeichen nach Vorlage, keine Komponenten, а zweistöckig, у gebogen. `docs/befunde/kyrillisch-k1-2026-12-06.md` | |
 | K2 | 74 Zeichen (statt 51) nach Vorlage in sechs Mastern, Kerning, Prüfer (`proof_variable_axis.py --alle`) | Hausschrift 3.0-Kandidat |
+
+## Fahrplan 3.0 (Stand 7. 12. 2026)
+
+Auftrag des Inhabers (7. 12.): ‹Kyrillisch integrieren! 3.0 soll umfassend
+werden. Diese Fassung wird viel installiert werden und wahrscheinlich ewig
+im Gebrauch sein.›
+
+**Koordination:** keine stehende Koordinationssession. Diese Tabelle ist der
+Koordinator. Jede Etappe läuft in einer eigenen Session, schreibt ihren Stand
+hier in die Spalte ‹Stand›, und bietet am Ende die nächste Etappe an (‹ns›,
+Übergabe nach CLAUDE.md § Sessionwechsel). Parallel nur, was keine Dateien
+teilt.
+
+| Etappe | Inhalt | Modell | Stand |
+|---|---|---|---|
+| A1 | Goetheanum Arabisch | | erledigt 27. 11. / 1. 12. |
+| K1 | Kyrillisch: Probe, Formen-Entscheid | | erledigt 6. 12. |
+| D1 | Ein Download mit allem, Arabisch und Kursive auf den Seiten (#821) | | erledigt 7. 12. |
+| **K2** | 74 kyrillische Zeichen nach Vorlage in sechs Mastern, Kerning, `proof_variable_axis.py --alle`, Probe in allen Schnitten | Opus | läuft ab 7. 12. |
+| K3 | Kyrillisch einbauen: statische Schnitte, Office-TTF, Webfonts, Variable; Begleitschrift ‹Goetheanum Kyrillisch› entfällt, Installer räumt sie ab | Opus | offen |
+| K4 | Kursive Kyrillisch? (Entscheid Inhaber; Vorlage Titillium hat keine kursive kyrillische Quelle prüfen) | Opus | Frage offen |
+| V1 | Versionssprung 3.0: Dateinamen `-v3.0`, Name-Tabellen, `FASSUNG` in Installern und Workflow, alle Beschreibungen (CLAUDE-REF § Schnitt-System) | Sonnet | offen |
+| Q1 | Qualität für den Dauerbetrieb: Font-Validierung (fontbakery o. ä.), Office-Test Word/PowerPoint Mac und Windows, Einbettbarkeit, Sprachenprobe DE/EN/FR/RU/UK/AR | Opus | offen |
+| Q2 | Installer signieren (Apple Developer ID, Windows-Zertifikat): Konten klären, `docs/schriften-verteilung.md` | Inhaber, dann Sonnet | offen |
+| R1 | Release 3.0: Beipackzettel, `schriften.html` (Kyrillisch als viertes System), Webfont-Seite, Abo-Meldung, Ledger | Opus | offen |
+
+Reihenfolge: K2 → K3 → V1 → Q1 → R1. K4 und Q2 sind Entscheide und
+Konten des Inhabers; sie laufen daneben und blockieren erst R1.
