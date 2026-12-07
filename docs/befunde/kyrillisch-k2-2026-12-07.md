@@ -5,7 +5,7 @@ Etappe K2. Formen-Entscheid: `docs/befunde/kyrillisch-k1-2026-12-06.md`.
 
 ## Ergebnis
 
-Hausschrift-3.0-Kandidat für Kyrillisch, nur Quellen; die ausgelieferten
+Hausschrift-3.0-Kandidat für Kyrillisch, nur Quellen; vom Inhaber abgenommen am 7. 12. 2026; die ausgelieferten
 Dateien sind unberührt (Einbau: K3).
 
 - Bau: `tools/goetheanum-fontfix/build_kyrillisch_k2.py`, zwei Läufe bytegleich
