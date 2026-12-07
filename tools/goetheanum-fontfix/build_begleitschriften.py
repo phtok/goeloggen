@@ -8,7 +8,7 @@ Erzeugt assets/fonts/goetheanum/Begleitschriften/:
   (31. 10. 2026): nicht umbenennen. Semibold ist bei Adobe schon eine eigene
   Office-Familie («Source Sans 3 Semibold», nameID 1), Regular/It/Bold/BoldIt
   bilden die Familie «Source Sans 3».
-- Goetheanum Kyrillisch (Regular, Bold) aus Titillium Web [RUS by Daymarius]
+- Goetheanum Kyrillisch (Regular, Bold, je auch als woff2) aus Titillium Web [RUS by Daymarius]
   (Fallback/TitilliumRUS-Regular/-Bold.ttf).
 - Goetheanum Arabisch: eigener Bau in build_arabisch.py (variabel auf der
   Hausachse und fünf Office-Schnitte), hier nur aufgerufen.
@@ -137,6 +137,11 @@ def baue_kyrillisch():
         ziel = os.path.join(ZIEL, "GoetheanumKyrillisch-%s.ttf" % stil)
         f.save(ziel)
         print("gebaut:", os.path.relpath(ziel, REPO))
+        # Web: dieselbe Datei als woff2 (Schriftseite, Probe im Browser)
+        f.flavor = "woff2"
+        web = os.path.join(FONTS, "Webfonts", "woff2", "GoetheanumKyrillisch-%s.woff2" % stil)
+        f.save(web)
+        print("gebaut:", os.path.relpath(web, REPO))
 
 
 def hole_source_sans(adobe_zip):
