@@ -16,6 +16,15 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
 
 ---
 
+## 7. Dezember 2026 — Strich-Null ohne Überlappung (Schrift, Fassung 2.98; Version des Systems unverändert)
+
+**Was.** Die Strich-Null (`zero`) besteht aus Ring und zwei
+Innenraum-Hälften statt aus Ring, Innenraum und überlappendem Strich; in
+Variable, Statik, Office-TTF, Webfonts, ZIP und Beipackzettel. **Warum.**
+Inhaber 7. 12.: ‹0-Strich macht negative Formen› (weisse Löcher in PDF und
+auf der Schriftseite, Sporn in Laut). **Wirkung.** Gleiche Dateinamen; die
+Null sieht überall gleich aus, in jedem Renderer.
+
 ## 7. Dezember 2026 — Chip mit Zeichen: Radius und Abstand aus der Geometrie (1.34.0)
 
 - **Anlass:** Reel von ariakitjs (‹pill buttons›): Bei voller Rundung

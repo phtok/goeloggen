@@ -92,3 +92,20 @@ wie T. Die Vorlage füllt nur noch 38 bis 48 Paare.
 - `schriften.html` nur nachgeführt (Probe aus der Hausschrift); Kyrillisch
   im Beipackzettel und auf den Seiten ist R1.
 - Bulgarisch (`locl`), Kapitälchen und Kursive Kyrillisch (K4) später.
+
+## Strich-Null (Fassung 2.98, 7. 12. 2026)
+
+Befund (Inhaber 7. 12.: ‹0-Strich macht negative Formen›): Die Glyphe hinter
+`zero` (cid00626) war Ring, Innenraum und Schrägstrich als eigene,
+überlappende Kontur. Mit Gerade-Ungerade-Füllung (PDF-Renderer, Kachel auf
+schriften.html) stanzte der Strich weisse Löcher in den Ring; in Laut und
+Schreien ragte er als Sporn aus dem Oval, in Flüstern endete er im
+Innenraum.
+
+Neu: **Ring plus zwei Innenraum-Hälften**, geteilt an den Kanten des
+Strichs (Schnitt mit der Innenraum-Kurve, Teilung nach de Casteljau), in
+allen sechs Mastern gleich gebaut, darum auch jeder Zwischenwert
+überlappungsfrei; Statik aus der Variablen. Bau
+`tools/goetheanum-fontfix/fix_strich_null.py` (idempotent), danach Office-TTF,
+Beipackzettel, Webfonts, ZIP. Vorher/nachher: `strich-null-2026-12-07.png`.
+Achsprüfung 0 Verstösse, Konturrichtung ohne neue Funde.

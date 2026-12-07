@@ -131,6 +131,19 @@ python3 pack_release_zip.py
 python3 webfont_adressen.py
 ```
 
+## Fassung 2.98: Strich-Null ohne Überlappung (7. 12. 2026)
+Ring plus zwei Innenraum-Hälften statt überlappendem Strich; Befund
+`docs/befunde/kyrillisch-k3-2026-12-07.md` § Strich-Null. Arbeitet auf dem
+Repo-Stand, idempotent.
+```bash
+python3 fix_strich_null.py
+python3 proof_variable_axis.py --alle
+python3 build_beipackzettel.py             # aus der Repo-Wurzel
+python3 build_office_ttf.py
+python3 pack_release_zip.py
+python3 webfont_adressen.py
+```
+
 ## Verifikation
 ```bash
 pip install fontbakery
