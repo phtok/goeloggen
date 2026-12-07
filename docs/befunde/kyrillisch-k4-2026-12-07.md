@@ -24,6 +24,8 @@ Wege.
 
 ## Ergebnis
 
+Vom Inhaber abgenommen am 7. 12. 2026 (Probe), gemergt in #833.
+
 Die 74 Zeichen stehen in allen ausgelieferten Kursiv-Dateien, intern
 Fassung **2.99** (Dateinamen bleiben `v2.9`, der Sprung auf 3.0 ist V1).
 
