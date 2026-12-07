@@ -39,6 +39,9 @@ WEG_WIE_PRO = {0x019D}                           # Ɲ: Haken wandert wie in den 
 # Ъ: wandert wie in K2 (35 Einheiten, quadratisch gemessen); kubisch zählen
 # andere Punkte ins Mittel, die Form ist dieselbe (K3, 7. 12. 2026)
 WEG_WIE_PRO |= {0x042A}
+# У: wandert aufrecht 27 (Arm der Vorlage); in der Kursive kommt die Neigung
+# der senkrechten Wanderung dazu, 41 (K4, 7. 12. 2026)
+WEG_WIE_PRO |= {0x0423}
 # Gefüllte Listenzeichen (ss04, ss06; E3, Fassung 2.91): ausgespartes Zeichen wird
 # mit dem Gewicht fetter, die Tinte also weniger – Fläche muss hier FALLEN.
 INVERS_FEATS = ("ss04", "ss06")
@@ -59,7 +62,8 @@ def feature_outputs(ft, tags):
         seen.add(li); L = gsub.LookupList.Lookup[li]
         for st in L.SubTable:
             if L.LookupType == 7: st = st.ExtSubTable
-            out.update(getattr(st, "mapping", {}).values())
+            for b in getattr(st, "mapping", {}).values():   # Mehrfachersetzung: Liste
+                out.update(b if isinstance(b, list) else [b])
             todo += [r.LookupListIndex for r in getattr(st, "SubstLookupRecord", None) or []]
     return out
 
@@ -78,7 +82,7 @@ def reachable(ft, cps=None):
             for st in L.SubTable:
                 if L.LookupType == 7: st = st.ExtSubTable
                 for a, b in getattr(st, "mapping", {}).items():
-                    if a in seeds or not cps: out.add(b)
+                    if a in seeds or not cps: out.update(b if isinstance(b, list) else [b])
                 for a, bs in getattr(st, "alternates", {}).items():
                     if not cps: out.update(bs)
                 for a, ls in getattr(st, "ligatures", {}).items():

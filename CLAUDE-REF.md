@@ -54,7 +54,9 @@ Fassungsnummer).
   **Kyrillisch steckt seit Fassung 2.97 in der Hausschrift** (74 Zeichen,
   alle Schnitte, Office, Web; `build_kyrillisch_k3.py`, Befund
   `docs/befunde/kyrillisch-k3-2026-12-07.md`); die frühere Begleitschrift
-  ‹Goetheanum Kyrillisch› räumen die Installer ab.
+  ‹Goetheanum Kyrillisch› räumen die Installer ab. Seit 2.99 auch in der
+  Kursive (schräg gestellt, `build_kyrillisch_k4.py`, Befund
+  `docs/befunde/kyrillisch-k4-2026-12-07.md`).
   **Goetheanum Arabisch** als Option: variabel auf der Hausachse (Cairo,
   `avar`, `build_arabisch.py`, Flüstern 190 bis Schreien 725) und fünf
   Office-Schnitte im Trio wie das Haus (Klar, Laut als Fett, Leise als
