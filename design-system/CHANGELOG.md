@@ -16,6 +16,15 @@ Schema je Eintrag: *was · warum · Wirkung (welche Regel/Token/Komponente)*.
 
 ---
 
+## 7. Dezember 2026 — Versionssprung auf Schrift 3.0 (Etappe V1; Version des Systems unverändert)
+
+**Was.** Dateinamen `-v3.0`, intern Version 3.0 in allen Schnitten und Office-TTF;
+`FASSUNG` 3.0 in Installern und Workflow; Pfade in `tokens.css`, Seiten und Apps
+auf `-v3.0`. **Warum.** Fahrplan 3.0 (`docs/befunde/schriftsysteme-3.0-2026-11-26.md`).
+**Wirkung.** Alte Links und Codes laufen weiter und liefern die neue Fassung
+(Entscheid Inhaber 7. 12.): Webfonts v2.7/v2.8/v2.9, OTF-Pfade v2.9, Setup-Apps
+`Goetheanum-Schriften-2.9-*` im Release. Bau: `bump_v30.py`, `webfont_adressen.py`.
+
 ## 7. Dezember 2026 — Strich-Null ohne Überlappung (Schrift, Fassung 2.98; Version des Systems unverändert)
 
 **Was.** Die Strich-Null (`zero`) besteht aus Ring und zwei

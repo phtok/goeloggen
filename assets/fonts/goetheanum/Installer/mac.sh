@@ -35,7 +35,7 @@
 
 set -u
 
-FASSUNG=2.9
+FASSUNG=3.0
 BASIS=https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum
 SCHRIFTEN="Office/GoetheanumSchriftKlar.ttf
 Office/GoetheanumSchriftLaut.ttf

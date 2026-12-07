@@ -40,7 +40,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Fassung = '2.9'
+$Fassung = '3.0'
 $Basis = 'https://werkzeuge.goetheanum.ch/assets/fonts/goetheanum'
 
 # Datei -> Name im Schriftmenue (Registry-Eintrag)

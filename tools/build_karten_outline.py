@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pfaddaten der Hausschrift für den Visitenkarten-Generator (SVG/PDF-Export mit Textpfaden).
 
-Quelle: assets/fonts/goetheanum/Fonts/ (v2.9). Schnitte wie im Generator:
+Quelle: assets/fonts/goetheanum/Fonts/ (v3.0). Schnitte wie im Generator:
 Gewicht 300 = Ruhig, 400 = Klar, 600 = Deutlich. Schreibt
 assets/goetheanum-outline-glyphs.js (UPM 1000). Idempotent.
 Aufruf: python3 tools/build_karten_outline.py   (braucht fontTools)
@@ -17,7 +17,7 @@ SCHNITTE = {"300": "Ruhig", "400": "Klar", "600": "Deutlich"}
 def main():
     out = {"upm": 1000, "fonts": {}}
     for gewicht, name in SCHNITTE.items():
-        f = TTFont(os.path.join(ROOT, f"assets/fonts/goetheanum/Fonts/Goetheanum-Schrift-v2.9-{name}.otf"))
+        f = TTFont(os.path.join(ROOT, f"assets/fonts/goetheanum/Fonts/Goetheanum-Schrift-v3.0-{name}.otf"))
         upm = f["head"].unitsPerEm
         cmap, gs, hm = f.getBestCmap(), f.getGlyphSet(), f["hmtx"]
         d = {}

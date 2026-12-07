@@ -152,9 +152,9 @@ function absaetzeLesen(xml, formate) {
 
 // ------------------------------------------------------------------- Messen
 const SCHNITT_DATEI = {
-  Leise: 'Goetheanum-Schrift-v2.9-Leise.otf', Ruhig: 'Goetheanum-Schrift-v2.9-Ruhig.otf',
-  Klar: 'Goetheanum-Schrift-v2.9-Klar.otf', Deutlich: 'Goetheanum-Schrift-v2.9-Deutlich.otf',
-  Laut: 'Goetheanum-Schrift-v2.9-Laut.otf',
+  Leise: 'Goetheanum-Schrift-v3.0-Leise.otf', Ruhig: 'Goetheanum-Schrift-v3.0-Ruhig.otf',
+  Klar: 'Goetheanum-Schrift-v3.0-Klar.otf', Deutlich: 'Goetheanum-Schrift-v3.0-Deutlich.otf',
+  Laut: 'Goetheanum-Schrift-v3.0-Laut.otf',
 };
 function schriftDatei(schnitt) {
   if (SCHNITT_DATEI[schnitt]) return SCHNITT_DATEI[schnitt];

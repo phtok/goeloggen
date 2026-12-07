@@ -1,4 +1,4 @@
-# Goetheanum Schriften — `v2.9`
+# Goetheanum Schriften — `v3.0`
 
 Reparierte und optimierte Fassung des offiziellen Schriftpakets der Goetheanum
 Kommunikation (basierend auf der originalen v1.4.43, abgeleitet aus Titillium,
@@ -134,6 +134,14 @@ unverändert (Befund `docs/befunde/listenziffern-e3-2026-11-02.md`).
   zeigen dieselben Formen.
 - Anschauung: https://werkzeuge.goetheanum.ch/listenzeichen.html
 
+## Neu in v3.0 (7. 12. 2026)
+
+Versionssprung: Dateinamen `-v3.0`, intern Version 3.0 für alle Schnitte
+(Aufrechte, Kursive, Variable, Icons, Pfeile, Office-TTF). Glyphen gegenüber
+Fassung 2.98/2.99 unverändert. **Alle alten Adressen (`-v2.9`, `-v2.8`,
+`-v2.7`, Webfonts und OTF) liefern weiter, jetzt die Fassung 3.0.** Bau:
+`tools/goetheanum-fontfix/bump_v30.py`, `webfont_adressen.py`.
+
 ## Neu in v2.9
 
 Abgleich mit Titillium Sans Pro (Chialab, OFL; Befund
@@ -232,6 +240,7 @@ Zum Unterscheiden der Fassungen – welche Datei welchen Stand trägt:
 
 | Version | Kurz |
 |---------|------|
+| **v3.0** | Versionssprung auf 3.0, gleiche Zeichen wie 2.98/2.99; alte Dateinamen liefern die neue Fassung. |
 | **v2.9** | Abgleich mit Titillium Sans Pro: 158 Zeichen mehr (IAST, Pinyin, Ə, Brüche, Währungen), kombinierende Akzente mit `ccmp`, Kerning der Pro für formgleiche Paare, variables Kerning. |
 | **v2.8** | Reparatur des Variable Font: kreuzende Konturen (`« » „ ‚ ÷ ◊ %`, `Ű`), starre Glyphen, `Û`, Bruchstrich-Vorschub; Kapitälchen/Kurzziffern ohne Gewichtsklemme, `Ø`-Strich, case-Striche und -Bindestrich; alle Lieferformen neu gebaut. |
 | **v2.7** | Siebter Schnitt **Ruhig** (wght 350), die Buch-Zwischenstimme zwischen Leise und Klar. Schlummernde Null (`zero`) in den Überschneidungen gesäubert. |
