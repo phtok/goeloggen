@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from fontTools.ttLib import TTFont, newTable
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib.tables import ttProgram
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
 FONTS = os.path.join(REPO, "assets/fonts/goetheanum/Fonts")
 OUT = os.path.join(REPO, "assets/fonts/goetheanum/Office")
@@ -73,6 +74,16 @@ def otf_to_ttf(ft, max_err=1.0):
     maxp.maxSizeOfInstructions = 0; maxp.maxComponentElements = maxComp
     maxp.maxComponentDepth = 1 if maxComp else 0
     ft["maxp"] = maxp
+    # Ungehintet, aber mit Dropout-Kontrolle (Q1, 7. 12. 2026): ohne sie reisst
+    # der Windows-Rasterer dünne Striche (Leise) auf kleinen Graden auf.
+    # prep wie gftools fix-nonhinting: SCANCTRL 511, SCANTYPE 4; gasp: überall
+    # glätten (Graustufen + symmetrisch).
+    prep = newTable("prep"); prep.program = ttProgram.Program()
+    prep.program.fromAssembly(["PUSHW[ ]", "511", "SCANCTRL[ ]", "PUSHB[ ]", "4", "SCANTYPE[ ]"])
+    ft["prep"] = prep
+    maxp.maxStackElements = 1
+    gasp = newTable("gasp"); gasp.version = 1; gasp.gaspRange = {0xFFFF: 0x000F}
+    ft["gasp"] = gasp
     ft["post"].formatType = 3.0           # TTF ohne Glyphennamen – für Office ok
     ft.sfntVersion = "\x00\x01\x00\x00"
 
@@ -93,6 +104,10 @@ def setname(ft, mode, ps, family):
     nm.removeNames(nameID=16); nm.removeNames(nameID=17)   # keine Typo-Gruppierung → eigene Familie
     nm.removeNames(nameID=21); nm.removeNames(nameID=22)   # auch keine WWS-Gruppierung
     S(1, family); S(2, "Regular"); S(4, family)
+    # STAT der Quelle gehört zur Familie ‹Goetheanum Schrift›; in einer
+    # flachen Ein-Schnitt-Familie verweist er auf Namen, die es hier nicht
+    # gibt (Ruhig: 269, Deutlich: 269/275), und OTS verwirft ihn (Q1, 7. 12. 2026).
+    if "STAT" in ft: del ft["STAT"]
     os2.fsSelection = (os2.fsSelection & ~0b100001) | 0x40   # nur REGULAR (Bold/Italic aus)
     # Echtes Design-Gewicht (wie STAT/Webfonts) statt pauschal 400 — pauschale
     # 400er machten die Schnitte für PowerPoint ununterscheidbar (Sperr-Effekt).
