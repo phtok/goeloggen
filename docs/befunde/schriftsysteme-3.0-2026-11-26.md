@@ -128,6 +128,7 @@ teilt.
 | Q1 | Qualität für den Dauerbetrieb: Font-Validierung (fontbakery o. ä.), Office-Test Word/PowerPoint Mac und Windows, Einbettbarkeit, Sprachenprobe DE/EN/FR/RU/UK/AR | Opus | erledigt 7. 12.: Office-TTF STAT und Dropout behoben; Prüfliste Word/PowerPoint beim Inhaber; Entscheid № und ʼ: aufnehmen, siehe Q1b (`qualitaet-q1-2026-12-07.md`) |
 | Q1b | № (U+2116) in den aufrechten Schnitten und ʼ (U+02BC, Form wie ’) in allen; Entscheid Inhaber 7. 12. (‹em› auf Q1-Empfehlung, hebt den 2.9-Verzicht auf №): Bau-Skript wie K3, alle Schnitte, Variable, Office, Web, Kerning | Opus | erledigt 7. 12.: № aus N + º des Hauses mit Strich (Entscheid Inhaber), ʼ = ’, alle Schnitte, Office, Web (`qualitaet-q1b-2026-12-07.md`) |
 | Q2 | Installer signieren vor 3.0 (Entscheid Inhaber 7. 12.): Apple Developer ID (Mac, mit Notarisierung) und Windows-Zertifikat (z. B. Azure Trusted Signing); Konten legt der Inhaber an, dann Signieren in `schrift-installer.yml`, `docs/schriften-verteilung.md` | Inhaber, dann Sonnet | **entfällt** (Inhaber 8. 12.: ‹Wir verzichten auf Installer.›), Mac-ZIP statt Installer, Vorschlag in `schriftsysteme-weitere-2026-12-07.md` § Mac ohne Installer |
+| V2 | Latein ergänzen: Haken, Horn, 78 vietnamesische und 8 Pinyin-Zeichen, ʻ, Kapitälchen, Kursive (Entscheid Inhaber 8. 12.: ‹Wir bauen die fehlenden lateinischen Zeichen!›); Plan `latein-erweiterung-2026-12-08.md` § Plan V2 | Opus | geplant 8. 12. |
 | R1 | Release 3.0: Beipackzettel, `schriften.html` (Kyrillisch als viertes System), Webfont-Seite, Abo-Meldung, Ledger | Opus | offen |
 
 **Fund nach K3: Strich-Null.** Ring, Innenraum und Strich der `zero`-Glyphe
@@ -139,5 +140,5 @@ teilt.
 Armenisch, Vietnamesisch): Entscheidvorlage
 `docs/befunde/schriftsysteme-weitere-2026-12-07.md` (7. 12.), beim Inhaber.
 
-Reihenfolge: K2 → K3 → K4 → V1 → Q1 → Q1b → R1. Q2 hängt an den Konten des
+Reihenfolge: K2 → K3 → K4 → V1 → Q1 → Q1b → V2 → R1. Q2 hängt an den Konten des
 Inhabers, läuft daneben und blockiert erst R1.
