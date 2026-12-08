@@ -329,6 +329,9 @@ NOTO = {False: os.path.join(HERE, "sources/noto/noto-sans-latin-ext-wght-normal.
         True: os.path.join(HERE, "sources/noto/noto-sans-latin-ext-wght-italic.woff2")}
 NOTO_VI = {False: os.path.join(HERE, "sources/noto/noto-sans-vietnamese-wght-normal.woff2"),
            True: os.path.join(HERE, "sources/noto/noto-sans-vietnamese-wght-italic.woff2")}
+NOTO_LA = {False: os.path.join(HERE, "sources/noto/noto-sans-latin-wght-normal.woff2"),
+           True: os.path.join(HERE, "sources/noto/noto-sans-latin-wght-italic.woff2")}
+HORN_FORM = "noto"       # "noto": Horn aus Noto Sans geschnitten; "strich": eigener Entwurf
 NOTO_XH, NOTO_CH = 536, 714
 # Armstärke ɣ (waagrecht, auf 450) je Noto-Gewicht, auf x-Höhe 500 gerechnet
 NOTO_ARM = [(300, 57), (400, 86), (500, 103), (600, 121), (700, 142), (800, 160)]
@@ -485,6 +488,49 @@ class Schnitt:
         return schieb(cs, -k[0], -k[1]), (k[2] - k[0], k[3] - k[1])
 
     def horn(self, cs, gross, ist_u):
+        if HORN_FORM == "noto":
+            return self.horn_noto(cs, gross, ist_u)
+        return self.horn_strich(cs, gross, ist_u)
+
+    def horn_noto(self, cs, gross, ist_u):
+        """Horn aus Noto Sans: ơ minus o, nur das rechte obere Viertel; der Ansatz
+        liegt in der Wand des Hauses-o (Noto rundet stärker). Massstab x-Höhe (Versalhöhe),
+        Gewicht so, dass Notos Bogen so stark ist wie der des Hauses, rechte
+        Aussenkante auf die des Hauses gelegt."""
+        hoehe = self.ch if gross else self.xh
+        nh = NOTO_CH if gross else NOTO_XH
+        mass = hoehe / nh
+        q = ("U" if ist_u else "O") if gross else ("u" if ist_u else "o")
+        mit = {"o": "ohorn", "u": "uhorn", "O": "Ohorn", "U": "Uhorn"}[q]
+        # Gewicht: Seitenstrich des Noto-Grundbuchstabens = Seitenstrich des Hauses
+        xs = schnitte(cs, hoehe * 0.5); ziel = (xs[-1] - xs[-2]) / mass
+        lo, hi = 100, 900
+        for _ in range(12):
+            mid = (lo + hi) / 2
+            c, _ = noto(ord(q), mid, self.kursiv, 1.0, NOTO_LA)
+            if self.kursiv: c = self.auf(c)
+            xx = schnitte(c, nh * 0.5)
+            lo, hi = (mid, hi) if xx[-1] - xx[-2] < ziel else (lo, mid)
+        gw = (lo + hi) / 2
+        g, _ = noto(ord(q), gw, self.kursiv, 1.0, NOTO_LA)
+        h, _ = noto(mit, gw, self.kursiv, 1.0)
+        if self.kursiv:
+            g, h = self.auf(g), self.auf(h)
+        kg = kasten(g); cx, cy = (kg[0] + kg[2]) / 2, (kg[1] + kg[3]) / 2
+        klein = g
+        a = pathops.Path(); zeichne(h, a.getPen())
+        b = pathops.Path(); zeichne(klein, b.getPen())
+        r = pathops.Path(); pen = r.getPen()
+        pen.moveTo((cx, nh * 0.45)); pen.lineTo((5000, nh * 0.45)); pen.lineTo((5000, 5000)); pen.lineTo((cx, 5000)); pen.closePath()
+        stueck = pathops.op(pathops.op(a, b, pathops.PathOp.DIFFERENCE, fix_winding=True), r,
+                            pathops.PathOp.INTERSECTION, fix_winding=True)
+        horn = [c for c in _lesen(stueck) if abs(flaeche(c)) > nh * nh * 0.002]   # Splitter weg
+        # rechte Aussenkante bei 0,7 Höhe deckungsgleich
+        yr = nh * 0.7
+        dx = schnitte(cs, hoehe * 0.7)[-1] - schnitte(g, yr)[-1] * mass
+        return abb(horn, lambda p: (p[0] * mass + dx, p[1] * mass))
+
+    def horn_strich(self, cs, gross, ist_u):
         """Horn: wächst aus der Schulter (o, O) bzw. dem Stammkopf (u, U) nach rechts
         oben, endet flach wie die Bogenenden des Hauses."""
         hoehe = self.ch if gross else self.xh
