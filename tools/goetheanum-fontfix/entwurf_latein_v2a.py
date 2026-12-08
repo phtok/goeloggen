@@ -517,17 +517,29 @@ class Schnitt:
         if self.kursiv:
             g, h = self.auf(g), self.auf(h)
         kg = kasten(g); cx, cy = (kg[0] + kg[2]) / 2, (kg[1] + kg[3]) / 2
-        klein = g
-        a = pathops.Path(); zeichne(h, a.getPen())
-        b = pathops.Path(); zeichne(klein, b.getPen())
-        r = pathops.Path(); pen = r.getPen()
-        pen.moveTo((cx, nh * 0.45)); pen.lineTo((5000, nh * 0.45)); pen.lineTo((5000, 5000)); pen.lineTo((cx, 5000)); pen.closePath()
-        stueck = pathops.op(pathops.op(a, b, pathops.PathOp.DIFFERENCE, fix_winding=True), r,
-                            pathops.PathOp.INTERSECTION, fix_winding=True)
-        horn = [c for c in _lesen(stueck) if abs(flaeche(c)) > nh * nh * 0.002]   # Splitter weg
-        # rechte Aussenkante bei 0,7 Höhe deckungsgleich
         yr = nh * 0.7
         dx = schnitte(cs, hoehe * 0.7)[-1] - schnitte(g, yr)[-1] * mass
+        haus = abb(cs, lambda p: ((p[0] - dx) / mass, p[1] / mass))      # Haus-o in Noto-Massen
+        def pfad(k):
+            pp = pathops.Path(); zeichne(k, pp.getPen()); return pp
+        def rechteck(x0, y0, x1, y1):
+            r = pathops.Path(); pen = r.getPen()
+            pen.moveTo((x0, y0)); pen.lineTo((x1, y0)); pen.lineTo((x1, y1)); pen.lineTo((x0, y1)); pen.closePath()
+            return r
+        op = lambda a, b, o: pathops.op(a, b, o, fix_winding=True)
+        D, I, U = pathops.PathOp.DIFFERENCE, pathops.PathOp.INTERSECTION, pathops.PathOp.UNION
+        # 1 Horn ohne jeden Saum: ơ minus ein um 3 % vergrössertes o
+        aussen = max(g, key=lambda c: abs(flaeche(c)))                   # o ohne Innenraum
+        gross_o = abb([aussen], lambda p: (cx + (p[0] - cx) * 1.03, cy + (p[1] - cy) * 1.03))
+        viertel = rechteck(cx, nh * 0.45, 5000, 5000)
+        kern = [c for c in _lesen(op(op(pfad(h), pfad(gross_o), D), viertel, I)) if abs(flaeche(c)) > nh * nh * 0.002]
+        # 2 Ansatz: Notos Tinte zwischen Horn und Haus-o, nur ab Hornunterseite und nur am rechten Rand
+        ylow = kasten(kern)[1]
+        xs = schnitte(haus, ylow); xr = xs[-1] if xs else kg[2]
+        sw = (xs[-1] - xs[-2]) if len(xs) > 1 else nh * 0.15
+        voll = [max(haus, key=lambda c: abs(flaeche(c)))]             # Haus-o ohne Innenraum
+        bruecke = op(op(pfad(h), rechteck(xr - sw, ylow, 5000, 5000), I), pfad(voll), D)
+        horn = [c for c in _lesen(op(pfad(kern), bruecke, U)) if abs(flaeche(c)) > nh * nh * 0.002]
         return abb(horn, lambda p: (p[0] * mass + dx, p[1] * mass))
 
     def horn_strich(self, cs, gross, ist_u):
