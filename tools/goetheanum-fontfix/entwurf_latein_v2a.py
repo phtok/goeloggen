@@ -548,18 +548,18 @@ def afrika(S, u):
         xs = schnitte(cs, hoehe * 0.9)
         la, ra, wa = (xs[0] + xs[1]) / 2, (xs[-2] + xs[-1]) / 2, xs[1] - xs[0]
         xm = (la + ra) / 2
-        yc = -0.03 * S.xh                              # Kreuzung unter der Grundlinie
+        yc = 0.02 * S.xh                               # Mittellinien kreuzen an der Grundlinie
         # Diagonale: vom Kopf des v-Arms (auf 0.9 Höhe) durch die Kreuzung
         dx, dy = xm - la, yc - hoehe * 0.9
         n = math.hypot(dx, dy); d = (dx / n, dy / n)   # nach unten rechts
         w = wa * abs(d[1])                             # senkrechte Strichstärke
         fett = min(1, max(0, (w - 40) / 80))
-        yB = kasten(S.kont("p"))[1] * 1.30 - 40 * fett + w * (0.46 - 0.1 * fett)
+        yB = -0.66 * S.xh - 30 * fett + w * 0.42      # Schlaufe gut unter die Unterlänge
         Hl = yc - yB
         tA = (Hl * 0.06) / abs(d[1])
         A = (xm + d[0] * tA, yc + d[1] * tA)           # noch gerade, unter der Kreuzung
-        halb = max(0.23 * (ra - la + w) - w * 0.30, w * 0.80)   # Mittellinie, breiteste Stelle
-        yR = yB + Hl * 0.34
+        halb = max(0.225 * S.xh - w * 0.40, w * 0.75)  # Ellipse: aussen rund 0,45 x-Höhe breit
+        yR = yB + Hl * 0.36
         top = (la - d[0] * (w + hoehe * 0.1) / abs(d[1]), hoehe + w)
         k1 = (A[1] - yR) * 0.50
         z1 = [top, ("L", (xm, yc)), ("L", A),
@@ -567,7 +567,7 @@ def afrika(S, u):
               ("C", (xm + halb, yR - (yR - yB) * 0.62), (xm + halb * 0.6, yB), (xm, yB))]
         sp = lambda p: (2 * xm - p[0], p[1])
         z2 = [sp(z1[0])] + [(g[0],) + tuple(sp(p) for p in g[1:]) for g in z1[1:]]
-        bw = [w, w * (0.84 - 0.20 * fett), w * (0.86 - 0.20 * fett), w * (0.95 - 0.20 * fett), w * (0.92 - 0.20 * fett)]
+        bw = [w, w * (0.66 - 0.14 * fett), w * (0.70 - 0.14 * fett), w * (0.92 - 0.18 * fett), w * (0.90 - 0.18 * fett)]
         neu = kappen(strich(z1, bw, teile=3) + strich(z2, bw, teile=3), ymax=hoehe)
         return neu, adv
     if u in (0x28B, 0x1B2):                         # ʋ Ʋ
