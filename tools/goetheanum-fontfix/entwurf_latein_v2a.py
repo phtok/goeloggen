@@ -316,6 +316,7 @@ NOTO_XH, NOTO_CH = 536, 714
 # Armstärke ɣ (waagrecht, auf 450) je Noto-Gewicht, auf x-Höhe 500 gerechnet
 NOTO_ARM = [(300, 57), (400, 86), (500, 103), (600, 121), (700, 142), (800, 160)]
 UNTERLAENGE = None        # None: Noto massstäblich; sonst Boden in Einheiten (z. B. −234 = g)
+GAMMA_GEWICHT = "mischung"   # "arm": Noto-Gewicht nach den Armen; "mitte"; "mischung": Arme nach v, Schlaufe nach o
 _noto_cache = {}
 
 
@@ -590,7 +591,36 @@ def afrika(S, u):
         mass = (S.ch / NOTO_CH) if gross else (S.xh / NOTO_XH)
         xs = schnitte(S.kont("v"), S.xh * 0.9)
         arm = (xs[1] - xs[0]) * 500 / S.xh
-        cs, adv = noto(u, noto_gewicht(arm), S.kursiv, mass)
+        wa = noto_gewicht(arm)
+        # Schlaufe: Noto-Gewicht, dessen Schlaufe (auf −100) so stark ist wie der Bogen des o
+        xo = schnitte(S.kont("o"), S.xh * 0.5)
+        bogen = (xo[1] - xo[0]) * 500 / S.xh
+        lo, hi = 100, 900
+        for _ in range(14):
+            mid = (lo + hi) / 2
+            c, _ = noto(0x263, mid, False, 500 / NOTO_XH)
+            xx = schnitte(c, -100)
+            lo, hi = (mid, hi) if xx[1] - xx[0] < bogen else (lo, mid)
+        wl = (lo + hi) / 2
+        if GAMMA_GEWICHT == "arm":
+            cs, adv = noto(u, wa, S.kursiv, mass)
+        elif GAMMA_GEWICHT == "mitte":
+            cs, adv = noto(u, (wa + wl) / 2, S.kursiv, mass)
+        else:                                       # Arme vom einen, Schlaufe vom anderen Noto-Gewicht
+            c1, adv = noto(u, wa, S.kursiv, mass)
+            c2, adv2 = noto(u, wl, S.kursiv, mass)
+            hoehe = S.ch if gross else S.xh
+            y0, y1 = 0.30 * S.xh, -0.02 * S.xh      # Übergang zwischen Kreuzung und Grundlinie
+            def t(y):
+                if y >= y0: return 0.0
+                if y <= y1: return 1.0
+                v = (y0 - y) / (y0 - y1); return v * v * (3 - 2 * v)
+            def misch(a, b):
+                tt = t((a[1] + b[1]) / 2)
+                return (a[0] + (b[0] - a[0]) * tt, a[1] + (b[1] - a[1]) * tt)
+            cs = [[(s1[0],) + tuple(misch(p, q) for p, q in zip(s1[1:], s2[1:])) for s1, s2 in zip(k1, k2)]
+                  for k1, k2 in zip(c1, c2)]
+            adv = (adv + adv2) / 2
         if S.kursiv:
             cs = S.auf(cs)
         if UNTERLAENGE is not None:
