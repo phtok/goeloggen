@@ -538,7 +538,9 @@ def afrika(S, u):
         hk = S.unterhaken(xm, w, links=True, w=w)
         verschub = max(0, xs[0] * 0.55 - kasten(hk)[0])
         return schieb(cs + hk, verschub, 0), round(adv + verschub)
-    if u in (0x263, 0x194):                         # ɣ Ɣ: ein Schwung, Arme kreuzen in die Mandelschlaufe
+    if u in (0x263, 0x194):                         # ɣ Ɣ: eine Linie
+        # Die erste Diagonale läuft gerade durch die Grundlinie, wird unten zur
+        # Kurve, schlägt die Schlaufe und steigt als zweite Diagonale wieder auf.
         gross = u == 0x194
         q = "V" if gross else "v"
         hoehe = S.ch if gross else S.xh
@@ -546,28 +548,26 @@ def afrika(S, u):
         xs = schnitte(cs, hoehe * 0.9)
         la, ra, wa = (xs[0] + xs[1]) / 2, (xs[-2] + xs[-1]) / 2, xs[1] - xs[0]
         xm = (la + ra) / 2
-        xs2 = schnitte(cs, hoehe * 0.5)
-        sl = ((xs2[0] + xs2[1]) / 2 - la) / (hoehe * 0.5 - hoehe * 0.9)   # dx/dy des linken Arms
-        w = wa / math.sqrt(1 + sl * sl)
-        W = ra - la + w
-        yc = -0.04 * S.xh                              # Kreuzung knapp unter der Grundlinie
-        yB = kasten(S.kont("p"))[1] * 1.12 - max(0, w - 60) * 1.0 + w / 2
-        halb = max(0.23 * W - w / 2, w * 0.72)         # Mittellinie der Schlaufe
-        yR = yB + (yc - yB) * 0.40
-        yS = hoehe * 0.30                              # ab hier biegt der Arm ein
-        xS = la + sl * (yS - hoehe * 0.9)
-        n = math.hypot(sl, 1); arm = (-sl / n, -1 / n)  # Richtung des linken Arms nach unten
-        th = math.radians(24); tc = (math.sin(th), -math.cos(th))   # Richtung in der Kreuzung
-        top = (la + sl * (hoehe + w - hoehe * 0.9), hoehe + w)
-        k1 = (yS - yc) * 0.45; k2 = (yc - yR) * 0.55; k3 = (yR - yB) * KAPPA
-        z1 = [top, ("L", (xS, yS)),
-              ("C", (xS + arm[0] * k1, yS + arm[1] * k1), (xm - tc[0] * k1, yc - tc[1] * k1), (xm, yc)),
-              ("C", (xm + tc[0] * k2, yc + tc[1] * k2), (xm + halb, yR + k2 * 0.8), (xm + halb, yR)),
-              ("C", (xm + halb, yR - k3), (xm + halb * KAPPA, yB), (xm, yB))]
+        yc = -0.03 * S.xh                              # Kreuzung unter der Grundlinie
+        # Diagonale: vom Kopf des v-Arms (auf 0.9 Höhe) durch die Kreuzung
+        dx, dy = xm - la, yc - hoehe * 0.9
+        n = math.hypot(dx, dy); d = (dx / n, dy / n)   # nach unten rechts
+        w = wa * abs(d[1])                             # senkrechte Strichstärke
+        fett = min(1, max(0, (w - 40) / 80))
+        yB = kasten(S.kont("p"))[1] * 1.30 - 40 * fett + w * (0.46 - 0.1 * fett)
+        Hl = yc - yB
+        tA = (Hl * 0.06) / abs(d[1])
+        A = (xm + d[0] * tA, yc + d[1] * tA)           # noch gerade, unter der Kreuzung
+        halb = max(0.23 * (ra - la + w) - w * 0.30, w * 0.80)   # Mittellinie, breiteste Stelle
+        yR = yB + Hl * 0.34
+        top = (la - d[0] * (w + hoehe * 0.1) / abs(d[1]), hoehe + w)
+        k1 = (A[1] - yR) * 0.50
+        z1 = [top, ("L", (xm, yc)), ("L", A),
+              ("C", (A[0] + d[0] * k1 / abs(d[1]), A[1] - k1), (xm + halb, yR + (A[1] - yR) * 0.50), (xm + halb, yR)),
+              ("C", (xm + halb, yR - (yR - yB) * 0.62), (xm + halb * 0.6, yB), (xm, yB))]
         sp = lambda p: (2 * xm - p[0], p[1])
         z2 = [sp(z1[0])] + [(g[0],) + tuple(sp(p) for p in g[1:]) for g in z1[1:]]
-        fett = min(1, max(0, (w - 40) / 80))            # 0 Flüstern … 1 Schreien
-        bw = [w, w, w * (0.82 - 0.20 * fett), w * (0.94 - 0.22 * fett), w * (0.96 - 0.22 * fett)]
+        bw = [w, w * (0.84 - 0.20 * fett), w * (0.86 - 0.20 * fett), w * (0.95 - 0.20 * fett), w * (0.92 - 0.20 * fett)]
         neu = kappen(strich(z1, bw, teile=3) + strich(z2, bw, teile=3), ymax=hoehe)
         return neu, adv
     if u in (0x28B, 0x1B2):                         # ʋ Ʋ
