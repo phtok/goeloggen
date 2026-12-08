@@ -35,18 +35,17 @@ Zahlen: Noto-Gewicht mit gleichem Stamm wie der Hausschnitt (gemessen,
 § Gewichte). Grösse: `size-adjust` auf die x-Höhe der Hausschrift
 (§ Grösse). Immer **Sans**, nie Serif (Mincho/Song wäre ein zweiter Ton).
 
-**Office** kennt nur benannte Schnitte. Nächster Schnitt je Hausschnitt:
+**Mac (Office, Pages, InDesign)** kennt nur benannte Schnitte. Das Haus
+gibt drei weiter, Leise und Ruhig nicht (§ Mac ohne Installer):
 
-| Hausschnitt | CJK (Noto Sans CJK, Adobe) | Alphabete (Noto, Google) |
+| Hausschnitt | CJK | Alphabete |
 |---|---|---|
-| Leise | Light 300 | Light 300 |
-| Ruhig | DemiLight 350 | Light 300 |
-| Klar | Regular 400 | Regular 400 |
-| Deutlich | Medium 500 | Medium 500 |
-| Laut | Bold 700 | SemiBold 600 |
+| Klar | Regular | Regular |
+| Deutlich | Medium | Medium |
+| Laut | Bold | SemiBold |
 
-Keine Grössenanpassung in Office: Hebräisch, Georgisch, Armenisch und
-Thai stehen dort rund 7 % grösser als im Web.
+Keine Grössenanpassung in Office und Pages: Hebräisch, Georgisch stehen
+dort rund 7 % grösser als im Web. InDesign kann sie (Verbundschrift).
 
 ## Gewichte, gemessen
 
@@ -124,18 +123,65 @@ Lesenden (LG München I, 20. 1. 2022, 3 O 17493/20).
 - Ein Skript holt CSS und Stücke und schreibt die Regeln
   (`tools/noto_holen.py`, nach Entscheid); kein Schriftbau.
 
-## Office und Installer
+## Mac ohne Installer (Inhaber 8. 12.)
 
-- Word hat je Text drei Plätze: ‹Latein› (Hausschrift; dort auch
-  Georgisch und Armenisch), ‹Asiatischer Text› (CJK), ‹Komplexe Skripts›
-  (Hebräisch, Thai, Devanagari, Arabisch). Die Office-Vorlagen füllen die
-  Plätze nach der Regel.
-- Ohne installierte Noto nimmt Office die Systemschrift (Windows:
-  Microsoft YaHei/JhengHei, Yu Gothic, Malgun Gothic; Mac: PingFang,
-  Hiragino, Apple SD Gothic Neo). Das ist lesbar, aber nicht abgestimmt.
-- Installer: Noto zur Auswahl je System, unverändert, mit OFL-Text.
-  Alphabete klein; CJK je Sprache mehrere Schnitte zu je rund 16 MB
-  (Adobe-OTF, nicht einzeln gemessen), darum nicht standardmässig.
+‹Wie es aussieht, müssen wir auf die Installer verzichten, zu viel Aufwand
+und keine nutzbaren Developer-Lizenzen im Team. […] Wir können wohl auf
+Windows verzichten. Inhouse wird nur Mac verwendet.›
+
+Schriftdateien brauchen auf dem Mac keine Signatur: Gatekeeper prüft
+Programme und Pakete, keine `.ttf`/`.otf`. Ein ZIP genügt; der Mac
+installiert per Doppelklick in die Schriftsammlung, ohne Adminrechte.
+
+**Reduktion: zwei Stufen.**
+
+1. **Alle:** ein ZIP ‹Goetheanum-Schriften-Mac› mit neun Dateien, flach,
+   ohne Unterordner: Hausschrift Leise, Ruhig, Klar, Deutlich, Laut,
+   Kursiv (Office-TTF), Source Sans 3 Regular, Semibold, Bold. Sonst
+   nichts: keine Variable, keine Webfonts, keine Icons. Chinesisch,
+   Japanisch, Koreanisch, Hebräisch, Arabisch, Georgisch zeigt macOS ohne
+   Zutun in seinen Systemschriften (PingFang, Hiragino, Apple SD Gothic Neo
+   u. a.): lesbar, nur nicht auf die Hausschrift abgestimmt.
+2. **Wer eine Sprache regelmässig setzt** (Übersetzung, Redaktion,
+   Tagungsdrucksachen): ein ZIP je Sprache mit drei Noto-Dateien
+   (Klar, Deutlich, Laut nach der Tabelle oben), unverändert von Google,
+   mit OFL-Text. Grössen, gemessen: Chinesisch vereinfacht 3 × 10,3 MB,
+   traditionell 3 × 6,9 MB, Japanisch 3 × 5,6 MB, Koreanisch 3 × 6,0 MB,
+   Hebräisch 3 × 46 KB, Georgisch 3 × 61 KB.
+
+Die ZIPs nicht ins Repo (rund 90 MB), sondern als Release-Anhang, gebaut
+von einem Workflow aus den Google-Adressen (`fonts.google.com/download/list`),
+wie heute `schrift-installer`. Der Schalter auf
+https://werkzeuge.goetheanum.ch/schriften-installieren.html zeigt dann statt
+der Installer die ZIPs und die Anleitung.
+
+**Anleitung (eine Seite, mit Bildschirmfotos von einem echten Mac):**
+
+1. ZIP laden, Doppelklick: der Ordner erscheint in ‹Downloads›.
+2. Ordner öffnen, alle Dateien markieren (⌘A), Doppelklick.
+3. Schriftsammlung öffnet sich: ‹Installieren›.
+4. Programme neu starten (Word, Pages, InDesign).
+5. Alte Fassung: in der Schriftsammlung ‹Goetheanum› suchen, alte
+   Einträge löschen. (Das Aufräumen der Installer entfällt; das ist der
+   Preis.)
+
+**Je Programm:**
+
+- **Word:** Hausschrift unter ‹Latein›; Chinesisch, Japanisch, Koreanisch
+  unter ‹Asiatischer Text›, Hebräisch und Arabisch unter ‹Komplexe
+  Skripts› (Format › Schriftart). Einmal in der Vorlage setzen, nicht je
+  Dokument.
+- **Pages, Keynote:** kein zweiter Schriftplatz. Ohne Zutun springt die
+  Systemschrift ein; wer Noto will, setzt sie auf den fremdsprachigen
+  Absatz als Absatzstil.
+- **InDesign:** Verbundschrift (Schrift › Verbundschriften) aus
+  Hausschrift und Noto, mit Gewicht und Grösse der Regel. Das ist die
+  Mischregel im Druck, einmal angelegt, im Absatzformat gespeichert.
+
+Ungeprüft: der genaue Wortlaut der Knöpfe in der Schriftsammlung je
+macOS-Fassung und ob Word für Mac den Platz ‹Asiatischer Text› ohne
+eingeschaltete Systemsprache zeigt. Vor dem Veröffentlichen einmal an einem
+Mac durchspielen.
 
 ## Lizenz
 
@@ -172,22 +218,25 @@ U+FB50 …).
 
 ## Zu entscheiden, je eine Frage
 
-1. **Mischregel so festschreiben (Tabelle oben) und zuerst für Chinesisch
-   einbauen, vereinfacht und traditionell?** Empfehlung ja: Chinesisch
-   wird am Goetheanum gedolmetscht; Japanisch und Koreanisch im selben
-   Zug, Hebräisch und Georgisch danach in `tokens.css`.
-2. **Thai, Devanagari, Armenisch: nur in der Regel, nicht einbauen?**
-   Empfehlung ja; kaum Gebrauch, die Systemschrift reicht.
-3. **Gewicht Hebräisch: nach Senkrechtem (Klar = 360) oder nach dem Balken
-   (Klar ≈ 430)?** Empfehlung: Senkrechtes, wie bei allen Systemen; Probe
-   ansehen.
-4. **Vietnamesisch in die Hausschrift (wie Kyrillisch, in 3.0)?**
-   Empfehlung ja, wenn es vietnamesische Texte gibt; sonst später.
+1. **Auf die Installer verzichten: Mac-ZIP mit neun Dateien für alle, je
+   Sprache ein Noto-ZIP mit drei Dateien, keine Windows-Pflege mehr?**
+   Empfehlung ja. Etappe Q2 (Installer signieren) entfällt damit; die
+   bestehenden Installer bleiben stehen, bis die ZIPs laufen.
+2. **Mischregel so festschreiben und zuerst Chinesisch ins Web?**
+   Empfehlung ja; Japanisch und Koreanisch im selben Zug, Hebräisch und
+   Georgisch danach in `tokens.css`.
+3. **Thai, Devanagari, Armenisch: nur in der Regel, kein ZIP, nicht ins
+   Web?** Empfehlung ja; kaum Gebrauch, die Systemschrift reicht.
+4. **Gewicht Hebräisch: nach Senkrechtem (Klar = 360) oder nach dem Balken
+   (Klar ≈ 430)?** Empfehlung: Senkrechtes; Probe ansehen.
+5. **Vietnamesisch in die Hausschrift?** Empfehlung ja, wenn es
+   vietnamesische Texte gibt; sonst später.
 
 ## Etappen nach Entscheid
 
 | Etappe | Inhalt | Modell |
 |---|---|---|
-| M1 | `tools/noto_holen.py`; CJK: Stücke holen, `schriften-cjk.css`, `:lang` in `base.css`, Probe-Seite; Regel ins Design-System (CHANGELOG) | Opus |
-| M2 | Hebräisch, Georgisch in `tokens.css`; Office-Vorlagen: drei Schriftplätze; Installer-Auswahl | Sonnet |
-| V2 | Vietnamesisch in die Hausschrift, alle Schnitte, Variable, Kursive | Opus |
+| Z1 | Mac-ZIPs: Workflow baut Haus-ZIP (9 Dateien) und Noto-ZIPs je Sprache als Release-Anhang; `schriften-installieren.html` auf ZIP und Anleitung umstellen; einmal an einem Mac durchspielen, Bildschirmfotos | Sonnet |
+| M1 | `tools/noto_holen.py`; CJK ins Web: Stücke, `schriften-cjk.css`, `:lang` in `base.css`, Probe-Seite; Regel ins Design-System (CHANGELOG) | Opus |
+| M2 | Hebräisch, Georgisch in `tokens.css`; Word-Vorlagen: drei Schriftplätze | Sonnet |
+| V2 | Vietnamesisch in die Hausschrift | Opus |
