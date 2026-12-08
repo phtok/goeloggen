@@ -312,18 +312,20 @@ def ecke(a, b, c, k=KAPPA):
 
 NOTO = {False: os.path.join(HERE, "sources/noto/noto-sans-latin-ext-wght-normal.woff2"),
         True: os.path.join(HERE, "sources/noto/noto-sans-latin-ext-wght-italic.woff2")}
+NOTO_VI = {False: os.path.join(HERE, "sources/noto/noto-sans-vietnamese-wght-normal.woff2"),
+           True: os.path.join(HERE, "sources/noto/noto-sans-vietnamese-wght-italic.woff2")}
 NOTO_XH, NOTO_CH = 536, 714
 # Armstärke ɣ (waagrecht, auf 450) je Noto-Gewicht, auf x-Höhe 500 gerechnet
 NOTO_ARM = [(300, 57), (400, 86), (500, 103), (600, 121), (700, 142), (800, 160)]
 UNTERLAENGE = None        # None: Noto massstäblich; sonst Boden in Einheiten (z. B. −234 = g)
-GAMMA_GEWICHT = "mischung"   # "arm": Noto-Gewicht nach den Armen; "mitte"; "mischung": Arme nach v, Schlaufe nach o
+GAMMA_GEWICHT = "arm"        # "arm": Noto-Gewicht nach den Armen; "mitte"; "mischung": Arme nach v, Schlaufe nach o
 _noto_cache = {}
 
 
 class _KubischPen(BasePen):
     """Zeichnet in Konturen des Entwurfs; quadratische Segmente exakt kubisch."""
-    def __init__(self):
-        super().__init__(None); self.out = []; self.cur = None
+    def __init__(self, gs=None):
+        super().__init__(gs); self.out = []; self.cur = None
     def _moveTo(self, p): self.cur = [("M", p)]
     def _lineTo(self, p): self.cur.append(("L", p))
     def _curveToOne(self, a, b, c): self.cur.append(("C", a, b, c))
@@ -332,6 +334,23 @@ class _KubischPen(BasePen):
         self.cur.append(("C", (p0[0] + 2 / 3 * (q[0] - p0[0]), p0[1] + 2 / 3 * (q[1] - p0[1])),
                          (p[0] + 2 / 3 * (q[0] - p[0]), p[1] + 2 / 3 * (q[1] - p[1])), p))
     def _closePath(self): self.out.append(self.cur); self.cur = None
+
+
+def dicke(cs):
+    """Mittlere Strichstärke eines schmalen Zeichens: Fläche / halber Umfang."""
+    f = sum(abs(flaeche(c)) for c in cs)
+    umf = sum(math.dist(a, b) for pts in polygone(cs, 12) for a, b in zip(pts, pts[1:] + pts[:1]))
+    return 2 * f / umf
+
+
+def noto_akzentgewicht(ziel, kursiv):
+    """Noto-Gewicht, dessen Akut (auf x-Höhe 500) die Strichstärke ziel hat."""
+    lo, hi = 100, 900
+    for _ in range(12):
+        mid = (lo + hi) / 2
+        c, _ = noto("acutecomb", mid, kursiv, 500 / NOTO_XH, NOTO_VI)
+        lo, hi = (mid, hi) if dicke(c) < ziel else (lo, mid)
+    return (lo + hi) / 2
 
 
 def noto_gewicht(arm):
@@ -343,13 +362,14 @@ def noto_gewicht(arm):
     return min(900, t[-1][0] + (arm - t[-1][1]) * (100 / (t[-1][1] - t[-2][1])))
 
 
-def noto(u, gewicht, kursiv, mass):
-    """Kontur und Vorschub von Noto Sans u am Gewicht, gleichmässig mal mass."""
-    key = (round(gewicht), kursiv)
+def noto(u, gewicht, kursiv, mass, datei=None):
+    """Kontur und Vorschub von Noto Sans u (Unicode oder Glyphenname) am Gewicht, mal mass."""
+    datei = datei or NOTO
+    key = (round(gewicht), kursiv, datei[kursiv])
     if key not in _noto_cache:
-        _noto_cache[key] = instantiateVariableFont(TTFont(NOTO[kursiv]), {"wght": max(100, min(900, gewicht))})
-    ft = _noto_cache[key]; g = ft.getBestCmap()[u]
-    pen = _KubischPen(); ft.getGlyphSet()[g].draw(pen)
+        _noto_cache[key] = instantiateVariableFont(TTFont(datei[kursiv]), {"wght": max(100, min(900, gewicht))})
+    ft = _noto_cache[key]; g = ft.getBestCmap()[u] if isinstance(u, int) else u
+    gs = ft.getGlyphSet(); pen = _KubischPen(gs); gs[g].draw(pen)
     return abb(pen.out, lambda p: (p[0] * mass, p[1] * mass)), ft["hmtx"][g][0] * mass
 
 
@@ -421,21 +441,15 @@ class Schnitt:
 
     # ── neue Zeichnungen ──
     def haken(self, gross, mass=1.0):
-        """◌̉ mit Kasten unten links auf 0/0: Fragezeichen ohne Punkt."""
-        t = (self.vakstrich if gross else self.akstrich) * 0.84
-        zu = max(0.0, t - 0.11 * self.xh)              # fette Schnitte: Innenraum offen halten
-        h = (self.xh * 0.37 + zu * 1.1) * (0.84 if gross else 1.0)
-        b = self.xh * 0.27 + zu * 1.5
-        h, b = h * mass, b * mass
-        r = b * 0.42
-        x0, x1, xm = 0.0, b - t / 2, b * 0.38
-        y1 = h - t / 2
-        ya, yb = h * 0.60, h * 0.24
-        pfad = [(x0, y1), ("L", (x1 - r, y1)), ecke((x1 - r, y1), (x1, y1), (x1, y1 - r)),
-                ("L", (x1, max(ya, y1 - r))),
-                ("C", (x1, ya - (ya - yb) * 0.55), (xm, yb + (ya - yb) * 0.45), (xm, yb)),
-                ("L", (xm, 0))]
-        cs = strich(pfad, t, teile=2)
+        """◌̉ aus Noto Sans (hookabovecomb), Kasten unten links auf 0/0.
+        Gewicht: Noto-Akut so stark wie der Haus-Akut; Grösse: x-Höhe des Hauses.
+        Noto setzt denselben Haken über Versalien; das Haus auch."""
+        akut = self.teile("á", unten=self.xh + 5)[1]
+        ziel = dicke(akut) * 500 / self.xh
+        gw = noto_akzentgewicht(ziel, self.kursiv)
+        cs, _ = noto("hookabovecomb", gw, self.kursiv, self.xh / NOTO_XH * mass, NOTO_VI)
+        if self.kursiv:
+            cs = self.auf(cs)
         k = kasten(cs)
         return schieb(cs, -k[0], -k[1]), (k[2] - k[0], k[3] - k[1])
 
