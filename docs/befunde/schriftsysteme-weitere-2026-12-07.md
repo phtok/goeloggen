@@ -219,6 +219,46 @@ macOS-Fassung und ob Word für Mac den Platz ‹Asiatischer Text› ohne
 eingeschaltete Systemsprache zeigt. Vor dem Veröffentlichen einmal an einem
 Mac durchspielen.
 
+## Testplan Mac (Entscheid 8. 12.)
+
+An einem Mac im Haus, aktuelles macOS, Word, Pages, InDesign. Ergebnis
+mit Bildschirmfotos in `docs/befunde/`, Werte in die Tabelle
+‹Mac-Systemschriften› (ersetzt ‹geschätzt›).
+
+1. **Messen:** Stammbreite (wie § Gewichte) von PingFang SC und TC,
+   Hiragino Sans W3–W7, Apple SD Gothic Neo, dazu für Hebräisch und
+   Georgisch die vorinstallierten Schriften (Schriftsammlung, Suche nach
+   Sprache). Dateien in `/System/Library/Fonts`. Weg: den Mac per Remote
+   Control an eine Session hängen (Claude-Desktop-App, Einstellungen,
+   Claude Code, Remote Control) und dort messen lassen; fontTools in einem
+   venv. Ergebnis: Schnitt je Hausschnitt, gemessen.
+2. **Word:** Vorlage mit drei Formatvorlagen (Text, Titel, Auszeichnung),
+   Latein = Hausschrift, Asiatischer Text = Systemschrift nach Tabelle,
+   Komplexe Skripts = Noto Hebrew. Mustersätze aus
+   `proof_schriftsysteme_mischregel.py` einfügen; ⌘B prüfen (Klar → Laut,
+   fremde Schrift folgt); PDF exportieren, eingebettete Schriften
+   prüfen (Vorschau › Informationen bzw. `pdffonts`).
+3. **Pages:** dieselben Sätze, Absatzstile; prüfen, ob die Systemschrift
+   ohne Zutun einspringt und welches Gewicht sie bei Laut nimmt.
+4. **InDesign:** Verbundschrift Hausschrift + Systemschrift, Gewicht und
+   Grösse nach Regel; PDF/X exportieren, Einbettung prüfen.
+5. **Installation ohne Installer:** Haus-ZIP (9 Dateien) per Doppelklick
+   und Schriftsammlung, ohne Adminrechte; genauen Wortlaut der Knöpfe
+   festhalten; alte Fassung entfernen.
+6. **Gegenprobe:** dasselbe Word-Dokument auf einem Gerät ohne die
+   Schriften öffnen (Ersatzschrift sichtbar machen), als PDF unverändert.
+
+## Spickzettel (Auftrag 8. 12.)
+
+Seite bei den Schriften auf werkzeuge.goetheanum.ch, aus
+`design-system/starter.html`, Eintrag in `tools.json`, und dasselbe als
+PDF (A4, zum Ausdrucken und Herunterladen). Inhalt nur, was der Nutzer
+braucht: je Schriftsystem und Hausschnitt der Schnitt am Mac
+(Systemschrift bzw. Noto) und im Web; die drei Schritte zum
+Installieren; je Programm (Word, Pages, InDesign) wo die fremde Schrift
+eingetragen wird; die Downloads. Gemessene Werte erst nach Test 1; bis
+dahin als ‹vorläufig› markiert.
+
 ## Lizenz
 
 SIL Open Font License 1.1 für alle. Unverändert verwenden, selbst
@@ -254,10 +294,11 @@ U+FB50 …).
 
 ## Zu entscheiden, je eine Frage
 
-1. ~~Auf die Installer verzichten?~~ **Entschieden 8. 12.: ja.** Offen
-   nur: Chinesisch, Japanisch, Koreanisch auf dem Mac aus den
-   Systemschriften (kein Download, Empfehlung) oder aus Noto (gleich wie
-   im Web)?
+1. ~~Auf die Installer verzichten?~~ **Entschieden 8. 12.: ja.**
+   ~~Chinesisch, Japanisch, Koreanisch auf dem Mac aus den
+   Systemschriften?~~ **Entschieden 8. 12.: ja** (‹em›), dazu ‹Test
+   planen! Und es braucht den Spickzettel, das Werkzeug als Webseite bei
+   den Schriften und ein PDF zum Ausdrucken/Downloaden.› Testplan unten.
 2. **Mischregel so festschreiben und zuerst Chinesisch ins Web?**
    Empfehlung ja; Japanisch und Koreanisch im selben Zug, Hebräisch und
    Georgisch danach in `tokens.css`.

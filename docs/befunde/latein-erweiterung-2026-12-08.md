@@ -105,9 +105,9 @@ Modell: Opus für V2a und V2b (Formen, Bau), Sonnet für V2c.
 
 ### Offen, je eine Frage an den Inhaber
 
-1. **Westafrika mitbauen** (ɔ ɖ ɣ ʋ Ɔ Ɖ Ƒ Ɣ Ʋ, neun neue Zeichnungen)?
-   Empfehlung: nein, erst bei einem echten Text; kein Land auf der
-   Waldorf-Liste schreibt so.
+1. ~~Westafrika mitbauen?~~ **Entschieden 8. 12.: ja** (‹Westafrikanische
+   mitbauen›): ɔ ɖ ɣ ʋ Ɔ Ɖ Ƒ Ɣ Ʋ, neun neue Zeichnungen, in V2a mit
+   Haken und Horn, mit Kapitälchen und Kursive.
 2. **Akzent-Positionierung (`mark`/`mkmk`) nachrüsten**, damit jede
    zerlegte Akzentfolge sitzt (Yoruba, IPA, Transliteration)?
    Empfehlung: später, eigene Etappe; für Vietnamesisch genügt `ccmp`.
