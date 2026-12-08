@@ -177,6 +177,21 @@ def kuerzen(form, f):
     return schieb([c], -k[0], -k[1])
 
 
+def keil(form, f):
+    """Viereck-Akzent zum unteren Ende verjüngen: die zwei unteren Endpunkte rücken
+    auf f ihres Abstands zusammen (wie der Akut von Noto)."""
+    if len(form) != 1 or len(form[0]) != 4:
+        return form
+    pts = [s[1] for s in form[0]]
+    order = sorted(range(4), key=lambda i: pts[i][0])
+    a, b = order[:2], order[2:]
+    ya = sum(pts[i][1] for i in a); yb = sum(pts[i][1] for i in b)
+    unten = a if ya < yb else b
+    m = [sum(pts[i][j] for i in unten) / 2 for j in (0, 1)]
+    neu = [((p[0] - m[0]) * f + m[0], (p[1] - m[1]) * f + m[1]) if i in unten else p for i, p in enumerate(pts)]
+    return [[("M", neu[0])] + [("L", q) for q in neu[1:]]]
+
+
 def vereinigen(cs):
     pp = pathops.Path(); pen = pp.getPen()
     zeichne(cs, pen)
@@ -318,6 +333,7 @@ NOTO_XH, NOTO_CH = 536, 714
 # Armstärke ɣ (waagrecht, auf 450) je Noto-Gewicht, auf x-Höhe 500 gerechnet
 NOTO_ARM = [(300, 57), (400, 86), (500, 103), (600, 121), (700, 142), (800, 160)]
 UNTERLAENGE = None        # None: Noto massstäblich; sonst Boden in Einheiten (z. B. −234 = g)
+SEITENAKZENT = "keil"     # Akut/Gravis neben dem Zirkumflex: "kurz" (gekürzt), "klein" (verkleinert), "keil" (gekürzt, zum Fuss verjüngt wie Noto)
 HAKEN_ECKIG = 1.0        # Henkel des Noto-Hakens verlängern: 1.0 = Noto, > 1 eckiger wie das Haus
 GAMMA_GEWICHT = "arm"        # "arm": Noto-Gewicht nach den Armen; "mitte"; "mischung": Arme nach v, Schlaufe nach o
 _noto_cache = {}
@@ -552,8 +568,14 @@ def zeichen_bauen(S, u):
             form, (bw, bh) = S.akzentform(ud.normalize("NFC", ("A" if gross else "a") + chr(m)), gross)
             if neben:
                 zb = erster[2] - erster[0]
-                form = kuerzen(form, min(1.0, 0.49 * zb / bw))
-                k = kasten(form); bw, bh = k[2] - k[0], k[3] - k[1]
+                f = min(1.0, 0.49 * zb / bw)
+                if SEITENAKZENT == "klein":
+                    form = abb(form, lambda p: (p[0] * f, p[1] * f))
+                else:
+                    form = kuerzen(form, f)
+                    if SEITENAKZENT == "keil":
+                        form = keil(form, 0.45)
+                k = kasten(form); form = schieb(form, -k[0], -k[1]); bw, bh = k[2] - k[0], k[3] - k[1]
         if erster is None:                          # einzeln: auf der Achse
             x = achse - bw / 2 + (bw * 0.06 if m == HOOK else 0)
             y = fuss
