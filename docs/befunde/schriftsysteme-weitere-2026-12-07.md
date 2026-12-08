@@ -165,6 +165,43 @@ der Installer die ZIPs und die Anleitung.
    Einträge löschen. (Das Aufräumen der Installer entfällt; das ist der
    Preis.)
 
+**Entscheid des Inhabers 8. 12.:** ‹Wir verzichten auf Installer.›
+
+**Fetten zuordnen, als Nutzer.** Niemand soll Gewichte von Hand wählen.
+Was hilft:
+1. **Formatvorlagen** (Word, Pages) bzw. **Absatzformate mit
+   Verbundschrift** (InDesign): je Vorlage ‹Text›, ‹Titel›, ‹Auszeichnung›
+   ist die fremde Schrift im passenden Schnitt schon eingetragen. Wer die
+   Vorlage wählt, hat das Gewicht.
+2. **Gleiche Taste:** Klar und Laut liegen in der Hausschrift auf
+   ‹normal› und ‹fett› (Office-Trio). Noto und die Mac-Systemschriften
+   ebenso: Regular normal, Bold mit ⌘B. Nur Deutlich ist eine eigene
+   Schrift im Menü (‹… Medium›).
+3. **Spickzettel:** die Tabelle unten, eine Seite, neben den Vorlagen.
+
+**Mac-Systemschriften statt Download.** macOS bringt für Chinesisch,
+Japanisch und Koreanisch Grotesken in vielen Schnitten mit, in der
+Qualität von Noto: PingFang SC und TC (Ultralight bis Semibold),
+Hiragino Sans (W0 bis W9), Apple SD Gothic Neo (Thin bis Heavy). Für
+Dokumente, die im Haus bleiben oder als PDF hinausgehen, macht das den
+Download von Chinesisch, Japanisch, Koreanisch überflüssig.
+
+| Hausschnitt | Chinesisch | Japanisch | Koreanisch |
+|---|---|---|---|
+| Klar | PingFang Regular | Hiragino Sans W4 | Apple SD Gothic Neo Regular |
+| Deutlich | PingFang Medium | Hiragino Sans W5 | Apple SD Gothic Neo Medium |
+| Laut | PingFang Semibold | Hiragino Sans W6 | Apple SD Gothic Neo SemiBold |
+
+Geschätzt, nicht gemessen: Die Dateien liegen nur auf einem Mac.
+`tools/goetheanum-fontfix/proof_schriftsysteme_mischregel.py` misst sie
+dort mit wenigen Zeilen Umbau.
+
+Grenzen: Die Apple-Schriften laufen nur auf Apple-Geräten (Lizenz), also
+nicht im Web; dort bleibt Noto. Web und Druck sehen darum leicht
+verschieden aus. Ein Word-Dokument, das an jemanden ohne Mac geht, zeigt
+dort eine Ersatzschrift. Hebräisch und Georgisch: Noto (zusammen 320 KB),
+die Systemschriften dafür sind nicht geprüft.
+
 **Je Programm:**
 
 - **Word:** Hausschrift unter ‹Latein›; Chinesisch, Japanisch, Koreanisch
@@ -218,10 +255,10 @@ U+FB50 …).
 
 ## Zu entscheiden, je eine Frage
 
-1. **Auf die Installer verzichten: Mac-ZIP mit neun Dateien für alle, je
-   Sprache ein Noto-ZIP mit drei Dateien, keine Windows-Pflege mehr?**
-   Empfehlung ja. Etappe Q2 (Installer signieren) entfällt damit; die
-   bestehenden Installer bleiben stehen, bis die ZIPs laufen.
+1. ~~Auf die Installer verzichten?~~ **Entschieden 8. 12.: ja.** Offen
+   nur: Chinesisch, Japanisch, Koreanisch auf dem Mac aus den
+   Systemschriften (kein Download, Empfehlung) oder aus Noto (gleich wie
+   im Web)?
 2. **Mischregel so festschreiben und zuerst Chinesisch ins Web?**
    Empfehlung ja; Japanisch und Koreanisch im selben Zug, Hebräisch und
    Georgisch danach in `tokens.css`.
