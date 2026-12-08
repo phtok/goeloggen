@@ -1,0 +1,582 @@
+#!/usr/bin/env python3
+"""Latein V2a: Haken, Horn, Vietnamesisch, Pinyin, Westafrika — Entwurf zur Abnahme.
+
+Plan: docs/befunde/latein-erweiterung-2026-12-08.md § Plan V2, Etappe V2a.
+Befund: docs/befunde/latein-v2a-2026-12-08.md
+
+Kein Einbau. Aus der ausgelieferten Goetheanum Variabel und Kursiv Variabel
+(3.0) entsteht je Schnitt eine Probeschrift (statisch, CFF) mit den 95
+fehlenden Zeichen; die ausgelieferten Dateien bleiben unberührt.
+
+Die Formen sind parametrisch: jede neue Zeichnung wird aus den Massen des
+Schnitts gebaut, an dem sie steht (Stamm, Akzentstrich, x-Höhe, Versalhöhe,
+Lage der Hausakzente). Dieselbe Rechnung an den sechs Master-Orten liefert in
+V2b die Master; die Punktstruktur hängt nicht vom Gewicht ab, ausser beim
+Vereinigen der Überlappungen (pathops), das V2b für die Variable weglässt.
+
+ 1 Haken oben ◌̉: ein Fragezeichen ohne Punkt, eckig gerundet wie ? und ʔ
+   des Hauses, Strich = Akzentstrich (gemessen am Makron). Klein so hoch wie
+   der Akut über a; Versal flacher, so hoch wie der Versal-Akut.
+ 2 Horn ◌̛: kurzer Strich aus der rechten Schulter (o) bzw. dem rechten Stamm
+   (u) nach rechts, dann aufwärts über die x-Höhe; Strich wie der Akzent,
+   etwas kräftiger (1,2 ×). Versal: Geometrie ×1,15.
+ 3 Doppelakzente nach vietnamesischer Satzregel: Akut, Gravis, Haken rechts
+   neben dem Zirkumflex (Fuss auf halber Zirkumflexhöhe), Tilde darüber;
+   über dem Breve alle darüber. Pinyin ǖǘǚǜ: Strich, Akut, Hatschek, Gravis
+   über dem Trema. Die Akzente sind die des Hauses (aus á à ã ā ǎ und den
+   Versalformen geschnitten), nur der Haken ist neu.
+ 4 Westafrika: ɔ Ɔ = c C gespiegelt; Ɖ = Đ; ɖ = d mit Haken unten rechts,
+   Ƒ = F mit Unterlängenhaken links (beide wie die Unterlänge von ƒ, eckig
+   gerundet); ɣ Ɣ = v V mit Schlaufe unter der Grundlinie; ʋ Ʋ = Schale wie
+   u U, rechter Arm oben nach innen gebogen.
+ 5 Kursive: jede Rechnung im aufgerichteten Raum (x − y·tan 12°), danach
+   wieder geneigt; die Hausakzente der Kursive bleiben, wie sie sind.
+
+    python3 entwurf_latein_v2a.py [ZIEL]     # ZIEL: Ordner für die Probeschriften
+"""
+import math
+import os
+import sys
+import unicodedata as ud
+
+from fontTools.ttLib import TTFont
+from fontTools.pens.recordingPen import RecordingPen
+from fontTools.pens.t2CharStringPen import T2CharStringPen
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.fontBuilder import FontBuilder
+from fontTools.varLib.instancer import instantiateVariableFont
+import pathops
+from fontTools.pens.basePen import decomposeQuadraticSegment
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
+VAR = os.path.join(REPO, "assets/fonts/goetheanum/Variable/Goetheanum-Variabel-v3.0.otf")
+KUR = os.path.join(REPO, "assets/fonts/goetheanum/Variable/Goetheanum-Kursiv-Variabel-v3.0.otf")
+SCHNITTE = [("Flüstern", 190), ("Leise", 265), ("Ruhig", 350), ("Klar", 440),
+            ("Deutlich", 580), ("Laut", 680), ("Schreien", 725)]
+
+VIET = [c for c in range(0x1EA0, 0x1EFA)] + [0x1A0, 0x1A1, 0x1AF, 0x1B0]
+PINYIN = list(range(0x1D5, 0x1DD))
+AFRIKA = [0x254, 0x256, 0x263, 0x28B, 0x186, 0x189, 0x191, 0x194, 0x1B2]
+HOOK, HORN = 0x309, 0x31B
+ABOVE = {0x300, 0x301, 0x302, 0x303, 0x304, 0x306, 0x308, 0x30C, 0x309}
+KAPPA = 0.62          # Henkellänge der eckigen Rundung des Hauses (?, u, ƒ)
+
+
+# ── Konturen ────────────────────────────────────────────────────────────────
+# Kontur = Liste von Segmenten; ("L", p) oder ("C", p1, p2, p3); Start = cont[0][1]
+
+def konturen(gs, name):
+    rp = RecordingPen(); gs[name].draw(rp)
+    out, cur = [], None
+    for op, pts in rp.value:
+        if op == "moveTo":
+            cur = [("M", pts[0])]
+        elif op == "lineTo":
+            cur.append(("L", pts[0]))
+        elif op == "curveTo":
+            cur.append(("C",) + tuple(pts))
+        elif op in ("closePath", "endPath"):
+            out.append(cur); cur = None
+    return out
+
+
+def abb(cs, f):
+    return [[(s[0],) + tuple(f(p) for p in s[1:]) for s in c] for c in cs]
+
+
+def schieb(cs, dx, dy):
+    return abb(cs, lambda p: (p[0] + dx, p[1] + dy))
+
+
+def kasten(cs):
+    xs = [p[0] for c in cs for s in c for p in s[1:]]
+    ys = [p[1] for c in cs for s in c for p in s[1:]]
+    if not xs:
+        return None
+    # Kontrollpunkte genügen hier: die Hauskonturen haben Extrempunkte
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
+def zeichne(cs, pen):
+    for c in cs:
+        pen.moveTo(c[0][1])
+        for s in c[1:]:
+            (pen.lineTo if s[0] == "L" else pen.curveTo)(*s[1:])
+        pen.closePath()
+
+
+def bezier(p0, p1, p2, p3, t):
+    u = 1 - t
+    return (u**3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t**3 * p3[0],
+            u**3 * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t**3 * p3[1])
+
+
+def polygone(cs, n=24):
+    out = []
+    for c in cs:
+        pts = [c[0][1]]
+        for s in c[1:]:
+            if s[0] == "L":
+                pts.append(s[1])
+            else:
+                p0 = pts[-1]
+                pts += [bezier(p0, s[1], s[2], s[3], i / n) for i in range(1, n + 1)]
+        out.append(pts)
+    return out
+
+
+def flaeche(c):
+    pts = polygone([c], 8)[0]
+    return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])) / 2
+
+
+def schnitte(cs, y):
+    """x-Werte, an denen die Waagrechte y die Kontur schneidet."""
+    xs = []
+    for pts in polygone(cs):
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            if (a[1] - y) * (b[1] - y) < 0:
+                xs.append(a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1]))
+    return sorted(xs)
+
+
+def senkrecht(cs, x):
+    return schnitte(abb(cs, lambda p: (p[1], p[0])), x)
+
+
+def abstand(a, b):
+    pa = [p for c in polygone(a, 8) for p in c]; pb = [p for c in polygone(b, 8) for p in c]
+    return min(math.dist(p, q) for p in pa for q in pb)
+
+
+def vereinigen(cs):
+    pp = pathops.Path(); pen = pp.getPen()
+    zeichne(cs, pen)
+    pp.simplify(fix_winding=True, keep_starting_points=False)
+    rp = RecordingPen(); pp.draw(rp)
+    out, cur = [], None
+    for op, pts in rp.value:
+        if op == "moveTo":
+            cur = [("M", pts[0])]
+        elif op == "lineTo":
+            cur.append(("L", pts[0]))
+        elif op == "curveTo":
+            cur.append(("C",) + tuple(pts))
+        elif op == "qCurveTo":                     # Kegelschnitt-Näherung von pathops: exakt kubisch
+            p0 = cur[-1][-1]
+            for q1, q2 in decomposeQuadraticSegment(pts):
+                cur.append(("C", (p0[0] + 2 / 3 * (q1[0] - p0[0]), p0[1] + 2 / 3 * (q1[1] - p0[1])),
+                            (q2[0] + 2 / 3 * (q1[0] - q2[0]), q2[1] + 2 / 3 * (q1[1] - q2[1])), q2))
+                p0 = q2
+        elif op in ("closePath", "endPath"):
+            out.append(cur)
+    # PostScript: aussen gegen den Uhrzeigersinn
+    if out and flaeche(max(out, key=lambda c: abs(flaeche(c)))) < 0:
+        out = [umkehren(c) for c in out]
+    return out
+
+
+def umkehren(c):
+    start = c[0][1]
+    pts, segs = [start], []
+    for s in c[1:]:
+        segs.append(s); pts.append(s[-1])
+    out = [("M", pts[-1])]
+    for i in range(len(segs) - 1, -1, -1):
+        s, ziel = segs[i], pts[i]
+        out.append(("L", ziel) if s[0] == "L" else ("C", s[2], s[1], ziel))
+    return out
+
+
+# ── Strich: Mittellinie mit Breite → Kontur (Tiller-Hanson) ────────────────
+
+def _norm(a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]; l = math.hypot(dx, dy) or 1
+    return (-dy / l, dx / l)
+
+
+def _teile(p0, p1, p2, p3, t=0.5):
+    a = [(p0[i] + (p1[i] - p0[i]) * t) for i in range(2)]
+    b = [(p1[i] + (p2[i] - p1[i]) * t) for i in range(2)]
+    c = [(p2[i] + (p3[i] - p2[i]) * t) for i in range(2)]
+    d = [(a[i] + (b[i] - a[i]) * t) for i in range(2)]
+    e = [(b[i] + (c[i] - b[i]) * t) for i in range(2)]
+    m = [(d[i] + (e[i] - d[i]) * t) for i in range(2)]
+    return (p0, tuple(a), tuple(d), tuple(m)), (tuple(m), tuple(e), tuple(c), p3)
+
+
+def _versetz(seg, d):
+    """Kubisches Segment um d nach links versetzen (Kontrollpolygon)."""
+    pts = list(seg)
+    # entartete Henkel ersetzen
+    if math.dist(pts[0], pts[1]) < 1e-6: pts[1] = bezier(*seg, 0.01)
+    if math.dist(pts[3], pts[2]) < 1e-6: pts[2] = bezier(*seg, 0.99)
+    lines = []
+    for a, b in ((pts[0], pts[1]), (pts[1], pts[2]), (pts[2], pts[3])):
+        n = _norm(a, b)
+        lines.append(((a[0] + n[0] * d, a[1] + n[1] * d), (b[0] + n[0] * d, b[1] + n[1] * d)))
+    def schnitt(l1, l2):
+        (x1, y1), (x2, y2) = l1; (x3, y3), (x4, y4) = l2
+        den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+        if abs(den) < 1e-9:
+            return l1[1]
+        t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den
+        return (x1 + t * (x2 - x1), y1 + t * (y2 - y1))
+    return (lines[0][0], schnitt(lines[0], lines[1]), schnitt(lines[1], lines[2]), lines[2][1])
+
+
+def strich(pfad, w, teile=2):
+    """pfad: [p0, ("L", p) | ("C", c1, c2, p), ...] → geschlossene Kontur, stumpfe Enden."""
+    segs, cur = [], pfad[0]
+    for s in pfad[1:]:
+        if s[0] == "L":
+            segs.append(("L", cur, s[1])); cur = s[1]
+        else:
+            seg = (cur, s[1], s[2], s[3])
+            stueck = [seg]
+            for _ in range(teile - 1):
+                stueck = [h for x in stueck for h in _teile(*x)]
+            segs += [("C",) + x for x in stueck]; cur = s[3]
+    def seite(d, segs):
+        out = []
+        for s in segs:
+            if s[0] == "L":
+                n = _norm(s[1], s[2])
+                out.append(("L", (s[1][0] + n[0] * d, s[1][1] + n[1] * d), (s[2][0] + n[0] * d, s[2][1] + n[1] * d)))
+            else:
+                out.append(("C",) + _versetz(s[1:], d))
+        return out
+    links = seite(w / 2, segs)
+    rechts = seite(w / 2, [("L", s[2], s[1]) if s[0] == "L" else ("C", s[4], s[3], s[2], s[1]) for s in reversed(segs)])
+    kontur = [("M", links[0][1])]
+    for s in links + rechts:
+        kontur.append(("L", s[1]))            # Anschluss (Ende oder Fuge)
+        kontur.append(("L", s[2]) if s[0] == "L" else ("C", s[2], s[3], s[4]))
+    # doppelte Punkte entfernen
+    sauber = [kontur[0]]
+    for s in kontur[1:]:
+        if s[0] == "L" and math.dist(s[1], sauber[-1][-1]) < 0.5:
+            continue
+        sauber.append(s)
+    if math.dist(sauber[-1][-1], sauber[0][1]) < 0.5:
+        sauber.pop()
+    return [sauber if flaeche(sauber) > 0 else umkehren(sauber)]   # aussen gegen den Uhrzeigersinn
+
+
+def ecke(a, b, c, k=KAPPA):
+    """Eckige Rundung von a über die Ecke b nach c (nur Henkel): ("C", h1, h2, c)."""
+    return ("C", (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k),
+            (c[0] + (b[0] - c[0]) * k, c[1] + (b[1] - c[1]) * k), c)
+
+
+# ── Schnitt: Masse und Teile ────────────────────────────────────────────────
+
+class Schnitt:
+    def __init__(self, ft, kursiv):
+        self.ft, self.gs, self.cm = ft, ft.getGlyphSet(), ft.getBestCmap()
+        self.tan = math.tan(math.radians(12)) if kursiv else 0.0
+        self.kursiv = kursiv
+        self.xh = self.hoch("x"); self.ch = self.hoch("H")
+        self.stamm = self.stammbreite("l", self.xh * 0.5)
+        self.vstamm = self.stammbreite("H", self.ch * 0.25)
+        ma = self.akzent("ā", unten=self.xh)
+        self.akstrich = ma[3] - ma[1]                 # Makron: waagrechter Akzentstrich
+        mv = self.akzent("Ā", unten=self.ch)
+        self.vakstrich = mv[3] - mv[1]
+
+    # aufgerichteter Raum
+    def auf(self, cs):
+        return abb(cs, lambda p: (p[0] - p[1] * self.tan, p[1]))
+
+    def neig(self, cs):
+        return abb(cs, lambda p: (p[0] + p[1] * self.tan, p[1]))
+
+    def kont(self, ch):
+        return self.auf(konturen(self.gs, self.cm[ord(ch)]))
+
+    def breite(self, ch):
+        return self.ft["hmtx"][self.cm[ord(ch)]][0]
+
+    def hoch(self, ch):
+        return kasten(self.kont(ch))[3]
+
+    def stammbreite(self, ch, y):
+        xs = schnitte(self.kont(ch), y)
+        return xs[1] - xs[0]
+
+    def teile(self, ch, unten=None, oben=None):
+        """Konturen von ch, getrennt in Grundbuchstabe und Akzent (über unten / unter oben)."""
+        cs = self.kont(ch); a, g = [], []
+        for c in cs:
+            k = kasten([c])
+            if unten is not None and k[1] >= unten - 1:
+                a.append(c)
+            elif oben is not None and k[3] <= oben + 1:
+                a.append(c)
+            else:
+                g.append(c)
+        return g, a
+
+    def akzent(self, ch, unten):
+        return kasten(self.teile(ch, unten=unten)[1])
+
+    def achse(self, basis):
+        """Mittelachse der Akzente: Mitte des Zirkumflex über basis, sonst Mitte des Kastens."""
+        z = "î" if basis == "ı" else ud.normalize("NFC", basis + "\u0302")
+        if len(z) == 1 and ord(z) in self.cm:
+            k = self.akzent(z, unten=(self.ch if basis.isupper() else self.xh) + 5)
+        else:
+            k = kasten(self.kont(basis))
+        return (k[0] + k[2]) / 2
+
+    def akzentform(self, ch, gross):
+        """Akzentkonturen aus einem Hauszeichen, Kasten unten links auf 0/0."""
+        g, a = self.teile(ch, unten=(self.ch if gross else self.xh) + 5)
+        k = kasten(a)
+        return schieb(a, -k[0], -k[1]), (k[2] - k[0], k[3] - k[1])
+
+    # ── neue Zeichnungen ──
+    def haken(self, gross):
+        """◌̉ mit Kasten unten links auf 0/0: Fragezeichen ohne Punkt."""
+        t = (self.vakstrich if gross else self.akstrich) * 0.84
+        zu = max(0.0, t - 0.11 * self.xh)              # fette Schnitte: Innenraum offen halten
+        h = (self.xh * 0.37 + zu * 1.1) * (0.84 if gross else 1.0)
+        b = self.xh * 0.27 + zu * 1.5
+        r = b * 0.42
+        x0, x1, xm = 0.0, b - t / 2, b * 0.38
+        y1 = h - t / 2
+        ya, yb = h * 0.60, h * 0.24
+        pfad = [(x0, y1), ("L", (x1 - r, y1)), ecke((x1 - r, y1), (x1, y1), (x1, y1 - r)),
+                ("L", (x1, max(ya, y1 - r))),
+                ("C", (x1, ya - (ya - yb) * 0.55), (xm, yb + (ya - yb) * 0.45), (xm, yb)),
+                ("L", (xm, 0))]
+        cs = strich(pfad, t, teile=2)
+        k = kasten(cs)
+        return schieb(cs, -k[0], -k[1]), (k[2] - k[0], k[3] - k[1])
+
+    def horn(self, cs, gross, ist_u):
+        """Horn an die rechte Schulter von cs (o, u, O, U): Viertelbogen nach rechts oben."""
+        hoehe = self.ch if gross else self.xh
+        f = 1.12 if gross else 1.0
+        t = (self.vakstrich if gross else self.akstrich) * 1.1
+        ya = hoehe - (t * 0.55 if ist_u else hoehe * 0.20)
+        xa = schnitte(cs, ya)[-1]                       # rechte Aussenkante
+        dx, top = 0.15 * self.xh * f, hoehe + 0.13 * self.xh * f
+        x1 = xa + dx
+        pfad = [(xa - t * 1.3, ya), ("L", (xa, ya)),
+                ("C", (xa + dx * 0.62, ya), (x1, ya + (top - ya) * 0.38), (x1, top - t / 2))]
+        return strich(pfad, t, teile=3)
+
+    def unterhaken(self, xs, ybis, links, w):
+        """Unterlängenhaken: senkrecht von ybis bis zur Unterlänge, dann zur Seite (wie ƒ)."""
+        tief = kasten(self.kont("p"))[1]
+        yb = tief * 0.62 + w / 2                        # Mitte des waagrechten Strichs
+        lauf = w * 2.1 * (-1 if links else 1)
+        r = w * 1.7
+        s = -1 if links else 1
+        pfad = [(xs, ybis), ("L", (xs, yb + r)), ecke((xs, yb + r), (xs, yb), (xs + s * r, yb)),
+                ("L", (xs + lauf, yb))]
+        return strich(pfad, w)
+
+
+# ── Zusammensetzen ──────────────────────────────────────────────────────────
+
+def zeichen_bauen(S, u):
+    """Konturen (aufgerichtet) und Vorschub für das Zeichen u."""
+    ch = chr(u)
+    if u in AFRIKA:
+        return afrika(S, u)
+    teile = ud.normalize("NFD", ch)
+    basis, marken = teile[0], [ord(m) for m in teile[1:]]
+    gross = basis.isupper()
+    oben = S.ch if gross else S.xh
+    if basis == "i":
+        basis = "ı" if ord("ı") in S.cm else "i"
+
+    # längstes vorhandenes Vorbild: Grundbuchstabe + eine Oberlage (ohne Haken/Horn)
+    obere = [m for m in marken if m in ABOVE]
+    horn = HORN in marken
+    punkt = 0x323 in marken
+    vorbild_ch = basis
+    if obere and obere[0] != HOOK:
+        kandidat = ud.normalize("NFC", basis + chr(obere[0]))
+        if len(kandidat) == 1 and ord(kandidat) in S.cm:
+            vorbild_ch = kandidat
+    cs = S.kont(vorbild_ch)
+    adv = S.breite(vorbild_ch)
+    rest = obere[1:] if vorbild_ch != basis else obere
+
+    # Grundbuchstabe allein (für Horn und Achsen)
+    gb = S.kont(basis if basis != "ı" else "ı")
+    if horn:
+        hk = S.horn(gb, gross, basis.lower() == "u")
+        cs = cs + hk
+        hx = kasten(hk)[2]
+        adv = max(adv, round(hx + (adv - kasten(gb)[2]) * 0.55))
+
+    # Fuss des Einzelakzents aus dem Akut, Achse aus dem Zirkumflex des Hauses
+    akut = "í" if basis == "ı" else ud.normalize("NFC", basis + "\u0301")
+    fuss = S.akzent(akut, unten=oben + 5)[1]
+    achse = S.achse(basis)
+
+    erster = kasten(S.teile(vorbild_ch, unten=oben + 5)[1]) if vorbild_ch != basis else None
+    luft = max(S.akstrich * 0.5, (fuss - oben) * 0.45)
+
+    for m in rest:
+        form, (bw, bh) = (S.haken(gross) if m == HOOK else
+                          S.akzentform(ud.normalize("NFC", ("A" if gross else "a") + chr(m)), gross))
+        if erster is None:                          # einzeln: auf der Achse
+            x = achse - bw / 2 + (bw * 0.06 if m == HOOK else 0)
+            y = fuss
+        elif obere[0] == 0x302 and m in (0x301, 0x300, HOOK):   # neben dem Zirkumflex
+            # Zirkumflex nach links, damit das Paar über dem Buchstaben steht
+            zk = S.teile(vorbild_ch, unten=oben + 5)[1]
+            links = bw * 0.32
+            cs = [c for c in cs if c not in zk] + schieb(zk, -links, 0)
+            erster = (erster[0] - links, erster[1], erster[2] - links, erster[3])
+            x = erster[2] - bw * 0.30
+            y = erster[1] + (erster[3] - erster[1]) * (0.42 if m != HOOK else 0.30)
+            luecke = S.akstrich * 0.7
+            neu = schieb(form, x, y)
+            while abstand(neu, schieb(zk, -links, 0)) < luecke:
+                x += 4; neu = schieb(form, x, y)
+        else:                                       # darüber (Tilde/Zirkumflex, Breve, Trema)
+            x = (erster[0] + erster[2]) / 2 - bw / 2
+            y = erster[3] + luft
+        neu = schieb(form, x, y)
+        cs = cs + neu
+        if erster is None:
+            erster = kasten(neu)
+
+    if punkt:
+        mit_punkt = ud.normalize("NFC", basis + "\u0323")
+        if len(mit_punkt) == 1 and ord(mit_punkt) in S.cm:
+            g, dot = S.teile(mit_punkt, oben=-5)
+        else:                                       # ỵ Ỵ: Punkt von ạ Ạ auf die Achse
+            vor = "A" if gross else "a"
+            g, dot = S.teile(ud.normalize("NFC", vor + "\u0323"), oben=-5)
+            dot = schieb(dot, achse - S.achse(vor), 0)
+        if basis.lower() == "y":                    # Punkt rechts der Unterlänge
+            k = kasten(dot); ymid = (k[1] + k[3]) / 2
+            xs = schnitte(S.kont(basis), ymid)
+            if xs and xs[-1] + S.stamm * 0.3 > k[0]:
+                dot = schieb(dot, xs[-1] + S.stamm * 0.45 - k[0], 0)
+        cs = cs + dot
+    return cs, adv
+
+
+def afrika(S, u):
+    ch = chr(u)
+    if u in (0x254, 0x186):                         # ɔ Ɔ: gespiegelt
+        q = "c" if u == 0x254 else "C"
+        adv = S.breite(q)
+        return [umkehren(c) for c in abb(S.kont(q), lambda p: (adv - p[0], p[1]))], adv
+    if u == 0x189:                                  # Ɖ = Đ
+        return S.kont("Đ"), S.breite("Đ")
+    if u == 0x256:                                  # ɖ: d mit Haken rechts unten
+        cs = S.kont("d"); adv = S.breite("d")
+        xs = schnitte(cs, S.xh * 1.2)              # Oberlänge: nur der Stamm
+        w = xs[-1] - xs[0]; xm = (xs[0] + xs[-1]) / 2
+        hk = S.unterhaken(xm, w, links=False, w=w)
+        rechts = kasten(hk)[2]
+        return cs + hk, round(max(adv, rechts + (adv - xs[-1]) * 0.35))
+    if u == 0x191:                                  # Ƒ: F mit Haken links unten
+        cs = S.kont("F"); adv = S.breite("F")
+        xs = schnitte(cs, S.ch * 0.25)
+        w = xs[1] - xs[0]; xm = (xs[0] + xs[1]) / 2
+        hk = S.unterhaken(xm, w, links=True, w=w)
+        verschub = max(0, xs[0] * 0.55 - kasten(hk)[0])
+        return schieb(cs + hk, verschub, 0), round(adv + verschub)
+    if u in (0x263, 0x194):                         # ɣ Ɣ: v V mit Schlaufe
+        gross = u == 0x194
+        q = "V" if gross else "v"
+        cs = S.kont(q); adv = S.breite(q)
+        k = kasten(cs); xm = (k[0] + k[2]) / 2
+        w = (S.vstamm if gross else S.stamm) * 0.78
+        tief = kasten(S.kont("p"))[1] * (0.72 if gross else 0.8) - max(0, w - 60) * 0.8
+        halb = max((k[2] - k[0]) * (0.15 if gross else 0.19), w * 1.25)
+        hals = w * 0.9
+        r = halb * 0.95
+        # Schlaufe als Tropfen: vom Scheitel links hinab, unten rund, rechts hinauf
+        top = (xm, hals)
+        pfad = [top,
+                ("C", (xm - halb * 0.15, hals - (hals - tief) * 0.25), (xm - halb, tief + r * 1.6), (xm - halb, tief + r)),
+                ecke((xm - halb, tief + r), (xm - halb, tief + w / 2), (xm, tief + w / 2)),
+                ecke((xm, tief + w / 2), (xm + halb, tief + w / 2), (xm + halb, tief + r)),
+                ("C", (xm + halb, tief + r * 1.6), (xm + halb * 0.15, hals - (hals - tief) * 0.25), top)]
+        return cs + strich(pfad, w, teile=3), adv
+    if u in (0x28B, 0x1B2):                         # ʋ Ʋ
+        gross = u == 0x1B2
+        q = "U" if gross else "u"
+        hoehe = S.ch if gross else S.xh
+        cs = S.kont(q); adv = S.breite(q); k = kasten(cs)
+        w = S.vstamm if gross else S.stamm
+        xl, xr = k[0] + w / 2, k[2] - w / 2
+        if not gross:                               # u: rechter Stamm ohne Sporn
+            xr = schnitte(cs, hoehe * 0.6)[-1] - w / 2
+        yb = k[1] + w / 2
+        r = (xr - xl) * 0.5
+        rh = (xr - xl) * 0.40
+        yt = hoehe - w / 2
+        pfad = [(xl, hoehe), ("L", (xl, yb + r)), ecke((xl, yb + r), (xl, yb), (xl + r, yb)),
+                ecke((xl + r, yb), (xr, yb), (xr, yb + r)),
+                ("L", (xr, yt - rh)), ecke((xr, yt - rh), (xr, yt), (xr - rh, yt)),
+                ("L", (xr - rh - (xr - xl) * 0.22, yt))]
+        neu = strich(pfad, w, teile=3)
+        return neu, round(adv - (k[2] - (xr + w / 2)) + 0)
+    raise KeyError(ch)
+
+
+# ── Probeschrift schreiben ──────────────────────────────────────────────────
+
+def probeschrift(pfad, gewicht, kursiv, ziel):
+    ft = instantiateVariableFont(TTFont(pfad), {"wght": gewicht})
+    ft.ensureDecompiled()
+    S = Schnitt(ft, kursiv)
+    order = list(ft.getGlyphOrder())
+    cmap = dict(S.cm)
+    strings, breiten = {}, {}
+    for g in order:
+        pen = T2CharStringPen(ft["hmtx"][g][0], S.gs)
+        S.gs[g].draw(pen)
+        strings[g] = pen.getCharString(); breiten[g] = ft["hmtx"][g]
+    fehlt = [u for u in VIET + PINYIN + AFRIKA if u not in cmap]
+    for u in fehlt:
+        cs, adv = zeichen_bauen(S, u)
+        cs = vereinigen(S.neig(cs))
+        name = "uni%04X" % u
+        pen = T2CharStringPen(adv, None)
+        zeichne(cs, pen)
+        strings[name] = pen.getCharString()
+        lsb = round(kasten(cs)[0]) if cs else 0
+        breiten[name] = (adv, lsb)
+        order.append(name); cmap[u] = name
+    for tag in ("CFF2", "HVAR", "MVAR", "STAT", "fvar", "avar", "VVAR"):
+        if tag in ft:
+            del ft[tag]
+    fb = FontBuilder(font=ft, isTTF=False)
+    fb.setupGlyphOrder(order)
+    fb.setupCharacterMap(cmap)
+    fb.setupHorizontalMetrics(breiten)
+    ps = "GoetheanumV2a-%s%d" % ("Kursiv" if kursiv else "", gewicht)
+    fb.setupCFF(ps, {"FullName": ps}, strings, {})
+    fb.setupPost(keepGlyphNames=False)
+    ft["maxp"].numGlyphs = len(order)
+    ft["name"].setName(ps, 1, 3, 1, 0x409); ft["name"].setName(ps, 4, 3, 1, 0x409); ft["name"].setName(ps, 6, 3, 1, 0x409)
+    aus = os.path.join(ziel, ps + ".otf")
+    ft.save(aus)
+    return aus, len(fehlt)
+
+
+def main():
+    ziel = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "build", "latein-v2a")
+    os.makedirs(ziel, exist_ok=True)
+    for name, w in SCHNITTE:
+        for pfad, kursiv in ((VAR, False), (KUR, True)):
+            aus, n = probeschrift(pfad, w, kursiv, ziel)
+            print("%-9s %s %3d neu → %s" % (name, "kursiv " if kursiv else "aufrecht", n, os.path.relpath(aus, REPO)))
+
+
+if __name__ == "__main__":
+    main()

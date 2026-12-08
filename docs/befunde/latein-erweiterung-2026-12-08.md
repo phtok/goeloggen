@@ -97,7 +97,7 @@ Der Punkt unten (ạ ậ ặ) ist im Haus schon vorhanden.
 
 | Etappe | Inhalt | Ergebnis |
 |---|---|---|
-| V2a | Haken und Horn zeichnen (Klar, Laut, Flüstern, Schreien zuerst), Doppelakzente setzen; Probe im Browser, 1280 und 375 px, mit vietnamesischen Sätzen in allen Schnitten und der Kursive | Abnahme der Formen durch den Inhaber |
+| V2a | **Entwurf 8. 12. (`latein-v2a-2026-12-08.md`), Abnahme offen.** Haken und Horn zeichnen (Klar, Laut, Flüstern, Schreien zuerst), Doppelakzente setzen; Probe im Browser, 1280 und 375 px, mit vietnamesischen Sätzen in allen Schnitten und der Kursive | Abnahme der Formen durch den Inhaber |
 | V2b | Bau `build_latein_v2.py` wie Q1b: aus git, alle sechs Master der Variable, Kursive (vier Master, Akzente um 12° versetzt), Kapitälchen, statische Schnitte, Office-TTF, Webfonts, ZIP; Kerning: jede neue Glyphe kernt wie ihr Grundbuchstabe, Hornseite rechts eigen; `ccmp` setzt zerlegte Eingabe (o + ◌̛ + ◌́) zu vorgesetzten Zeichen; OS/2 Codepage 1258 (Vietnamesisch) | Fassung 3.0 mit Vietnamesisch und Pinyin |
 | V2c | Prüfen: `proof_variable_axis.py --alle`, Sprachenprobe mit Vietnamesisch, Pinyin, Hawaiisch (`proof_q1_sprachen.py` erweitert), `proof_latein_mischung.py` ohne rote Zeichen; Word und Pages auf dem Mac | Abnahme, dann R1 |
 
