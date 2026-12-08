@@ -177,6 +177,24 @@ def kuerzen(form, f):
     return schieb([c], -k[0], -k[1])
 
 
+def spannen(cs, f):
+    """Henkel jedes Bogens um f verlängern: rund (1,0) bis eckig wie das Haus (1,4)."""
+    if f == 1.0:
+        return cs
+    neu = []
+    for c in cs:
+        k = [c[0]]
+        for sg in c[1:]:
+            if sg[0] == "C":
+                p0 = k[-1][-1]; p3 = sg[3]
+                k.append(("C", (p0[0] + (sg[1][0] - p0[0]) * f, p0[1] + (sg[1][1] - p0[1]) * f),
+                          (p3[0] + (sg[2][0] - p3[0]) * f, p3[1] + (sg[2][1] - p3[1]) * f), p3))
+            else:
+                k.append(sg)
+        neu.append(k)
+    return neu
+
+
 def keil(form, f):
     """Viereck-Akzent zum unteren Ende verjüngen: die zwei unteren Endpunkte rücken
     auf f ihres Abstands zusammen (wie der Akut von Noto)."""
@@ -337,7 +355,8 @@ NOTO_XH, NOTO_CH = 536, 714
 NOTO_ARM = [(300, 57), (400, 86), (500, 103), (600, 121), (700, 142), (800, 160)]
 UNTERLAENGE = None        # None: Noto massstäblich; sonst Boden in Einheiten (z. B. −234 = g)
 SEITENAKZENT = "keil"     # Akut/Gravis neben dem Zirkumflex: "kurz" (gekürzt), "klein" (verkleinert), "keil" (gekürzt, zum Fuss verjüngt wie Noto)
-HAKEN_ECKIG = 1.0        # Henkel des Noto-Hakens verlängern: 1.0 = Noto, > 1 eckiger wie das Haus
+HAKEN_ECKIG = 1.4        # abgenommen 8. 12.
+UPSILON_ECKIG = 1.4      # ʋ Ʋ: Bögen gespannt wie Haken (abgenommen 8. 12.)        # Henkel des Noto-Hakens verlängern: 1.0 = Noto, > 1 eckiger wie das Haus
 GAMMA_GEWICHT = "arm"        # "arm": Noto-Gewicht nach den Armen; "mitte"; "mischung": Arme nach v, Schlaufe nach o
 _noto_cache = {}
 
@@ -470,20 +489,7 @@ class Schnitt:
         cs, _ = noto("hookabovecomb", gw, self.kursiv, self.xh / NOTO_XH * mass, NOTO_VI)
         if self.kursiv:
             cs = self.auf(cs)
-        if HAKEN_ECKIG != 1.0:                       # Bögen zur eckigen Rundung des Hauses spannen
-            neu = []
-            for c in cs:
-                k = [c[0]]
-                for i, sg in enumerate(c[1:]):
-                    if sg[0] == "C":
-                        p0 = k[-1][-1]; p3 = sg[3]
-                        h1 = (p0[0] + (sg[1][0] - p0[0]) * HAKEN_ECKIG, p0[1] + (sg[1][1] - p0[1]) * HAKEN_ECKIG)
-                        h2 = (p3[0] + (sg[2][0] - p3[0]) * HAKEN_ECKIG, p3[1] + (sg[2][1] - p3[1]) * HAKEN_ECKIG)
-                        k.append(("C", h1, h2, p3))
-                    else:
-                        k.append(sg)
-                neu.append(k)
-            cs = neu
+        cs = spannen(cs, HAKEN_ECKIG)
         k = kasten(cs)
         return schieb(cs, -k[0], -k[1]), (k[2] - k[0], k[3] - k[1])
 
@@ -761,7 +767,7 @@ def afrika(S, u):
         cs, adv = noto(u, (lo + hi) / 2, S.kursiv, mass)
         if S.kursiv:
             cs = S.auf(cs)
-        return cs, round(adv)
+        return spannen(cs, UPSILON_ECKIG), round(adv)
     raise KeyError(ch)
 
 
