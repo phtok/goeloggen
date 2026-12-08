@@ -742,25 +742,26 @@ def afrika(S, u):
             f = UNTERLAENGE / boden
             cs = abb(cs, lambda p: (p[0], p[1] * f if p[1] < 0 else p[1]))
         return cs, round(adv)
-    if u in (0x28B, 0x1B2):                         # ʋ Ʋ
+    if u in (0x28B, 0x1B2):                         # ʋ Ʋ: Noto Sans, übernommen
+        # Form von Noto Sans, auf x-Höhe (Ʋ: Versalhöhe) des Hauses; Gewicht so,
+        # dass Notos linker Stamm so stark ist wie der Stamm von u (U).
         gross = u == 0x1B2
-        q = "U" if gross else "u"
         hoehe = S.ch if gross else S.xh
-        cs = S.kont(q); adv = S.breite(q); k = kasten(cs)
-        w = S.vstamm if gross else S.stamm
-        xl, xr = k[0] + w / 2, k[2] - w / 2
-        if not gross:                               # u: rechter Stamm ohne Sporn
-            xr = schnitte(cs, hoehe * 0.6)[-1] - w / 2
-        yb = k[1] + w / 2
-        r = (xr - xl) * 0.5
-        rh = (xr - xl) * 0.40
-        yt = hoehe - w / 2
-        pfad = [(xl, hoehe), ("L", (xl, yb + r)), ecke((xl, yb + r), (xl, yb), (xl + r, yb)),
-                ecke((xl + r, yb), (xr, yb), (xr, yb + r)),
-                ("L", (xr, yt - rh)), ecke((xr, yt - rh), (xr, yt), (xr - rh, yt)),
-                ("L", (xr - rh - (xr - xl) * 0.22, yt))]
-        neu = strich(pfad, w, teile=3)
-        return neu, round(adv - (k[2] - (xr + w / 2)) + 0)
+        nh = NOTO_CH if gross else NOTO_XH
+        mass = hoehe / nh
+        xs = schnitte(S.kont("U" if gross else "u"), hoehe * 0.7)
+        ziel = (xs[1] - xs[0]) / mass
+        lo, hi = 100, 900
+        for _ in range(12):
+            mid = (lo + hi) / 2
+            c, _ = noto(u, mid, S.kursiv, 1.0)
+            if S.kursiv: c = S.auf(c)
+            xx = schnitte(c, nh * 0.7)
+            lo, hi = (mid, hi) if xx[1] - xx[0] < ziel else (lo, mid)
+        cs, adv = noto(u, (lo + hi) / 2, S.kursiv, mass)
+        if S.kursiv:
+            cs = S.auf(cs)
+        return cs, round(adv)
     raise KeyError(ch)
 
 
