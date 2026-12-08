@@ -229,8 +229,9 @@ U+FB50 …).
    Web?** Empfehlung ja; kaum Gebrauch, die Systemschrift reicht.
 4. **Gewicht Hebräisch: nach Senkrechtem (Klar = 360) oder nach dem Balken
    (Klar ≈ 430)?** Empfehlung: Senkrechtes; Probe ansehen.
-5. **Vietnamesisch in die Hausschrift?** Empfehlung ja, wenn es
-   vietnamesische Texte gibt; sonst später.
+5. **Latein im Haus ergänzen (Vietnamesisch, Pinyin, ʻ) statt mischen?**
+   Empfehlung ja; Mischen im Wort geht nicht. Messung und Probe:
+   `latein-erweiterung-2026-12-08.md`.
 
 ## Etappen nach Entscheid
 
@@ -239,4 +240,4 @@ U+FB50 …).
 | Z1 | Mac-ZIPs: Workflow baut Haus-ZIP (9 Dateien) und Noto-ZIPs je Sprache als Release-Anhang; `schriften-installieren.html` auf ZIP und Anleitung umstellen; einmal an einem Mac durchspielen, Bildschirmfotos | Sonnet |
 | M1 | `tools/noto_holen.py`; CJK ins Web: Stücke, `schriften-cjk.css`, `:lang` in `base.css`, Probe-Seite; Regel ins Design-System (CHANGELOG) | Opus |
 | M2 | Hebräisch, Georgisch in `tokens.css`; Word-Vorlagen: drei Schriftplätze | Sonnet |
-| V2 | Vietnamesisch in die Hausschrift | Opus |
+| V2 | Latein ergänzen: Haken, Horn, Stapelakzente, ʻ; 78 vietnamesische und 8 Pinyin-Zeichen, alle Schnitte, Variable, Kursive (`latein-erweiterung-2026-12-08.md`) | Opus |
