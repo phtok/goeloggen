@@ -259,6 +259,12 @@ Installieren; je Programm (Word, Pages, InDesign) wo die fremde Schrift
 eingetragen wird; die Downloads. Gemessene Werte erst nach Test 1; bis
 dahin als ‹vorläufig› markiert.
 
+**Gebaut 8. 12.:** https://werkzeuge.goetheanum.ch/schriften-mischen.html,
+PDF `assets/typografie/Spickzettel-Schriften-mischen.pdf`, gedruckt aus
+derselben Seite (`@media print`) mit
+`node tools/build_spickzettel_schriften_mischen.mjs`. Nach Test 1 die
+Werte in Seite und hier ersetzen, ‹vorläufig› entfernen, PDF neu bauen.
+
 ## Lizenz
 
 SIL Open Font License 1.1 für alle. Unverändert verwenden, selbst

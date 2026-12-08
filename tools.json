@@ -546,6 +546,17 @@
       "such": "Installieren Installer Setup App Windows Mac pkg exe Schrift Font Office Source Sans Kyrillisch Arabisch"
     },
     {
+      "slug": "schriften-mischen",
+      "cat": "schrift",
+      "status": "live",
+      "tag": "Spickzettel",
+      "title": "Schriften mischen",
+      "short": "Mischen",
+      "href": "schriften-mischen.html",
+      "desc": "Welcher Schnitt neben der Hausschrift steht: Chinesisch, Japanisch, Koreanisch, Hebräisch, Georgisch, am Mac und im Web, mit A4-PDF.",
+      "such": "Spickzettel Mischregel Schriftsystem Chinesisch Japanisch Koreanisch Hebräisch Georgisch CJK Noto PingFang Hiragino Apple SD Gothic Neo Word Pages InDesign Verbundschrift Mac PDF"
+    },
+    {
       "slug": "icons",
       "cat": "schrift",
       "status": "live",
