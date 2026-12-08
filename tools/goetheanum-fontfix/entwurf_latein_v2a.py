@@ -47,7 +47,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.fontBuilder import FontBuilder
 from fontTools.varLib.instancer import instantiateVariableFont
 import pathops
-from fontTools.pens.basePen import decomposeQuadraticSegment
+from fontTools.pens.basePen import decomposeQuadraticSegment, BasePen
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -308,6 +308,50 @@ def ecke(a, b, c, k=KAPPA):
             (c[0] + (b[0] - c[0]) * k, c[1] + (b[1] - c[1]) * k), c)
 
 
+# ── Noto Sans als Vorlage (OFL, sources/noto/) ──────────────────────────────
+
+NOTO = {False: os.path.join(HERE, "sources/noto/noto-sans-latin-ext-wght-normal.woff2"),
+        True: os.path.join(HERE, "sources/noto/noto-sans-latin-ext-wght-italic.woff2")}
+NOTO_XH, NOTO_CH = 536, 714
+# Armstärke ɣ (waagrecht, auf 450) je Noto-Gewicht, auf x-Höhe 500 gerechnet
+NOTO_ARM = [(300, 57), (400, 86), (500, 103), (600, 121), (700, 142), (800, 160)]
+UNTERLAENGE = None        # None: Noto massstäblich; sonst Boden in Einheiten (z. B. −234 = g)
+_noto_cache = {}
+
+
+class _KubischPen(BasePen):
+    """Zeichnet in Konturen des Entwurfs; quadratische Segmente exakt kubisch."""
+    def __init__(self):
+        super().__init__(None); self.out = []; self.cur = None
+    def _moveTo(self, p): self.cur = [("M", p)]
+    def _lineTo(self, p): self.cur.append(("L", p))
+    def _curveToOne(self, a, b, c): self.cur.append(("C", a, b, c))
+    def _qCurveToOne(self, q, p):
+        p0 = self.cur[-1][-1]
+        self.cur.append(("C", (p0[0] + 2 / 3 * (q[0] - p0[0]), p0[1] + 2 / 3 * (q[1] - p0[1])),
+                         (p[0] + 2 / 3 * (q[0] - p[0]), p[1] + 2 / 3 * (q[1] - p[1])), p))
+    def _closePath(self): self.out.append(self.cur); self.cur = None
+
+
+def noto_gewicht(arm):
+    """Noto-Gewicht, dessen Armstärke (auf x-Höhe 500) arm entspricht."""
+    t = NOTO_ARM
+    if arm <= t[0][1]: return t[0][0] - (t[0][1] - arm) * (100 / (t[1][1] - t[0][1]))
+    for (w0, a0), (w1, a1) in zip(t, t[1:]):
+        if arm <= a1: return w0 + (arm - a0) / (a1 - a0) * (w1 - w0)
+    return min(900, t[-1][0] + (arm - t[-1][1]) * (100 / (t[-1][1] - t[-2][1])))
+
+
+def noto(u, gewicht, kursiv, mass):
+    """Kontur und Vorschub von Noto Sans u am Gewicht, gleichmässig mal mass."""
+    key = (round(gewicht), kursiv)
+    if key not in _noto_cache:
+        _noto_cache[key] = instantiateVariableFont(TTFont(NOTO[kursiv]), {"wght": max(100, min(900, gewicht))})
+    ft = _noto_cache[key]; g = ft.getBestCmap()[u]
+    pen = _KubischPen(); ft.getGlyphSet()[g].draw(pen)
+    return abb(pen.out, lambda p: (p[0] * mass, p[1] * mass)), ft["hmtx"][g][0] * mass
+
+
 # ── Schnitt: Masse und Teile ────────────────────────────────────────────────
 
 class Schnitt:
@@ -538,41 +582,22 @@ def afrika(S, u):
         hk = S.unterhaken(xm, w, links=True, w=w)
         verschub = max(0, xs[0] * 0.55 - kasten(hk)[0])
         return schieb(cs + hk, verschub, 0), round(adv + verschub)
-    if u in (0x263, 0x194):                         # ɣ Ɣ: eine Linie, Proportionen nach Noto Sans
-        # Die erste Diagonale läuft gerade durch die Kreuzung, wird zur Kurve,
-        # schlägt die Schlaufe und steigt als zweite Diagonale wieder auf.
-        # Gemessen an Noto Sans ɣ (x-Höhe 536): Kreuzung bei 0,19 x-Höhe,
-        # Schlaufe bis −0,44 x-Höhe, breiteste Stelle (0,44 x-Höhe) bei −0,19,
-        # Strich im Bogen 0,9, am Boden 0,7 der Armstärke.
+    if u in (0x263, 0x194):                         # ɣ Ɣ: Noto Sans, übernommen
+        # Form von Noto Sans, gleichmässig auf die x-Höhe (Ɣ: Versalhöhe) des
+        # Hauses; Gewicht so gewählt, dass die Arme so stark sind wie die des
+        # Haus-v. Unterlänge: UNTERLAENGE (None = massstäblich).
         gross = u == 0x194
-        q = "V" if gross else "v"
-        hoehe = S.ch if gross else S.xh
-        x = S.xh
-        cs = S.kont(q); adv = S.breite(q)
-        xs = schnitte(cs, hoehe * 0.9)
-        la, ra, wa = (xs[0] + xs[1]) / 2, (xs[-2] + xs[-1]) / 2, xs[1] - xs[0]
-        xm = (la + ra) / 2
-        yc = 0.19 * x
-        dx, dy = xm - la, yc - hoehe * 0.9
-        n = math.hypot(dx, dy); d = (dx / n, dy / n)   # Diagonale nach unten rechts
-        w = wa * abs(d[1])                             # senkrechte Armstärke
-        wb = w * 0.70                                  # am Boden
-        yB = -0.46 * x + wb / 2                        # Mittellinie am Boden
-        wr = w * 0.88
-        halb = max(0.22 * x - wr / 2, wr / 2 + 0.065 * x)   # Mittellinie an der breitesten Stelle; Innenraum offen
-        yR = -0.19 * x
-        tA = (yc - 0.06 * x) / abs(d[1])               # gerade bis knapp über die Grundlinie
-        A = (xm + d[0] * tA, yc + d[1] * tA)
-        top = (la - d[0] * (w + hoehe * 0.1) / abs(d[1]), hoehe + w)
-        k1 = (A[1] - yR) * 0.55
-        z1 = [top, ("L", (xm, yc)), ("L", A),
-              ("C", (A[0] + d[0] * k1 / abs(d[1]), A[1] - k1), (xm + halb, yR + (A[1] - yR) * 0.45), (xm + halb, yR)),
-              ("C", (xm + halb, yR - (yR - yB) * 0.58), (xm + halb * 0.58, yB), (xm, yB))]
-        sp = lambda p: (2 * xm - p[0], p[1])
-        z2 = [sp(z1[0])] + [(g[0],) + tuple(sp(p) for p in g[1:]) for g in z1[1:]]
-        bw = [w, w * 0.96, w * 0.93, wr, wb]
-        neu = kappen(strich(z1, bw, teile=3) + strich(z2, bw, teile=3), ymax=hoehe)
-        return neu, adv
+        mass = (S.ch / NOTO_CH) if gross else (S.xh / NOTO_XH)
+        xs = schnitte(S.kont("v"), S.xh * 0.9)
+        arm = (xs[1] - xs[0]) * 500 / S.xh
+        cs, adv = noto(u, noto_gewicht(arm), S.kursiv, mass)
+        if S.kursiv:
+            cs = S.auf(cs)
+        if UNTERLAENGE is not None:
+            boden = kasten(cs)[1]
+            f = UNTERLAENGE / boden
+            cs = abb(cs, lambda p: (p[0], p[1] * f if p[1] < 0 else p[1]))
+        return cs, round(adv)
     if u in (0x28B, 0x1B2):                         # ʋ Ʋ
         gross = u == 0x1B2
         q = "U" if gross else "u"
