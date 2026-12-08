@@ -192,9 +192,8 @@ Download von Chinesisch, Japanisch, Koreanisch überflüssig.
 | Deutlich | PingFang Medium | Hiragino Sans W5 | Apple SD Gothic Neo Medium |
 | Laut | PingFang Semibold | Hiragino Sans W6 | Apple SD Gothic Neo SemiBold |
 
-Geschätzt, nicht gemessen: Die Dateien liegen nur auf einem Mac.
-`tools/goetheanum-fontfix/proof_schriftsysteme_mischregel.py` misst sie
-dort mit wenigen Zeilen Umbau.
+Geschätzt, nicht gemessen: Die Dateien liegen nur auf einem Mac
+(`/System/Library/Fonts`); messen wie § Gewichte, an einem Mac.
 
 Grenzen: Die Apple-Schriften laufen nur auf Apple-Geräten (Lizenz), also
 nicht im Web; dort bleibt Noto. Web und Druck sehen darum leicht
