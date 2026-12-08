@@ -1,35 +1,52 @@
-# Entscheidvorlage: weitere Schriftsysteme neben der Hausschrift
+# Mischregel: Noto neben der Hausschrift
 
-Stand 7. 12. 2026. Frage des Inhabers: ‹Wie bauen wir die am besten ein?
-Was empfiehlt sich im Zusammenspiel mit der Hausschrift für Chinesisch,
-Japanisch, … Noto? Welche Dicken?› Vorgängerin:
-`docs/befunde/schriftsysteme-3.0-2026-11-26.md` (Kyrillisch im Haus,
-Arabisch als Schwesterdatei, Griechisch in Source Sans 3). Keine
-Fontdatei im Repo, solange nicht entschieden.
+Stand 8. 12. 2026 (erste Fassung 7. 12. als Bauvorlage). Frage des
+Inhabers: ‹Wie bauen wir die am besten ein? Was empfiehlt sich im
+Zusammenspiel mit der Hausschrift für Chinesisch, Japanisch, … Noto?
+Welche Dicken?› Entscheid 8. 12. (‹em›): **keine eigene Schrift**, sondern
+eine Mischregel mit Noto, unverändert, frei (OFL); das Haus legt nur
+Gewicht, Grösse und Sprache fest. Ausnahme bleibt Goetheanum Arabisch
+(Cairo ist eine Titillium-Schwester, `schriftsysteme-3.0-2026-11-26.md`).
 
-Probe: `schriftsysteme-weitere-probe-1280.png` und `-375.png` (Bau
-`tools/goetheanum-fontfix/proof_schriftsysteme_weitere.py`, Noto-Dateien
-aus github.com/google/fonts, Stand 7. 12.).
+Proben: `schriftsysteme-mischregel-probe-1280.png` und `-375.png`
+(Chinesisch, Japanisch, Koreanisch in allen fünf Schnitten, Teilstücke von
+Google; `tools/goetheanum-fontfix/proof_schriftsysteme_mischregel.py`),
+`schriftsysteme-weitere-probe-1280.png` und `-375.png` (alle Systeme;
+`proof_schriftsysteme_weitere.py`). Keine Fontdatei im Repo, solange nicht
+entschieden.
 
-## Empfehlung (das Wichtigste zuerst)
+## Die Regel
 
-| System | Begleitschrift | Web | Office/Installer | Stufe |
-|---|---|---|---|---|
-| **Hebräisch** | Noto Sans Hebrew | Schwesterdatei, `unicode-range` | im Installer | 1 |
-| **Georgisch** | Noto Sans Georgian | Schwesterdatei, `unicode-range` | im Installer | 1 |
-| **Armenisch** | Noto Sans Armenian | Schwesterdatei, `unicode-range` | im Installer | 1 |
-| **Thai** | Noto Sans Thai | Schwesterdatei, `unicode-range` | im Installer | 1 |
-| **Devanagari** (Hindi) | Noto Sans Devanagari | Schwesterdatei, `unicode-range` | im Installer | 1 |
-| **Japanisch, Chinesisch (vereinfacht, traditionell), Koreanisch** | Noto Sans CJK (= Source Han Sans) | je Sprache eine Datei, in Teilstücke geschnitten, wahl über `lang` | Office: Systemschrift; Installer nur auf Wunsch | 2 |
-| **Vietnamesisch** | keine: Lateinisch, gehört **in die Hausschrift** | – | – | 3.0 |
+| System | Schrift | Leise | Ruhig | Klar | Deutlich | Laut | Grösse | Wahl |
+|---|---|--:|--:|--:|--:|--:|--:|---|
+| Chinesisch vereinfacht | Noto Sans SC | 280 | 335 | 400 | 530 | 660 | 100 % | `lang="zh-Hans"` |
+| Chinesisch traditionell | Noto Sans TC | 280 | 335 | 400 | 530 | 660 | 100 % | `lang="zh-Hant"` |
+| Japanisch | Noto Sans JP | 280 | 335 | 400 | 530 | 660 | 100 % | `lang="ja"` |
+| Koreanisch | Noto Sans KR | 265 | 330 | 390 | 510 | 650 | 100 % | `lang="ko"` |
+| Hebräisch | Noto Sans Hebrew | 215 | 295 | 360 | 475 | 570 | 93 % | Zeichen |
+| Georgisch | Noto Sans Georgian | 250 | 322 | 372 | 495 | 587 | 93 % | Zeichen |
+| Armenisch | Noto Sans Armenian | 255 | 323 | 373 | 520 | 633 | 93 % | Zeichen |
+| Thai | Noto Sans Thai | 255 | 323 | 373 | 500 | 595 | 93 % | Zeichen |
+| Devanagari | Noto Sans Devanagari | 275 | 343 | 400 | 545 | 640 | 97 % | Zeichen |
+| Griechisch | Source Sans 3 (wie bisher) | | | | | | | Zeichen |
+| Arabisch | Goetheanum Arabisch (wie bisher) | | | | | | | Zeichen |
 
-Immer **Sans**, nie Serif: die Hausschrift ist eine Grotesk; Noto Serif
-CJK (Mincho/Song) wäre ein zweiter Ton.
+Zahlen: Noto-Gewicht mit gleichem Stamm wie der Hausschnitt (gemessen,
+§ Gewichte). Grösse: `size-adjust` auf die x-Höhe der Hausschrift
+(§ Grösse). Immer **Sans**, nie Serif (Mincho/Song wäre ein zweiter Ton).
 
-Bau wie Goetheanum Arabisch (A1, `build_arabisch.py`): Noto umbenennen
-(‹Goetheanum Hebräisch› usw.), die Achse per `avar` auf die Hausachse
-190–725 legen, damit gleiche Zahl gleichen Stamm heisst, fünf statische
-Schnitte mit den Hausnamen für Office.
+**Office** kennt nur benannte Schnitte. Nächster Schnitt je Hausschnitt:
+
+| Hausschnitt | CJK (Noto Sans CJK, Adobe) | Alphabete (Noto, Google) |
+|---|---|---|
+| Leise | Light 300 | Light 300 |
+| Ruhig | DemiLight 350 | Light 300 |
+| Klar | Regular 400 | Regular 400 |
+| Deutlich | Medium 500 | Medium 500 |
+| Laut | Bold 700 | SemiBold 600 |
+
+Keine Grössenanpassung in Office: Hebräisch, Georgisch, Armenisch und
+Thai stehen dort rund 7 % grösser als im Web.
 
 ## Gewichte, gemessen
 
@@ -50,8 +67,9 @@ Zahlen in den Spalten ausser ‹Haus l›: Noto-wght mit gleichem Stamm.
 - **Klar = Noto 400** für CJK und Devanagari, die anderen 360–390. Die
   Antwort auf ‹welche Dicken›: Leise ≈ 250–280, Ruhig ≈ 330, Klar ≈ 400,
   Deutlich ≈ 500–530, Laut ≈ 600–660, je System genau nach Tabelle.
-- Ohne `avar` setzt der Browser die Hauszahl 1:1 (440 → Noto 440):
-  CJK wäre in Klar 11 % zu dick, Hebräisch 23 %. Darum die Abbildung.
+- Ohne Regel setzt der Browser die Hauszahl 1:1 (440 → Noto 440):
+  CJK wäre in Klar 11 % zu dick, Hebräisch 23 %. Darum je Hausschnitt
+  eine eigene Datei im Gewicht der Regel.
 - CJK, waagrecht (一): 82 bei 400 gegen 81 senkrecht, also gleich.
   Die Haus-Querlinie (H) ist 0,89 des Stamms; das fällt nicht ins Gewicht.
 - Hebräisch hat dicke Senkrechte (ו 92 bei 400) und dünnere Waagrechte
@@ -77,69 +95,54 @@ Gemessen an Noto 400, Haus Klar:
 
 ## Einbau Web
 
-**Alphabete (Stufe 1)** wie Arabisch in `design-system/tokens.css`: je ein
-`@font-face` mit Familie ‹Goetheanum› und `unicode-range` des Systems, dazu
-dieselbe Datei als ‹Goetheanum Hebräisch› usw. hinter Source Sans 3 in
-`--font-text`. Lädt nur, wo das System auf der Seite steht. woff2 der
-ganzen Noto-Variable (wght und wdth, gemessen):
+Google liefert jede Noto-Familie in jedem Gewicht als fertige statische
+Datei, in Teilstücke geschnitten (`fonts.googleapis.com/css2`, geprüft
+8. 12. mit SC 280/400/530/660 und Hebrew 360/570). Das Haus lädt genau die
+Gewichte der Regel **einmal** herunter und hostet sie unverändert selbst.
+Nicht vom Google-Server einbinden: das übermittelt die IP-Adresse der
+Lesenden (LG München I, 20. 1. 2022, 3 O 17493/20).
 
-| Datei | woff2 |
-|---|--:|
-| Hebrew | 59 KB |
-| Thai | 108 KB |
-| Armenian | 113 KB |
-| Georgian | 128 KB |
-| Devanagari | 264 KB |
-
-Mit nur der wght-Achse (wdth fest 100) wird jede kleiner.
-
-**CJK (Stufe 2)** ist anders:
-
-1. **Grösse:** woff2 der ganzen Variable JP 4,3 MB, KR 3,9 MB, TC 5,4 MB,
-   SC 7,8 MB. Ganz geladen untragbar. Google schneidet JP in **124
-   Teilstücke** (`unicode-range`, nach Häufigkeit); Stichprobe 18–84 KB je
-   Stück. Zwei japanische Sätze brauchen 13 Stücke.
-2. **Eine Zeichennummer, vier Formen:** 骨 oder 直 sehen in SC, TC, JP, KR
-   verschieden aus, haben aber dieselbe Nummer. `unicode-range` kann sie
-   nicht trennen. Wahl über die Sprache: eigene Familien ‹Goetheanum
-   Japanisch›, ‹… Chinesisch›, ‹… Chinesisch traditionell›, ‹… Koreanisch›,
-   und in `base.css` `:lang(ja)`, `:lang(zh-Hans)` … die passende hinter
-   ‹Goetheanum› in `--font-display` und `--font-text`. Pflicht dann: jede
-   CJK-Seite trägt `lang`.
-3. **Selbst hosten, nicht von Google laden.** Das Haus hostet alle
-   Schriften selbst; Google Fonts vom Google-Server übermittelt die
-   IP-Adresse (LG München I, 20. 1. 2022, 3 O 17493/20). Die Teilstücke
-   baut fontTools aus der umbenannten Datei nach Googles Schnittgrenzen.
-   Ergebnis: rund 120 Dateien je Sprache im Repo, je Schnitt-Achse eine.
-4. Satz: CJK-Klammern （） sind Geviertzeichen und lassen weite Lücken um
-   Lateinisches (Probe). `text-spacing-trim` in `base.css` für `:lang(ja,
-   zh)` schliesst sie (Chromium ab 123); ältere Browser setzen wie heute.
+- **Alphabete** in `design-system/tokens.css`, wie Arabisch: `@font-face`
+  mit Familie ‹Goetheanum›, `font-weight` = Hausschnitt, Datei = Noto im
+  Gewicht der Regel, `unicode-range` und `size-adjust` aus der Regel,
+  dieselben Overrides (`ascent 75 % / descent 25 %`). Lädt nur, wo das
+  System auf der Seite steht. Hebräisch: 5 Teilstücke, 45 KB je Schnitt.
+- **CJK** in einer eigenen Datei `design-system/schriften-cjk.css`, nur auf
+  Seiten mit `lang` zh/ja/ko eingebunden (rund 100 `@font-face` je Sprache
+  und Schnitt wären für jede Seite zu viel CSS). Familie je Sprache
+  (‹Noto Sans SC› …), in `base.css` per `:lang(zh-Hans)` usw. hinter
+  ‹Goetheanum› in `--font-display` und `--font-text`. Gleiche
+  Zeichennummer, andere Form (直 骨 角 誤 写, letzte Zeile der Probe):
+  ohne `lang` trifft der Browser die falsche Form.
+- **Menge, gemessen:** Noto Sans SC 400 sind 101 Stücke, zusammen 2,3 MB
+  im Repo je Schnitt; vier Sprachen in fünf Schnitten rund 45 MB. Eine
+  Seite lädt nur, was sie braucht: der Probesatz rund 0,5 MB je Schnitt
+  (die häufigen Zeichen liegen in den ersten Stücken), danach aus dem
+  Zwischenspeicher.
+- **Satz:** CJK-Klammern （） sind Geviertzeichen; `text-spacing-trim` in
+  `base.css` für `:lang(zh, ja)` schliesst die Lücke (Chromium ab 123).
+- Ein Skript holt CSS und Stücke und schreibt die Regeln
+  (`tools/noto_holen.py`, nach Entscheid); kein Schriftbau.
 
 ## Office und Installer
 
-- **Alphabete:** fünf statische Schnitte je System, klein (Arabisch: 164 KB je Schnitt), mit
-  den Hausnamen, wie Goetheanum Arabisch; im Installer zur Auswahl. Word
-  setzt Hebräisch, Thai und Devanagari in den Schriftplatz ‹Komplexe
-  Skripts›, Georgisch und Armenisch in ‹Latein›; die Vorlagen müssen den
-  Platz füllen.
-- **CJK:** Office hat einen eigenen Platz ‹Asiatischer Text› und füllt ihn
-  aus dem System (Windows: Microsoft YaHei/JhengHei, Yu Gothic, Malgun
-  Gothic; Mac: PingFang, Hiragino, Apple SD Gothic Neo). Statische
-  CJK-Schnitte wären je Schnitt und Sprache in der Grössenordnung der
-  Variable (10–18 MB, nicht einzeln gemessen), fünf Schnitte mal vier
-  Sprachen ein Paket von mehreren hundert MB. Empfehlung: im Installer
-  nicht standardmässig; auf Wunsch ein eigenes Paket je Sprache.
+- Word hat je Text drei Plätze: ‹Latein› (Hausschrift; dort auch
+  Georgisch und Armenisch), ‹Asiatischer Text› (CJK), ‹Komplexe Skripts›
+  (Hebräisch, Thai, Devanagari, Arabisch). Die Office-Vorlagen füllen die
+  Plätze nach der Regel.
+- Ohne installierte Noto nimmt Office die Systemschrift (Windows:
+  Microsoft YaHei/JhengHei, Yu Gothic, Malgun Gothic; Mac: PingFang,
+  Hiragino, Apple SD Gothic Neo). Das ist lesbar, aber nicht abgestimmt.
+- Installer: Noto zur Auswahl je System, unverändert, mit OFL-Text.
+  Alphabete klein; CJK je Sprache mehrere Schnitte zu je rund 16 MB
+  (Adobe-OTF, nicht einzeln gemessen), darum nicht standardmässig.
 
 ## Lizenz
 
-Alle Noto-Dateien: SIL Open Font License 1.1. Ändern, umbenennen,
-einbetten, mitliefern erlaubt; OFL-Text mitliefern.
-- Noto Sans Hebrew, Thai, Georgian, Armenian, Devanagari: ‹Copyright The
-  Noto Project Authors›, **kein** reservierter Name.
-- Noto Sans CJK: ‹(c) Adobe, with Reserved Font Name ‹Source››. Eine
-  geänderte Fassung (avar, Teilstücke) darf nicht ‹Source› heissen;
-  ‹Goetheanum Japanisch› ist erlaubt. ‹Noto› ist kein reservierter Name,
-  aber Marke von Google: umbenennen wie bei Arabisch.
+SIL Open Font License 1.1 für alle. Unverändert verwenden, selbst
+hosten, einbetten, mitliefern ist erlaubt; OFL-Text beilegen. Weil wir
+nichts ändern, entfällt das Umbenennen (‹Source› ist bei Noto CJK ein
+reservierter Name, betrifft nur geänderte Fassungen).
 
 ## Vietnamesisch: Lücke in der Hausschrift
 
@@ -169,12 +172,12 @@ U+FB50 …).
 
 ## Zu entscheiden, je eine Frage
 
-1. **Zuerst Chinesisch (vereinfacht und traditionell), selbst gehostet in
-   Teilstücken, Wahl über `lang`?** Empfehlung ja: das einzige
-   nicht-lateinische System, das am Goetheanum selbst gedolmetscht wird.
-   Japanisch und Koreanisch im selben Bau, sobald er steht.
-2. **Hebräisch und Georgisch als Schwesterdateien wie Arabisch; Thai,
-   Devanagari, Armenisch nicht?** Empfehlung ja. Klein, eine Etappe.
+1. **Mischregel so festschreiben (Tabelle oben) und zuerst für Chinesisch
+   einbauen, vereinfacht und traditionell?** Empfehlung ja: Chinesisch
+   wird am Goetheanum gedolmetscht; Japanisch und Koreanisch im selben
+   Zug, Hebräisch und Georgisch danach in `tokens.css`.
+2. **Thai, Devanagari, Armenisch: nur in der Regel, nicht einbauen?**
+   Empfehlung ja; kaum Gebrauch, die Systemschrift reicht.
 3. **Gewicht Hebräisch: nach Senkrechtem (Klar = 360) oder nach dem Balken
    (Klar ≈ 430)?** Empfehlung: Senkrechtes, wie bei allen Systemen; Probe
    ansehen.
@@ -185,6 +188,6 @@ U+FB50 …).
 
 | Etappe | Inhalt | Modell |
 |---|---|---|
-| S1 | Chinesisch SC und TC, dann JP und KR: umbenennen, `avar`, Teilstücke, `:lang` in `base.css`, Probe-Seite | Opus |
-| S2 | Hebräisch, Georgisch: umbenennen, `avar` nach Tabelle, fünf Schnitte, Installer, `tokens.css`, Probe | Opus |
+| M1 | `tools/noto_holen.py`; CJK: Stücke holen, `schriften-cjk.css`, `:lang` in `base.css`, Probe-Seite; Regel ins Design-System (CHANGELOG) | Opus |
+| M2 | Hebräisch, Georgisch in `tokens.css`; Office-Vorlagen: drei Schriftplätze; Installer-Auswahl | Sonnet |
 | V2 | Vietnamesisch in die Hausschrift, alle Schnitte, Variable, Kursive | Opus |
