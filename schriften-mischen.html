@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+<title>Schriften mischen · Goetheanum</title>
+<meta name="description" content="Spickzettel: welcher Schnitt für Chinesisch, Japanisch, Koreanisch, Hebräisch und Georgisch neben der Hausschrift, am Mac und im Web." />
+<link rel="icon" type="image/svg+xml" href="assets/favicons/kreis-blau/favicon.svg" />
+<link rel="stylesheet" href="design-system/tokens.css" />
+<link rel="stylesheet" href="design-system/base.css" />
+<link rel="stylesheet" href="design-system/nav.css" />
+<style>
+  .hero{padding-block:clamp(40px,7vw,72px) var(--s8)}
+  .hero h1{font-family:var(--font);font-weight:var(--w-deutlich);font-size:clamp(30px,5.2vw,52px);max-width:18ch;text-wrap:balance}
+  .hero .lede{margin-top:var(--s6);color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.55;max-width:58ch;text-wrap:balance}
+  .shead h2{text-wrap:balance}
+  .tab{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tab table{min-width:100%;font-size:var(--t-small)}
+  .tab th{vertical-align:bottom}
+  .tab th small{display:block;font-weight:400;color:var(--muted)}
+  .tab td:first-child,.tab th:first-child{position:sticky;left:0;background:var(--paper)}
+  .tab td,.tab th{white-space:nowrap;hyphens:manual}
+  .badge{margin-top:var(--s1)}
+  .hinweis{margin-top:var(--s3);color:var(--muted);font-family:var(--font-text);font-size:var(--t-small)}
+  .prog{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .prog h3{font-size:var(--t-h3);margin-bottom:var(--s2)}
+  .prog p,.prog li{font-family:var(--font-text);font-size:var(--t-small);line-height:1.5}
+  .prog ul{margin:0;padding-left:1.1em}
+  ol.schritte{font-family:var(--font-text);margin:0;padding-left:1.4em;max-width:min(var(--measure-text),100%)}
+  ol.schritte li{margin-bottom:var(--s2)}
+  .dl{display:flex;flex-wrap:wrap;gap:var(--s2)}
+  .nur-druck{display:none}
+
+  @page{size:A4;margin:10mm 13mm}
+  @media print{
+    body{font-size:10pt}
+    .dsnav,.dsnav-drawer,.dsnav-backdrop,.dsnav-onpage,.dsnav-invite,.ds-footer,.nur-web,.skip{display:none!important}
+    .nur-druck{display:block}
+    .wrap{max-width:none;padding:0}
+    .hero{padding:0 0 3mm}
+    .hero h1{font-size:20pt;max-width:none}
+    .hero .lede{margin-top:2mm;font-size:10.5pt}
+    main section{padding:3mm 0;break-inside:avoid}
+    .hero{border-top:0}
+    .shead{margin-bottom:2mm}
+    .shead h2{font-size:13pt}
+    .tab{overflow:visible}
+    .tab table{font-size:9pt}
+    th,td{padding:1mm 2mm}
+    .badge{font-size:7.5pt}
+    .hinweis,.prog p,.prog li,ol.schritte{font-size:9pt}
+    .prog{grid-template-columns:repeat(3,1fr);gap:4mm}
+    .prog h3{font-size:10.5pt;margin-bottom:1mm}
+    .card{padding:3mm 4mm}
+    ol.schritte li{margin-bottom:1mm}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<script src="design-system/nav.js" data-root="./" data-variant="werkzeug"></script>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="kicker">Spickzettel</span>
+    <h1>Schriften mischen</h1>
+    <p class="lede">Welcher Schnitt neben der Hausschrift steht, wenn Chinesisch, Japanisch, Koreanisch, Hebräisch oder Georgisch im Text vorkommt.</p>
+  </section>
+
+  <section id="mac">
+    <div class="shead"><h2>Am Mac</h2></div>
+    <div class="tab" tabindex="0" role="region" aria-label="Schnitte am Mac">
+      <table>
+        <thead>
+          <tr>
+            <th>Hausschnitt</th>
+            <th>Chinesisch<small>PingFang SC, TC</small><span class="badge">vorläufig</span></th>
+            <th>Japanisch<small>Hiragino Sans</small><span class="badge">vorläufig</span></th>
+            <th>Koreanisch<small>Apple SD Gothic Neo</small><span class="badge">vorläufig</span></th>
+            <th>Hebräisch<small>Noto Sans Hebrew</small></th>
+            <th>Georgisch<small>Noto Sans Georgian</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Klar</th><td>Regular</td><td>W4</td><td>Regular</td><td>Regular</td><td>Regular</td></tr>
+          <tr><th scope="row">Deutlich</th><td>Medium</td><td>W5</td><td>Medium</td><td>Medium</td><td>Medium</td></tr>
+          <tr><th scope="row">Laut</th><td>Semibold</td><td>W6</td><td>SemiBold</td><td>SemiBold</td><td>SemiBold</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hinweis">Klar normal, Laut mit&nbsp;⌘B. Deutlich steht als eigene Schrift im&nbsp;Menü. Leise und Ruhig haben am Mac keine Entsprechung.</p>
+  </section>
+
+  <section id="programme">
+    <div class="shead"><h2>Wo eintragen</h2></div>
+    <div class="prog">
+      <div class="card soft">
+        <h3>Word</h3>
+        <ul>
+          <li>Format › Schriftart, einmal in der Vorlage.</li>
+          <li>Latein: Goetheanum Schrift</li>
+          <li>Asiatischer Text: Chinesisch, Japanisch, Koreanisch</li>
+          <li>Komplexe Skripts: Hebräisch</li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <h3>Pages, Keynote</h3>
+        <ul>
+          <li>Ohne Zutun springt die Systemschrift ein.</li>
+          <li>Noto: als Absatzstil auf den fremdsprachigen Absatz.</li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <h3>InDesign</h3>
+        <ul>
+          <li>Schrift › Verbundschriften: Hausschrift und fremde Schrift.</li>
+          <li>Hebräisch, Georgisch auf 93&nbsp;%.</li>
+          <li>Im Absatzformat speichern.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="installieren">
+    <div class="shead"><h2>Installieren</h2></div>
+    <ol class="schritte">
+      <li>ZIP laden und öffnen.</li>
+      <li>Alle Dateien markieren (⌘A), Doppelklick.</li>
+      <li>In der Schriftsammlung ‹Installieren›, dann die Programme neu starten.</li>
+    </ol>
+    <p class="hinweis">Alte Fassung: in der Schriftsammlung ‹Goetheanum› suchen, alte Einträge löschen.</p>
+  </section>
+
+  <section id="web">
+    <div class="shead"><h2>Im Web</h2></div>
+    <div class="tab" tabindex="0" role="region" aria-label="Gewichte im Web">
+      <table>
+        <thead>
+          <tr><th>Schrift</th><th class="num">Leise</th><th class="num">Ruhig</th><th class="num">Klar</th><th class="num">Deutlich</th><th class="num">Laut</th><th class="num">Grösse</th><th>Auswahl</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Noto Sans SC, TC</th><td class="num">280</td><td class="num">335</td><td class="num">400</td><td class="num">530</td><td class="num">660</td><td class="num">100&nbsp;%</td><td><code>lang="zh-Hans"</code>, <code>zh-Hant</code></td></tr>
+          <tr><th scope="row">Noto Sans JP</th><td class="num">280</td><td class="num">335</td><td class="num">400</td><td class="num">530</td><td class="num">660</td><td class="num">100&nbsp;%</td><td><code>lang="ja"</code></td></tr>
+          <tr><th scope="row">Noto Sans KR</th><td class="num">265</td><td class="num">330</td><td class="num">390</td><td class="num">510</td><td class="num">650</td><td class="num">100&nbsp;%</td><td><code>lang="ko"</code></td></tr>
+          <tr><th scope="row">Noto Sans Hebrew</th><td class="num">215</td><td class="num">295</td><td class="num">360</td><td class="num">475</td><td class="num">570</td><td class="num">93&nbsp;%</td><td>Zeichen</td></tr>
+          <tr><th scope="row">Noto Sans Georgian</th><td class="num">250</td><td class="num">322</td><td class="num">372</td><td class="num">495</td><td class="num">587</td><td class="num">93&nbsp;%</td><td>Zeichen</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hinweis">Immer Sans, nie Serif. Selbst hosten, nicht von Google einbinden.</p>
+  </section>
+
+  <section id="downloads" class="nur-web">
+    <div class="shead"><h2>Downloads</h2></div>
+    <div class="dl">
+      <a class="btn primary" href="assets/typografie/Spickzettel-Schriften-mischen.pdf" download>Spickzettel als PDF</a>
+      <a class="btn" href="schriften-installieren.html">Hausschrift</a>
+      <a class="btn" href="https://fonts.google.com/noto/specimen/Noto+Sans+Hebrew">Noto Sans Hebrew</a>
+      <a class="btn" href="https://fonts.google.com/noto/specimen/Noto+Sans+Georgian">Noto Sans Georgian</a>
+    </div>
+    <p class="hinweis">Chinesisch, Japanisch, Koreanisch: am Mac vorhanden, kein Download.</p>
+  </section>
+
+  <p class="nur-druck hinweis">werkzeuge.goetheanum.ch/schriften-mischen.html · Hausschrift: werkzeuge.goetheanum.ch/schriften-installieren.html · Noto:&nbsp;fonts.google.com/noto · Chinesisch, Japanisch, Koreanisch am Mac vorhanden.</p>
+
+</main>
+
+<footer class="ds-footer">
+  <div class="wrap frow">
+    <span><strong>Goetheanum Grafik</strong></span>
+    <span><a href="design-system/">Design-System</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
