@@ -543,28 +543,33 @@ def zeichen_bauen(S, u):
 
     for m in rest:
         neben = bool(obere) and obere[0] == 0x302 and erster is not None and m in (0x301, 0x300, HOOK)
+        # Paare mit dem Zirkumflex nach Noto Sans (ấ ầ ẩ, gemessen): der Zirkumflex
+        # bleibt mittig; Akut und Haken rechts oben, der Gravis links oben; der
+        # zweite Akzent halb so breit wie der Zirkumflex, der Haken auf 74 %.
         if m == HOOK:
-            form, (bw, bh) = S.haken(gross, 0.86 if neben else 1.0)
+            form, (bw, bh) = S.haken(gross, 0.74 if neben else 1.0)
         else:
             form, (bw, bh) = S.akzentform(ud.normalize("NFC", ("A" if gross else "a") + chr(m)), gross)
-            if neben:                               # neben dem Zirkumflex: kürzer, Paar bleibt kompakt
-                form = kuerzen(form, 0.72)
+            if neben:
+                zb = erster[2] - erster[0]
+                form = kuerzen(form, min(1.0, 0.49 * zb / bw))
                 k = kasten(form); bw, bh = k[2] - k[0], k[3] - k[1]
         if erster is None:                          # einzeln: auf der Achse
             x = achse - bw / 2 + (bw * 0.06 if m == HOOK else 0)
             y = fuss
-        elif obere[0] == 0x302 and m in (0x301, 0x300, HOOK):   # neben dem Zirkumflex
-            # Zirkumflex nach links, damit das Paar über dem Buchstaben steht
-            zk = S.teile(vorbild_ch, unten=oben + 5)[1]
-            links = bw * 0.30
-            cs = [c for c in cs if c not in zk] + schieb(zk, -links, 0)
-            erster = (erster[0] - links, erster[1], erster[2] - links, erster[3])
-            x = erster[2] - bw * 0.40
-            y = erster[1] + (erster[3] - erster[1]) * (0.40 if m != HOOK else 0.28)
-            luecke = S.akstrich * 0.6
-            neu = schieb(form, x, y)
-            while abstand(neu, schieb(zk, -links, 0)) < luecke:
-                x += 4; neu = schieb(form, x, y)
+        elif neben:
+            zb, zh = erster[2] - erster[0], erster[3] - erster[1]
+            if m == 0x300:                          # Gravis links
+                x = erster[0] + 0.135 * zb - bw
+            else:                                   # Akut, Haken rechts
+                x = erster[2] - (0.155 if m == HOOK else 0.13) * zb
+            y = erster[1] + (0.66 if m == HOOK else 0.68) * zh
+            zk = S.teile(vorbild_ch, unten=oben + 5)[1]   # Mindestabstand zum Zirkumflex
+            r = -1 if m == 0x300 else 1
+            for _ in range(60):
+                if abstand(schieb(form, x, y), zk) >= S.akstrich * 0.38:
+                    break
+                x += 3 * r; y += 1.5
         else:                                       # darüber (Tilde/Zirkumflex, Breve, Trema)
             x = (erster[0] + erster[2]) / 2 - bw / 2
             y = erster[3] + luft
