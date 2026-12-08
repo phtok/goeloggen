@@ -238,15 +238,17 @@ def _teile(p0, p1, p2, p3, t=0.5):
 
 
 def _versetz(seg, d):
-    """Kubisches Segment um d nach links versetzen (Kontrollpolygon)."""
+    """Kubisches Segment um d nach links versetzen (Kontrollpolygon); d auch (d0, d1)."""
+    d0, d1 = d if isinstance(d, tuple) else (d, d)
+    dd = [d0 + (d1 - d0) * i / 3 for i in range(4)]
     pts = list(seg)
     # entartete Henkel ersetzen
     if math.dist(pts[0], pts[1]) < 1e-6: pts[1] = bezier(*seg, 0.01)
     if math.dist(pts[3], pts[2]) < 1e-6: pts[2] = bezier(*seg, 0.99)
     lines = []
-    for a, b in ((pts[0], pts[1]), (pts[1], pts[2]), (pts[2], pts[3])):
-        n = _norm(a, b)
-        lines.append(((a[0] + n[0] * d, a[1] + n[1] * d), (b[0] + n[0] * d, b[1] + n[1] * d)))
+    for i, (a, b) in enumerate(((pts[0], pts[1]), (pts[1], pts[2]), (pts[2], pts[3]))):
+        n = _norm(a, b); da, db = dd[i], dd[i + 1]
+        lines.append(((a[0] + n[0] * da, a[1] + n[1] * da), (b[0] + n[0] * db, b[1] + n[1] * db)))
     def schnitt(l1, l2):
         (x1, y1), (x2, y2) = l1; (x3, y3), (x4, y4) = l2
         den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
@@ -258,28 +260,33 @@ def _versetz(seg, d):
 
 
 def strich(pfad, w, teile=2):
-    """pfad: [p0, ("L", p) | ("C", c1, c2, p), ...] → geschlossene Kontur, stumpfe Enden."""
+    """pfad: [p0, ("L", p) | ("C", c1, c2, p), ...] → geschlossene Kontur, stumpfe Enden.
+    w: Strichstärke, oder Liste je Knoten (verjüngter Strich)."""
+    ws = list(w) if isinstance(w, (list, tuple)) else [w] * len(pfad)
     segs, cur = [], pfad[0]
-    for s in pfad[1:]:
+    for i, s in enumerate(pfad[1:]):
+        wa, wb = ws[i], ws[i + 1]
         if s[0] == "L":
-            segs.append(("L", cur, s[1])); cur = s[1]
+            segs.append(("L", cur, s[1], wa, wb)); cur = s[1]
         else:
-            seg = (cur, s[1], s[2], s[3])
-            stueck = [seg]
+            stueck = [((cur, s[1], s[2], s[3]), 0.0, 1.0)]
             for _ in range(teile - 1):
-                stueck = [h for x in stueck for h in _teile(*x)]
-            segs += [("C",) + x for x in stueck]; cur = s[3]
-    def seite(d, segs):
+                stueck = [(h, t0 + (t1 - t0) * j / 2, t0 + (t1 - t0) * (j + 1) / 2)
+                          for x, t0, t1 in stueck for j, h in enumerate(_teile(*x))]
+            segs += [("C",) + x + (wa + (wb - wa) * t0, wa + (wb - wa) * t1) for x, t0, t1 in stueck]
+            cur = s[3]
+    def seite(segs):
         out = []
         for s in segs:
             if s[0] == "L":
-                n = _norm(s[1], s[2])
-                out.append(("L", (s[1][0] + n[0] * d, s[1][1] + n[1] * d), (s[2][0] + n[0] * d, s[2][1] + n[1] * d)))
+                n = _norm(s[1], s[2]); da, db = s[3] / 2, s[4] / 2
+                out.append(("L", (s[1][0] + n[0] * da, s[1][1] + n[1] * da), (s[2][0] + n[0] * db, s[2][1] + n[1] * db)))
             else:
-                out.append(("C",) + _versetz(s[1:], d))
+                out.append(("C",) + _versetz(s[1:5], (s[5] / 2, s[6] / 2)))
         return out
-    links = seite(w / 2, segs)
-    rechts = seite(w / 2, [("L", s[2], s[1]) if s[0] == "L" else ("C", s[4], s[3], s[2], s[1]) for s in reversed(segs)])
+    links = seite(segs)
+    rechts = seite([("L", s[2], s[1], s[4], s[3]) if s[0] == "L" else ("C", s[4], s[3], s[2], s[1], s[6], s[5])
+                    for s in reversed(segs)])
     kontur = [("M", links[0][1])]
     for s in links + rechts:
         kontur.append(("L", s[1]))            # Anschluss (Ende oder Fuge)
@@ -531,44 +538,37 @@ def afrika(S, u):
         hk = S.unterhaken(xm, w, links=True, w=w)
         verschub = max(0, xs[0] * 0.55 - kasten(hk)[0])
         return schieb(cs + hk, verschub, 0), round(adv + verschub)
-    if u in (0x263, 0x194):                         # ɣ Ɣ: ein Zug, die Arme kreuzen in die Schlaufe
+    if u in (0x263, 0x194):                         # ɣ Ɣ: ein Schwung, Arme kreuzen in die Mandelschlaufe
         gross = u == 0x194
         q = "V" if gross else "v"
         hoehe = S.ch if gross else S.xh
         cs = S.kont(q); adv = S.breite(q)
-        def mitten(y):
-            xs = schnitte(cs, y); return (xs[0] + xs[1]) / 2, (xs[-2] + xs[-1]) / 2, xs[1] - xs[0]
-        ya, yb = hoehe * 0.9, hoehe * 0.45
-        (la, ra, wa), (lb, rb, _) = mitten(ya), mitten(yb)
-        # Mittellinien der Arme, Kreuzung C
-        sl = (lb - la) / (yb - ya)                   # dx/dy linker Arm (negativ: nach unten rechts)
-        yc = ya + ((ra - la) / (sl - (rb - ra) / (yb - ya)))
-        xm = la + sl * (yc - ya)
-        w = wa / math.sqrt(1 + sl * sl)               # senkrechte Strichstärke
-        yc = max(yc, w * 0.3)
-        wl = w * (1 - 0.15 * min(1, max(0, w - 60) / 60))   # gleich stark, erst sehr fett etwas leichter
-        tief = kasten(S.kont("p"))[1] * (0.80 if gross else 0.98) - max(0, w - 30) * 1.1
-        yB = tief + wl / 2
-        halb = max((ra - la) * (0.16 if gross else 0.20), wl * 1.22)
-        H = yc - yB
-        n = math.hypot(sl, 1); dl = (abs(sl) / n, -1 / n)   # linker Arm, nach unten rechts
-        A = (xm + dl[0] * H * 0.12 * n, yc + dl[1] * H * 0.12 * n)
-        yR = yB + H * 0.36
-        R, L = (xm + halb, yR), (xm - halb, yR)
-        D = (2 * xm - A[0], A[1])
-        oben_l = (la + sl * (hoehe + w - ya), hoehe + w)
-        oben_r = (2 * xm - oben_l[0], hoehe + w)
-        k = KAPPA
-        z1 = [A,
-              ("C", (A[0] + dl[0] * (A[1] - yR) * 1.05, A[1] + dl[1] * (A[1] - yR) * 1.05),
-               (R[0], yR + (A[1] - yR) * 0.30), R),
-              ("C", (R[0], yR - (yR - yB) * k), (xm + halb * k, yB), (xm, yB))]
-        z2 = [(xm, yB), ("C", (xm - halb * k, yB), (L[0], yR - (yR - yB) * k), L),
-              ("C", (L[0], yR + (D[1] - yR) * 0.30),
-               (D[0] - dl[0] * (D[1] - yR) * 1.05, D[1] + dl[1] * (D[1] - yR) * 1.05), D)]
-        arme = strich([oben_l, ("L", (A[0] + dl[0] * 2, A[1] + dl[1] * 2))], w) + \
-            strich([(D[0] - dl[0] * 2, D[1] + dl[1] * 2), ("L", oben_r)], w)
-        neu = kappen(arme + strich(z1, wl, teile=3) + strich(z2, wl, teile=3), ymax=hoehe)
+        xs = schnitte(cs, hoehe * 0.9)
+        la, ra, wa = (xs[0] + xs[1]) / 2, (xs[-2] + xs[-1]) / 2, xs[1] - xs[0]
+        xm = (la + ra) / 2
+        xs2 = schnitte(cs, hoehe * 0.5)
+        sl = ((xs2[0] + xs2[1]) / 2 - la) / (hoehe * 0.5 - hoehe * 0.9)   # dx/dy des linken Arms
+        w = wa / math.sqrt(1 + sl * sl)
+        W = ra - la + w
+        yc = -0.04 * S.xh                              # Kreuzung knapp unter der Grundlinie
+        yB = kasten(S.kont("p"))[1] * 1.12 - max(0, w - 60) * 1.0 + w / 2
+        halb = max(0.23 * W - w / 2, w * 0.72)         # Mittellinie der Schlaufe
+        yR = yB + (yc - yB) * 0.40
+        yS = hoehe * 0.30                              # ab hier biegt der Arm ein
+        xS = la + sl * (yS - hoehe * 0.9)
+        n = math.hypot(sl, 1); arm = (-sl / n, -1 / n)  # Richtung des linken Arms nach unten
+        th = math.radians(24); tc = (math.sin(th), -math.cos(th))   # Richtung in der Kreuzung
+        top = (la + sl * (hoehe + w - hoehe * 0.9), hoehe + w)
+        k1 = (yS - yc) * 0.45; k2 = (yc - yR) * 0.55; k3 = (yR - yB) * KAPPA
+        z1 = [top, ("L", (xS, yS)),
+              ("C", (xS + arm[0] * k1, yS + arm[1] * k1), (xm - tc[0] * k1, yc - tc[1] * k1), (xm, yc)),
+              ("C", (xm + tc[0] * k2, yc + tc[1] * k2), (xm + halb, yR + k2 * 0.8), (xm + halb, yR)),
+              ("C", (xm + halb, yR - k3), (xm + halb * KAPPA, yB), (xm, yB))]
+        sp = lambda p: (2 * xm - p[0], p[1])
+        z2 = [sp(z1[0])] + [(g[0],) + tuple(sp(p) for p in g[1:]) for g in z1[1:]]
+        fett = min(1, max(0, (w - 40) / 80))            # 0 Flüstern … 1 Schreien
+        bw = [w, w, w * (0.82 - 0.20 * fett), w * (0.94 - 0.22 * fett), w * (0.96 - 0.22 * fett)]
+        neu = kappen(strich(z1, bw, teile=3) + strich(z2, bw, teile=3), ymax=hoehe)
         return neu, adv
     if u in (0x28B, 0x1B2):                         # ʋ Ʋ
         gross = u == 0x1B2
