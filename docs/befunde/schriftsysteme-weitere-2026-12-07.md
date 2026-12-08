@@ -151,22 +151,30 @@ Ersatzschrift, mitten im Wort (Probe, letzte Zeile); Office zeigt
 Kästchen oder Ersatz. Vietnamesisch ist Lateinisch und gehört wie
 Kyrillisch ins Haus: rund 45 Zeichen, die meisten aus Hauskomponenten.
 
-## Bedarf (bitte bestätigen)
+## Bedarf (recherchiert 8. 12.)
 
-Was das Goetheanum real braucht, weiss die Vorlage nicht; angenommen nach
-Landesgesellschaften und Waldorfbewegung: Japan, Korea, Taiwan, China,
-Israel, Indien, Thailand, Georgien, Armenien, Vietnam. Ohne Bedarf: nichts
-bauen. Persisch und Urdu deckt Goetheanum Arabisch bereits mit (U+0600 …
-und U+FB50 …).
+Quelle: `docs/recherche_sprachen-bewegung-2026-12-08.md` (Dolmetschsprachen
+der Landwirtschaftlichen Tagung und der Weltkonferenz, Waldorf World List,
+Übersetzungsverzeichnis). Rangfolge der nicht-lateinischen Systeme:
+
+1. **Chinesisch** (vereinfacht und traditionell): an beiden grossen
+   Tagungen gedolmetscht, China und Taiwan wachsen am schnellsten.
+2. **Hebräisch, Koreanisch, Japanisch**: starke Schul- und
+   Kindergartenbewegung (Israel 66, Korea 51, Japan 22 Einrichtungen).
+3. **Georgisch**: kleine Bewegung, aber viel übersetzt (74 Titel).
+4. Thai, Devanagari, Armenisch: kaum Goetheanum-Gebrauch; Systemschrift.
+
+Persisch und Urdu deckt Goetheanum Arabisch bereits mit (U+0600 … und
+U+FB50 …).
 
 ## Zu entscheiden, je eine Frage
 
-1. **Stufe 1 bauen: Hebräisch, Georgisch, Armenisch, Thai, Devanagari als
-   Schwesterdateien wie Arabisch?** Empfehlung ja, für die Systeme, die
-   Sie im Bedarf bestätigen. Klein, je unter 300 KB, eine Etappe.
-2. **Stufe 2: CJK selbst gehostet in Teilstücken, Wahl über `lang`?**
-   Empfehlung ja, aber erst wenn es eine Seite mit Japanisch, Chinesisch
-   oder Koreanisch gibt; bis dahin zeigt der Browser die Systemschrift.
+1. **Zuerst Chinesisch (vereinfacht und traditionell), selbst gehostet in
+   Teilstücken, Wahl über `lang`?** Empfehlung ja: das einzige
+   nicht-lateinische System, das am Goetheanum selbst gedolmetscht wird.
+   Japanisch und Koreanisch im selben Bau, sobald er steht.
+2. **Hebräisch und Georgisch als Schwesterdateien wie Arabisch; Thai,
+   Devanagari, Armenisch nicht?** Empfehlung ja. Klein, eine Etappe.
 3. **Gewicht Hebräisch: nach Senkrechtem (Klar = 360) oder nach dem Balken
    (Klar ≈ 430)?** Empfehlung: Senkrechtes, wie bei allen Systemen; Probe
    ansehen.
@@ -177,6 +185,6 @@ und U+FB50 …).
 
 | Etappe | Inhalt | Modell |
 |---|---|---|
-| S1 | Stufe 1: Umbenennen, `avar` nach Tabelle, fünf Schnitte, Installer, `tokens.css`, Probe | Opus |
-| S2 | CJK: je Sprache umbenennen, `avar`, Teilstücke, `:lang` in `base.css`, Probe-Seite | Opus |
+| S1 | Chinesisch SC und TC, dann JP und KR: umbenennen, `avar`, Teilstücke, `:lang` in `base.css`, Probe-Seite | Opus |
+| S2 | Hebräisch, Georgisch: umbenennen, `avar` nach Tabelle, fünf Schnitte, Installer, `tokens.css`, Probe | Opus |
 | V2 | Vietnamesisch in die Hausschrift, alle Schnitte, Variable, Kursive | Opus |
