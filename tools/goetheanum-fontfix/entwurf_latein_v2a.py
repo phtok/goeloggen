@@ -538,36 +538,39 @@ def afrika(S, u):
         hk = S.unterhaken(xm, w, links=True, w=w)
         verschub = max(0, xs[0] * 0.55 - kasten(hk)[0])
         return schieb(cs + hk, verschub, 0), round(adv + verschub)
-    if u in (0x263, 0x194):                         # ɣ Ɣ: eine Linie
-        # Die erste Diagonale läuft gerade durch die Grundlinie, wird unten zur
-        # Kurve, schlägt die Schlaufe und steigt als zweite Diagonale wieder auf.
+    if u in (0x263, 0x194):                         # ɣ Ɣ: eine Linie, Proportionen nach Noto Sans
+        # Die erste Diagonale läuft gerade durch die Kreuzung, wird zur Kurve,
+        # schlägt die Schlaufe und steigt als zweite Diagonale wieder auf.
+        # Gemessen an Noto Sans ɣ (x-Höhe 536): Kreuzung bei 0,19 x-Höhe,
+        # Schlaufe bis −0,44 x-Höhe, breiteste Stelle (0,44 x-Höhe) bei −0,19,
+        # Strich im Bogen 0,9, am Boden 0,7 der Armstärke.
         gross = u == 0x194
         q = "V" if gross else "v"
         hoehe = S.ch if gross else S.xh
+        x = S.xh
         cs = S.kont(q); adv = S.breite(q)
         xs = schnitte(cs, hoehe * 0.9)
         la, ra, wa = (xs[0] + xs[1]) / 2, (xs[-2] + xs[-1]) / 2, xs[1] - xs[0]
         xm = (la + ra) / 2
-        yc = 0.02 * S.xh                               # Mittellinien kreuzen an der Grundlinie
-        # Diagonale: vom Kopf des v-Arms (auf 0.9 Höhe) durch die Kreuzung
+        yc = 0.19 * x
         dx, dy = xm - la, yc - hoehe * 0.9
-        n = math.hypot(dx, dy); d = (dx / n, dy / n)   # nach unten rechts
-        w = wa * abs(d[1])                             # senkrechte Strichstärke
-        fett = min(1, max(0, (w - 40) / 80))
-        yB = -0.66 * S.xh - 30 * fett + w * 0.42      # Schlaufe gut unter die Unterlänge
-        Hl = yc - yB
-        tA = (Hl * 0.06) / abs(d[1])
-        A = (xm + d[0] * tA, yc + d[1] * tA)           # noch gerade, unter der Kreuzung
-        halb = max(0.225 * S.xh - w * 0.40, w * 0.75)  # Ellipse: aussen rund 0,45 x-Höhe breit
-        yR = yB + Hl * 0.36
+        n = math.hypot(dx, dy); d = (dx / n, dy / n)   # Diagonale nach unten rechts
+        w = wa * abs(d[1])                             # senkrechte Armstärke
+        wb = w * 0.70                                  # am Boden
+        yB = -0.46 * x + wb / 2                        # Mittellinie am Boden
+        wr = w * 0.88
+        halb = max(0.22 * x - wr / 2, wr / 2 + 0.065 * x)   # Mittellinie an der breitesten Stelle; Innenraum offen
+        yR = -0.19 * x
+        tA = (yc - 0.06 * x) / abs(d[1])               # gerade bis knapp über die Grundlinie
+        A = (xm + d[0] * tA, yc + d[1] * tA)
         top = (la - d[0] * (w + hoehe * 0.1) / abs(d[1]), hoehe + w)
-        k1 = (A[1] - yR) * 0.50
+        k1 = (A[1] - yR) * 0.55
         z1 = [top, ("L", (xm, yc)), ("L", A),
-              ("C", (A[0] + d[0] * k1 / abs(d[1]), A[1] - k1), (xm + halb, yR + (A[1] - yR) * 0.50), (xm + halb, yR)),
-              ("C", (xm + halb, yR - (yR - yB) * 0.62), (xm + halb * 0.6, yB), (xm, yB))]
+              ("C", (A[0] + d[0] * k1 / abs(d[1]), A[1] - k1), (xm + halb, yR + (A[1] - yR) * 0.45), (xm + halb, yR)),
+              ("C", (xm + halb, yR - (yR - yB) * 0.58), (xm + halb * 0.58, yB), (xm, yB))]
         sp = lambda p: (2 * xm - p[0], p[1])
         z2 = [sp(z1[0])] + [(g[0],) + tuple(sp(p) for p in g[1:]) for g in z1[1:]]
-        bw = [w, w * (0.66 - 0.14 * fett), w * (0.70 - 0.14 * fett), w * (0.92 - 0.18 * fett), w * (0.90 - 0.18 * fett)]
+        bw = [w, w * 0.96, w * 0.93, wr, wb]
         neu = kappen(strich(z1, bw, teile=3) + strich(z2, bw, teile=3), ymax=hoehe)
         return neu, adv
     if u in (0x28B, 0x1B2):                         # ʋ Ʋ
