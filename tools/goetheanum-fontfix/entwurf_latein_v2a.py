@@ -27,7 +27,8 @@ Vereinigen der Überlappungen (pathops), das V2b für die Variable weglässt.
    Versalformen geschnitten), nur der Haken ist neu.
  4 Westafrika: ɔ Ɔ = c C gespiegelt; Ɖ = Đ; ɖ = d mit Haken unten rechts,
    Ƒ = F mit Unterlängenhaken links (beide wie die Unterlänge von ƒ, eckig
-   gerundet); ɣ Ɣ = v V mit Schlaufe unter der Grundlinie; ʋ Ʋ = Schale wie
+   gerundet); ɣ Ɣ = ein Zug, die Arme von v V kreuzen
+   in die Schlaufe unter der Grundlinie; ʋ Ʋ = Schale wie
    u U, rechter Arm oben nach innen gebogen.
  5 Kursive: jede Rechnung im aufgerichteten Raum (x − y·tan 12°), danach
    wieder geneigt; die Hausakzente der Kursive bleiben, wie sie sind.
@@ -150,10 +151,40 @@ def abstand(a, b):
     return min(math.dist(p, q) for p in pa for q in pb)
 
 
+def kappen(cs, ymax=None, ymin=None):
+    """Konturen waagrecht abschneiden (flache Enden wie die Hausenden)."""
+    pp = pathops.Path(); zeichne(cs, pp.getPen())
+    r = pathops.Path(); pen = r.getPen()
+    y0, y1 = (ymin if ymin is not None else -5000), (ymax if ymax is not None else 5000)
+    pen.moveTo((-5000, y0)); pen.lineTo((5000, y0)); pen.lineTo((5000, y1)); pen.lineTo((-5000, y1)); pen.closePath()
+    pp = pathops.op(pp, r, pathops.PathOp.INTERSECTION, fix_winding=True)
+    return _lesen(pp)
+
+
+def kuerzen(form, f):
+    """Akut/Gravis (ein Viereck) auf f seiner Länge kürzen, Strichstärke bleibt."""
+    if len(form) != 1 or len(form[0]) != 4 or any(s[0] not in "ML" for s in form[0]):
+        return form
+    pts = [s[1] for s in form[0]]
+    order = sorted(range(4), key=lambda i: pts[i][0])
+    nah, fern = order[:2], order[2:]
+    mn = [sum(pts[i][j] for i in nah) / 2 for j in (0, 1)]
+    mf = [sum(pts[i][j] for i in fern) / 2 for j in (0, 1)]
+    d = ((mf[0] - mn[0]) * (1 - f), (mf[1] - mn[1]) * (1 - f))
+    neu = [(p[0] - d[0], p[1] - d[1]) if i in fern else p for i, p in enumerate(pts)]
+    c = [("M", neu[0])] + [("L", q) for q in neu[1:]]
+    k = kasten([c])
+    return schieb([c], -k[0], -k[1])
+
+
 def vereinigen(cs):
     pp = pathops.Path(); pen = pp.getPen()
     zeichne(cs, pen)
     pp.simplify(fix_winding=True, keep_starting_points=False)
+    return _lesen(pp)
+
+
+def _lesen(pp):
     rp = RecordingPen(); pp.draw(rp)
     out, cur = [], None
     for op, pts in rp.value:
@@ -337,12 +368,13 @@ class Schnitt:
         return schieb(a, -k[0], -k[1]), (k[2] - k[0], k[3] - k[1])
 
     # ── neue Zeichnungen ──
-    def haken(self, gross):
+    def haken(self, gross, mass=1.0):
         """◌̉ mit Kasten unten links auf 0/0: Fragezeichen ohne Punkt."""
         t = (self.vakstrich if gross else self.akstrich) * 0.84
         zu = max(0.0, t - 0.11 * self.xh)              # fette Schnitte: Innenraum offen halten
         h = (self.xh * 0.37 + zu * 1.1) * (0.84 if gross else 1.0)
         b = self.xh * 0.27 + zu * 1.5
+        h, b = h * mass, b * mass
         r = b * 0.42
         x0, x1, xm = 0.0, b - t / 2, b * 0.38
         y1 = h - t / 2
@@ -356,17 +388,22 @@ class Schnitt:
         return schieb(cs, -k[0], -k[1]), (k[2] - k[0], k[3] - k[1])
 
     def horn(self, cs, gross, ist_u):
-        """Horn an die rechte Schulter von cs (o, u, O, U): Viertelbogen nach rechts oben."""
+        """Horn: wächst aus der Schulter (o, O) bzw. dem Stammkopf (u, U) nach rechts
+        oben, endet flach wie die Bogenenden des Hauses."""
         hoehe = self.ch if gross else self.xh
         f = 1.12 if gross else 1.0
-        t = (self.vakstrich if gross else self.akstrich) * 1.1
-        ya = hoehe - (t * 0.55 if ist_u else hoehe * 0.20)
+        t = (self.vakstrich if gross else self.akstrich) * 1.12
+        ya = hoehe - (t * 0.5 if ist_u else hoehe * 0.24)
         xa = schnitte(cs, ya)[-1]                       # rechte Aussenkante
-        dx, top = 0.15 * self.xh * f, hoehe + 0.13 * self.xh * f
+        dx, top = 0.15 * self.xh * f, hoehe + 0.11 * self.xh * f
         x1 = xa + dx
-        pfad = [(xa - t * 1.3, ya), ("L", (xa, ya)),
-                ("C", (xa + dx * 0.62, ya), (x1, ya + (top - ya) * 0.38), (x1, top - t / 2))]
-        return strich(pfad, t, teile=3)
+        if ist_u:                                      # aus dem Stammkopf: zuerst waagrecht
+            pfad = [(xa - t * 1.3, ya), ("L", (xa, ya)),
+                    ("C", (xa + dx * 0.7, ya), (x1, ya + (top - ya) * 0.3), (x1, top + t))]
+        else:                                          # aus der Schulter: der Rundung nach
+            pfad = [(xa - t * 0.7, ya - t * 0.35), ("L", (xa - t * 0.2, ya - t * 0.1)),
+                    ("C", (xa + dx * 0.45, ya + t * 0.3), (x1, ya + (top - ya) * 0.35), (x1, top + t))]
+        return kappen(strich(pfad, t, teile=3), ymax=top)
 
     def unterhaken(self, xs, ybis, links, w):
         """Unterlängenhaken: senkrecht von ybis bis zur Unterlänge, dann zur Seite (wie ƒ)."""
@@ -424,20 +461,26 @@ def zeichen_bauen(S, u):
     luft = max(S.akstrich * 0.5, (fuss - oben) * 0.45)
 
     for m in rest:
-        form, (bw, bh) = (S.haken(gross) if m == HOOK else
-                          S.akzentform(ud.normalize("NFC", ("A" if gross else "a") + chr(m)), gross))
+        neben = bool(obere) and obere[0] == 0x302 and erster is not None and m in (0x301, 0x300, HOOK)
+        if m == HOOK:
+            form, (bw, bh) = S.haken(gross, 0.86 if neben else 1.0)
+        else:
+            form, (bw, bh) = S.akzentform(ud.normalize("NFC", ("A" if gross else "a") + chr(m)), gross)
+            if neben:                               # neben dem Zirkumflex: kürzer, Paar bleibt kompakt
+                form = kuerzen(form, 0.72)
+                k = kasten(form); bw, bh = k[2] - k[0], k[3] - k[1]
         if erster is None:                          # einzeln: auf der Achse
             x = achse - bw / 2 + (bw * 0.06 if m == HOOK else 0)
             y = fuss
         elif obere[0] == 0x302 and m in (0x301, 0x300, HOOK):   # neben dem Zirkumflex
             # Zirkumflex nach links, damit das Paar über dem Buchstaben steht
             zk = S.teile(vorbild_ch, unten=oben + 5)[1]
-            links = bw * 0.32
+            links = bw * 0.30
             cs = [c for c in cs if c not in zk] + schieb(zk, -links, 0)
             erster = (erster[0] - links, erster[1], erster[2] - links, erster[3])
-            x = erster[2] - bw * 0.30
-            y = erster[1] + (erster[3] - erster[1]) * (0.42 if m != HOOK else 0.30)
-            luecke = S.akstrich * 0.7
+            x = erster[2] - bw * 0.40
+            y = erster[1] + (erster[3] - erster[1]) * (0.40 if m != HOOK else 0.28)
+            luecke = S.akstrich * 0.6
             neu = schieb(form, x, y)
             while abstand(neu, schieb(zk, -links, 0)) < luecke:
                 x += 4; neu = schieb(form, x, y)
@@ -488,24 +531,45 @@ def afrika(S, u):
         hk = S.unterhaken(xm, w, links=True, w=w)
         verschub = max(0, xs[0] * 0.55 - kasten(hk)[0])
         return schieb(cs + hk, verschub, 0), round(adv + verschub)
-    if u in (0x263, 0x194):                         # ɣ Ɣ: v V mit Schlaufe
+    if u in (0x263, 0x194):                         # ɣ Ɣ: ein Zug, die Arme kreuzen in die Schlaufe
         gross = u == 0x194
         q = "V" if gross else "v"
+        hoehe = S.ch if gross else S.xh
         cs = S.kont(q); adv = S.breite(q)
-        k = kasten(cs); xm = (k[0] + k[2]) / 2
-        w = (S.vstamm if gross else S.stamm) * 0.78
-        tief = kasten(S.kont("p"))[1] * (0.72 if gross else 0.8) - max(0, w - 60) * 0.8
-        halb = max((k[2] - k[0]) * (0.15 if gross else 0.19), w * 1.25)
-        hals = w * 0.9
-        r = halb * 0.95
-        # Schlaufe als Tropfen: vom Scheitel links hinab, unten rund, rechts hinauf
-        top = (xm, hals)
-        pfad = [top,
-                ("C", (xm - halb * 0.15, hals - (hals - tief) * 0.25), (xm - halb, tief + r * 1.6), (xm - halb, tief + r)),
-                ecke((xm - halb, tief + r), (xm - halb, tief + w / 2), (xm, tief + w / 2)),
-                ecke((xm, tief + w / 2), (xm + halb, tief + w / 2), (xm + halb, tief + r)),
-                ("C", (xm + halb, tief + r * 1.6), (xm + halb * 0.15, hals - (hals - tief) * 0.25), top)]
-        return cs + strich(pfad, w, teile=3), adv
+        def mitten(y):
+            xs = schnitte(cs, y); return (xs[0] + xs[1]) / 2, (xs[-2] + xs[-1]) / 2, xs[1] - xs[0]
+        ya, yb = hoehe * 0.9, hoehe * 0.45
+        (la, ra, wa), (lb, rb, _) = mitten(ya), mitten(yb)
+        # Mittellinien der Arme, Kreuzung C
+        sl = (lb - la) / (yb - ya)                   # dx/dy linker Arm (negativ: nach unten rechts)
+        yc = ya + ((ra - la) / (sl - (rb - ra) / (yb - ya)))
+        xm = la + sl * (yc - ya)
+        w = wa / math.sqrt(1 + sl * sl)               # senkrechte Strichstärke
+        yc = max(yc, w * 0.3)
+        wl = w * (1 - 0.15 * min(1, max(0, w - 60) / 60))   # gleich stark, erst sehr fett etwas leichter
+        tief = kasten(S.kont("p"))[1] * (0.80 if gross else 0.98) - max(0, w - 30) * 1.1
+        yB = tief + wl / 2
+        halb = max((ra - la) * (0.16 if gross else 0.20), wl * 1.22)
+        H = yc - yB
+        n = math.hypot(sl, 1); dl = (abs(sl) / n, -1 / n)   # linker Arm, nach unten rechts
+        A = (xm + dl[0] * H * 0.12 * n, yc + dl[1] * H * 0.12 * n)
+        yR = yB + H * 0.36
+        R, L = (xm + halb, yR), (xm - halb, yR)
+        D = (2 * xm - A[0], A[1])
+        oben_l = (la + sl * (hoehe + w - ya), hoehe + w)
+        oben_r = (2 * xm - oben_l[0], hoehe + w)
+        k = KAPPA
+        z1 = [A,
+              ("C", (A[0] + dl[0] * (A[1] - yR) * 1.05, A[1] + dl[1] * (A[1] - yR) * 1.05),
+               (R[0], yR + (A[1] - yR) * 0.30), R),
+              ("C", (R[0], yR - (yR - yB) * k), (xm + halb * k, yB), (xm, yB))]
+        z2 = [(xm, yB), ("C", (xm - halb * k, yB), (L[0], yR - (yR - yB) * k), L),
+              ("C", (L[0], yR + (D[1] - yR) * 0.30),
+               (D[0] - dl[0] * (D[1] - yR) * 1.05, D[1] + dl[1] * (D[1] - yR) * 1.05), D)]
+        arme = strich([oben_l, ("L", (A[0] + dl[0] * 2, A[1] + dl[1] * 2))], w) + \
+            strich([(D[0] - dl[0] * 2, D[1] + dl[1] * 2), ("L", oben_r)], w)
+        neu = kappen(arme + strich(z1, wl, teile=3) + strich(z2, wl, teile=3), ymax=hoehe)
+        return neu, adv
     if u in (0x28B, 0x1B2):                         # ʋ Ʋ
         gross = u == 0x1B2
         q = "U" if gross else "u"
