@@ -379,10 +379,33 @@ cairosvg.svg2pdf(url="/tmp/beipack_p8.svg",write_to="/tmp/beipack_p8.pdf")
 cairosvg.svg2png(url="/tmp/beipack_p8.svg",write_to="/tmp/beipack_p8.png",output_width=1100)
 print("page8 rendered")
 
-# splice: alle acht Seiten frisch gerendert (voll reproduzierbar, keine Fremd-PDF mehr)
+# --- Seite 9: Sprachen (Latein erweitert, Stand 3.0, V2c) ---
+def render9():
+    sprachen=[("Vietnamesisch","vi","Tiếng Việt có sáu thanh: mạ, mả, mã.","ẤẦẨẪẬ ẮẰẲẴẶ ƠỜỞỠỢ ƯỪỬỮỰ Đ"),
+              ("Pinyin","zh-Latn","Zhōngguó rén ài hē chá, lǜsè.","ǖ ǘ ǚ ǜ  Ǖ Ǘ Ǚ Ǜ"),
+              ("Hawaiisch, Māori","haw","ʻōlelo Hawaiʻi, Te Whare Wānanga.","ʻ  ā ē ī ō ū  Ā Ē Ī Ō Ū"),
+              ("Ewe, Fon, Akan","ee","Ɖevi aɖe ɖe ŋku, ɣe ʋu ƒe nu.","ɔ ɖ ɛ ɣ ʋ ƒ ŋ  Ɔ Ɖ Ɛ Ƒ Ɣ Ʋ")]
+    cw=(W-2*M-22)/2; ch=176
+    for k,(nm,tag,satz,zs) in enumerate(sprachen):
+        x=M+(k%2)*(cw+22); y=128+(k//2)*(ch+18)
+        card(x,y,cw,ch)
+        txt(K,nm,12,x+16,y+26,"#23272b"); rtxt(K,tag,9.5,x+cw-16,y+26,"#a07a33")
+        stxt(K,HB["Klar"],satz,15,x+18,y+62)
+        stxt(LA,HB["Laut"],satz,15,x+18,y+90)
+        stxt(K,HB["Klar"],zs,19,x+18,y+130)
+        txt(K,"Klar · Laut",9,x+18,y+160,"#9aa1a7")
+kbpage("Sprachen","Lateinische Schriften: neu Vietnamesisch, Pinyin, Hawaiisch und Westafrika",render9,
+       "Alle Zeichen in allen fünf Schnitten, der Variable und Kursiv. Zerlegte Eingabe (Buchstabe + Akzent) setzt sich zum Zeichen zusammen.",
+       "Daneben wie bisher Deutsch, Englisch, Französisch, Russisch, Ukrainisch und Arabisch. Griechisch setzt Source Sans 3.")
+open("/tmp/beipack_p9.svg","w").write("".join(S))
+cairosvg.svg2pdf(url="/tmp/beipack_p9.svg",write_to="/tmp/beipack_p9.pdf")
+cairosvg.svg2png(url="/tmp/beipack_p9.svg",write_to="/tmp/beipack_p9.png",output_width=1100)
+print("page9 rendered")
+
+# splice: alle neun Seiten frisch gerendert (voll reproduzierbar, keine Fremd-PDF mehr)
 from pypdf import PdfReader, PdfWriter
 w=PdfWriter()
-for n in (1,2,3,4,5,6,7,8):
+for n in (1,2,3,4,5,6,7,8,9):
     w.add_page(PdfReader(f"/tmp/beipack_p{n}.pdf").pages[0])
 out="assets/fonts/goetheanum/Beipackzettel-Goetheanum-Schriften.pdf"
 with open(out,"wb") as f: w.write(f)
