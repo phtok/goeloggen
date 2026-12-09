@@ -134,6 +134,20 @@ unverändert (Befund `docs/befunde/listenziffern-e3-2026-11-02.md`).
   zeigen dieselben Formen.
 - Anschauung: https://werkzeuge.goetheanum.ch/listenzeichen.html
 
+## Neu in v3.0: Vietnamesisch, Pinyin, Westafrika (9. 12. 2026)
+
+- **Vietnamesisch** vollständig: Haken ◌̉ und Horn ◌̛ (`ơ ư Ơ Ư`), alle
+  Doppelakzente (`ấ ầ ẩ ẫ ậ ắ ằ ẳ ẵ ặ` …), Codepage 1258 für Word.
+- **Pinyin** mit Ton über Trema: `ǖ ǘ ǚ ǜ Ǖ Ǘ Ǚ Ǜ`.
+- **Westafrika** (Ewe, Fon, Yoruba-Umfeld): `ɔ ɖ ɣ ʋ Ɔ Ɖ Ƒ Ɣ Ʋ`.
+- **ʻokina** `ʻ` (Hawaiisch) als zweite Nummer von `‘`.
+- Kapitälchen der neuen Gemeinen (`smcp`, `c2sc`), Kerning wie der
+  Grundbuchstabe, zerlegt getippte Akzente (`ccmp`) setzen sich zusammen.
+- Aufrecht 95, Kursive 88 Zeichen mehr. Haken, Horn, `ɣ Ɣ ʋ Ʋ` und die
+  Unterlängenhaken von `ɖ Ƒ` nach Noto Sans (OFL, siehe `OFL.txt`).
+- Bau: `tools/goetheanum-fontfix/build_latein_v2.py`, Befund
+  `docs/befunde/latein-v2b-2026-12-09.md`.
+
 ## Neu in v3.0 (7. 12. 2026)
 
 Versionssprung: Dateinamen `-v3.0`, intern Version 3.0 für alle Schnitte
@@ -240,7 +254,7 @@ Zum Unterscheiden der Fassungen – welche Datei welchen Stand trägt:
 
 | Version | Kurz |
 |---------|------|
-| **v3.0** | Versionssprung auf 3.0, gleiche Zeichen wie 2.98/2.99; alte Dateinamen liefern die neue Fassung. |
+| **v3.0** | Versionssprung auf 3.0; alte Dateinamen liefern die neue Fassung. Seit 9. 12.: Vietnamesisch, Pinyin-Töne, Westafrika, ʻokina. |
 | **v2.9** | Abgleich mit Titillium Sans Pro: 158 Zeichen mehr (IAST, Pinyin, Ə, Brüche, Währungen), kombinierende Akzente mit `ccmp`, Kerning der Pro für formgleiche Paare, variables Kerning. |
 | **v2.8** | Reparatur des Variable Font: kreuzende Konturen (`« » „ ‚ ÷ ◊ %`, `Ű`), starre Glyphen, `Û`, Bruchstrich-Vorschub; Kapitälchen/Kurzziffern ohne Gewichtsklemme, `Ø`-Strich, case-Striche und -Bindestrich; alle Lieferformen neu gebaut. |
 | **v2.7** | Siebter Schnitt **Ruhig** (wght 350), die Buch-Zwischenstimme zwischen Leise und Klar. Schlummernde Null (`zero`) in den Überschneidungen gesäubert. |
