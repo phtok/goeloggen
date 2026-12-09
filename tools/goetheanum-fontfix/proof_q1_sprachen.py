@@ -8,7 +8,9 @@
 # letzte Zeile zeigt die Lücken, die der Inhaber entscheidet (ʼ U+02BC, № U+2116):
 # fehlt ein Zeichen, setzt Chromium es in der Ersatzschrift (DejaVu Sans).
 #
-# Ausgabe: docs/befunde/qualitaet-q1-sprachen-1280.png und -375.png.
+# V2c (9. 12. 2026): dazu Vietnamesisch, Pinyin, Hawaiisch (ʻokina), Ewe/Fon.
+# Ausgabe: docs/befunde/latein-v2c-sprachen-1280.png und -375.png
+# (Q1-Stand: qualitaet-q1-sprachen-*.png bleibt unverändert liegen).
 # Aufruf:  python3 tools/goetheanum-fontfix/proof_q1_sprachen.py
 import os, subprocess, sys, tempfile
 
@@ -18,7 +20,7 @@ W = os.path.join(REPO, "assets/fonts/goetheanum/Webfonts/woff2")
 VAR = os.path.join(W, "Goetheanum-Variabel-v3.0.woff2")
 KURSIV = os.path.join(REPO, "assets/fonts/goetheanum/Variable/Goetheanum-Kursiv-Variabel-v3.0.otf")
 ARAB = os.path.join(W, "GoetheanumArabisch-Variabel.woff2")
-OUT = os.path.join(REPO, "docs/befunde/qualitaet-q1-sprachen")
+OUT = os.path.join(REPO, "docs/befunde/latein-v2c-sprachen")
 NB, NN = " ", " "
 
 PROBEN = [
@@ -26,6 +28,10 @@ PROBEN = [
     ("en", f"The quick brown fox jumps over the lazy dog: “naïve” café, £{NB}3.50, 1st{NB}of{NB}May."),
     ("fr", f"«{NN}Œuvres complètes{NN}»{NN}: l’été où Ève reçut à{NB}Noël un cœur{NN}; ÇA, Ÿ, æ{NN}!"),
     ("ru", f"Съешь же ещё этих мягких французских булок, да{NB}выпей чаю. «Ёлка» —{NB}25{NB}₽."),
+    ("vi", f"Tiếng Việt có sáu thanh: ma, mà, má, mả, mã, mạ. Người ở đâu? Ở Hà{NB}Nội, ngày đẹp trời. ẤẦẨẪẬ ƠỜỞỠỢ ƯỪỬỮỰ."),
+    ("zh-Latn", f"Zhōngguó rén ài hē chá. Lǜsè de shù, nǚ’ér, lǘ, lüè. ǕǗǙǛ, Lǚ{NB}Nǚ."),
+    ("haw", f"Hawaiʻi, ʻōlelo, ʻohana, Oʻahu, ʻĀina, Kāne{NB}Wahine."),
+    ("ee", f"Ɖevi aɖe ɖe ŋku ɖe ɔ̃. Ɣe ɖe ʋu ƒe nu. Ɔdɔ ɛ̃, ɣɛ. ƑƔƲƆƉƐ{NB}2026."),
     ("uk", f"Чуєш їх, доцю, га? Кумедна ж{NB}ти, прощайся без ґольфів! Ґанок, Їжак, Єва —{NB}40{NB}₴."),
 ]
 AR = "نص حكيم له سر قاطع وذو شأن عظيم مكتوب على ثوب أخضر ومغلف بجلد أزرق ١٢٣ 2026"
