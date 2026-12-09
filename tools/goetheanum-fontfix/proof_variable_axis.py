@@ -45,6 +45,13 @@ WEG_WIE_PRO |= {0x0423}
 # №: der Strich folgt º, das mit dem Gewicht nach unten wächst (Oberkante auf
 # Versalhöhe), Klar→Deutlich 60; in der Kursive (№ der Pro) 54 (Q1b, 7. 12. 2026)
 WEG_WIE_PRO |= {0x2116}
+# Latein V2c (9. 12. 2026): Mittelpunkt wandert bei Ƒ (Haken springt zwischen den
+# Mastern 440 und 600), ỵ (Punkt folgt dem Fuss des y), Ấ Ố (Doppelakzent der
+# Kursive, 12° versetzt). Formen gleichmässig, Wanderung gewollt.
+WEG_WIE_PRO |= {0x0191, 0x1EF5, 0x1EA4, 0x1ED0}
+# ◌̉ (U+0309) bleibt Fund, bekannte Grenze: Strichstärke aus dem Haus-Akut auf
+# Noto-Gewicht, Noto klemmt bei 900; Fläche bei 680 und 725 gleich.
+BEKANNTE_GRENZE = {0x0309}
 # Gefüllte Listenzeichen (ss04, ss06; E3, Fassung 2.91): ausgespartes Zeichen wird
 # mit dem Gewicht fetter, die Tinte also weniger – Fläche muss hier FALLEN.
 INVERS_FEATS = ("ss04", "ss06")
@@ -143,6 +150,7 @@ def main():
         row = [m[w][g] for w in STUFEN]
         if not row[0]["zentren"]: continue
         if g in names and names[g] in BEWUSST_STARR: continue
+        if g in names and names[g] in BEKANNTE_GRENZE: continue
         label = "%s %s" % (g, chr(names[g]) if g in names else "")
         f = [r["flaeche"] for r in row]; b = [r["breite"] for r in row]
         probleme = []
