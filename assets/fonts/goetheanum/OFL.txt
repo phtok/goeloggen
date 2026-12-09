@@ -143,6 +143,20 @@ tools/goetheanum-fontfix/build_kyrillisch_k2.py and build_kyrillisch_k3.py;
 the italic (Goetheanum Kursiv, since 2.99) slants them by 12 degrees:
 build_kyrillisch_k4.py.
 
+===========================================================================
+ORIGINAL VERSION — Noto Sans (Vietnamese and West African letters, since 3.0)
+===========================================================================
+
+Copyright 2022 The Noto Project Authors
+(https://github.com/notofonts/latin-greek-cyrillic)
+
+The hook above (U+0309) and the horn (U+031B) of the Vietnamese letters, the
+letters ɣ Ɣ ʋ Ʋ and the descender hooks of ɖ Ƒ in the Goetheanum
+Schriften are a Modified Version of Noto Sans: scaled to the Goetheanum
+x-height and cap height, weight matched per master on the Goetheanum weight
+axis, joined to the Goetheanum letters. Build:
+tools/goetheanum-fontfix/entwurf_latein_v2a.py and build_latein_v2.py.
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
