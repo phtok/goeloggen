@@ -5,7 +5,8 @@
 #
 # Baut mit entwurf_latein_v2a.py je Schnitt eine Probeschrift (aufrecht und
 # Kursive) und setzt im Browser (Chromium, mit Kerning):
-#   -formen.png         die 95 neuen Zeichen gross, Flüstern Klar Laut Schreien
+#   -formen.png         die 95 neuen Zeichen gross, Flüstern Klar Laut Schreien,
+#                       je Zeile darunter Noto Sans (blau) als Referenz
 #   -1280.png, -375.png Sätze in allen sieben Schnitten, aufrecht und kursiv
 # Aufruf: python3 tools/goetheanum-fontfix/proof_latein_v2a.py
 import os, subprocess, sys, tempfile
@@ -41,6 +42,11 @@ def schriften(tmp):
             css.append(f'@font-face{{font-family:{fam};src:url("file://{aus}")}}')
             namen[(w, kursiv)] = fam
             print("%-9s %-8s %2d neu" % (name, "kursiv" if kursiv else "aufrecht", n))
+    noto = os.path.join(HERE, "sources/noto")
+    for stil in ("normal", "italic"):
+        for teil in ("latin", "latin-ext", "vietnamese"):
+            css.append(f'@font-face{{font-family:Noto;font-style:{stil};font-weight:100 900;size-adjust:93%;'
+                       f'src:url("file://{noto}/noto-sans-{teil}-wght-{stil}.woff2")}}')
     return "\n".join(css), namen
 
 
@@ -51,6 +57,7 @@ section{border-top:1px solid #c8cbcf;padding:8px 0 14px}  /* ds-ok */
 p{margin:0}
 .t{font-size:26px;line-height:1.66;text-wrap:pretty}
 .g{font-size:64px;line-height:1.5;letter-spacing:.02em;word-break:break-all}
+.n{color:#2f6f9f}  /* ds-ok Noto-Referenz blau */
 """
 
 
@@ -62,9 +69,12 @@ def seite(css, namen, gross):
                 continue
             for kursiv in (False, True):
                 fam = namen[(w, kursiv)]
+                noto = f'font-family:Noto;font-weight:{w};font-style:{"italic" if kursiv else "normal"}'
                 teile.append(f'<section><p class="k">{name} {w}{" Kursiv" if kursiv else ""}</p>'
                              f'<p class="g" style="font-family:{fam}">{gruppen(NEU_K)}</p>'
-                             f'<p class="g" style="font-family:{fam}">{gruppen(NEU_G)}</p></section>')
+                             f'<p class="g n" style="{noto}">{gruppen(NEU_K)}</p>'
+                             f'<p class="g" style="font-family:{fam}">{gruppen(NEU_G)}</p>'
+                             f'<p class="g n" style="{noto}">{gruppen(NEU_G)}</p></section>')
     else:
         for name, w in E.SCHNITTE:
             for kursiv in (False, True):
