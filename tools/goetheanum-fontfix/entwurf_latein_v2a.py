@@ -137,7 +137,7 @@ def schnitte(cs, y):
     xs = []
     for pts in polygone(cs):
         for a, b in zip(pts, pts[1:] + pts[:1]):
-            if (a[1] - y) * (b[1] - y) < 0:
+            if (a[1] <= y < b[1]) or (b[1] <= y < a[1]):          # halboffen: Punkte genau auf y zählen einmal
                 xs.append(a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1]))
     return sorted(xs)
 
