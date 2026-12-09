@@ -355,8 +355,8 @@ NOTO_XH, NOTO_CH = 536, 714
 NOTO_ARM = [(300, 57), (400, 86), (500, 103), (600, 121), (700, 142), (800, 160)]
 UNTERLAENGE = None        # None: Noto massstäblich; sonst Boden in Einheiten (z. B. −234 = g)
 SEITENAKZENT = "keil"     # Akut/Gravis neben dem Zirkumflex: "kurz" (gekürzt), "klein" (verkleinert), "keil" (gekürzt, zum Fuss verjüngt wie Noto)
-HAKEN_ECKIG = 1.4        # abgenommen 8. 12.
-UPSILON_ECKIG = 1.4
+HAKEN_ECKIG = 1.0        # Noto unverändert (Inhaber 9. 12.: «nicht spannen»)
+UPSILON_ECKIG = 1.0      # ʋ Ʋ: Noto unverändert (Inhaber 9. 12.: «nicht spannen»)
 OFFEN_O = "haus"         # ɔ Ɔ: "haus" = c C des Hauses gespiegelt; "noto" = Noto Sans
 HAKEN_NOTO = True        # ɖ Ƒ aus Noto Sans (sonst eigener Strich)      # ʋ Ʋ: Bögen gespannt wie Haken (abgenommen 8. 12.)        # Henkel des Noto-Hakens verlängern: 1.0 = Noto, > 1 eckiger wie das Haus
 GAMMA_GEWICHT = "arm"        # "arm": Noto-Gewicht nach den Armen; "mitte"; "mischung": Arme nach v, Schlaufe nach o
