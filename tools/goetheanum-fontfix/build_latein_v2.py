@@ -32,7 +32,9 @@ Danach: build_office_ttf.py, webfont_adressen.py, pack_release_zip.py.
    und die offene Seite von ɔ Ɔ. Versalien in cpsp.
  6 ccmp setzt zerlegte Eingabe (o + ◌̛ + ◌́, ô + ◌́ …) zu den neuen Zeichen
    zusammen, in der Kursive auch nach ihren Kontext-Ersetzungen (ı, .case).
- 7 OS/2: Codepage 1258 (Vietnamesisch), Unicode-Bereiche Latein-Erweitert-B,
+ 7 Versal-Stapel verdichtet (Entwurf: STAPEL_DICHT), alles unter winAscent
+   1114; der Bau bricht ab, wenn eine Glyphe darüber steht.
+ 8 OS/2: Codepage 1258 (Vietnamesisch), Unicode-Bereiche Latein-Erweitert-B,
    IPA, kombinierende Zeichen. Herkunft Noto Sans in nameID 0 und OFL.txt.
 
     python3 build_latein_v2.py
@@ -583,9 +585,8 @@ def main():
         os2 = ft["OS/2"]
         print("%s: +%d Zeichen, +%d Glyphen (Master %s), Kerning %d Einträge, smcp/c2sc +%d, ccmp +%d"
               % (os.path.basename(rel), len(NEU), len(namen), [round(w) for w in orte], nk, nsc, nc))
-        print("  Höhe neu %d … %d, winAscent %d, winDescent %d%s" % (
-            u, o, os2.usWinAscent, os2.usWinDescent,
-            "  ← ÜBER winAscent" if o > os2.usWinAscent or -u > os2.usWinDescent else ""))
+        print("  Höhe neu %d … %d, winAscent %d, winDescent %d" % (u, o, os2.usWinAscent, os2.usWinDescent))
+        assert o <= os2.usWinAscent and -u <= os2.usWinDescent, "über winAscent/winDescent (Word schneidet)"
         if gedreht: print("  Drehsinn berichtigt:", len(gedreht))
 
         vf = TTFont(out); vs2 = B.VarSrc(vf); L = vs2.vf.locs

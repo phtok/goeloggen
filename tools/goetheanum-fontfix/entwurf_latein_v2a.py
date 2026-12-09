@@ -359,6 +359,10 @@ HAKEN_ECKIG = 1.0        # Noto unverändert (Inhaber 9. 12.: «nicht spannen»)
 UPSILON_ECKIG = 1.0      # ʋ Ʋ: Noto unverändert (Inhaber 9. 12.: «nicht spannen»)
 OFFEN_O = "haus"         # ɔ Ɔ: "haus" = c C des Hauses gespiegelt; "noto" = Noto Sans
 HAKEN_NOTO = True        # ɖ Ƒ aus Noto Sans (sonst eigener Strich)      # ʋ Ʋ: Bögen gespannt wie Haken (abgenommen 8. 12.)        # Henkel des Noto-Hakens verlängern: 1.0 = Noto, > 1 eckiger wie das Haus
+# Versal-Stapel (Entscheid Inhaber 9. 12.: verdichten, Lösung 1): über Versalien der
+# zweite Akzent kleiner und näher, damit nichts über winAscent (1114) steht.
+# None = wie V2a (abgenommen 8. 12.)
+STAPEL_DICHT = {"mass": 0.78, "luft": 0.4, "haken": 0.7}   # zweiter Akzent, Abstand, Haken über ˘
 GAMMA_GEWICHT = "arm"        # "arm": Noto-Gewicht nach den Armen; "mitte"; "mischung": Arme nach v, Schlaufe nach o
 _noto_cache = {}
 
@@ -628,8 +632,12 @@ def zeichen_bauen(S, u):
         # Paare mit dem Zirkumflex nach Noto Sans (ấ ầ ẩ, gemessen): der Zirkumflex
         # bleibt mittig; Akut und Haken rechts oben, der Gravis links oben; der
         # zweite Akzent halb so breit wie der Zirkumflex, der Haken auf 74 %.
+        dicht = STAPEL_DICHT if (gross and erster is not None and STAPEL_DICHT) else None
         if m == HOOK:
-            form, (bw, bh) = S.haken(gross, 0.74 if neben else 1.0)
+            form, (bw, bh) = S.haken(gross, (dicht["haken"] if dicht and not neben else 0.74) if (neben or dicht) else 1.0)
+            if dicht and neben:
+                form = abb(form, lambda p: (p[0] * dicht["mass"], p[1] * dicht["mass"]))
+                bw, bh = bw * dicht["mass"], bh * dicht["mass"]
         else:
             form, (bw, bh) = S.akzentform(ud.normalize("NFC", ("A" if gross else "a") + chr(m)), gross)
             if neben:
@@ -642,6 +650,9 @@ def zeichen_bauen(S, u):
                     if SEITENAKZENT == "keil":
                         form = keil(form, 0.45)
                 k = kasten(form); form = schieb(form, -k[0], -k[1]); bw, bh = k[2] - k[0], k[3] - k[1]
+            if dicht:
+                form = abb(form, lambda p: (p[0] * dicht["mass"], p[1] * dicht["mass"]))
+                bw, bh = bw * dicht["mass"], bh * dicht["mass"]
         if erster is None:                          # einzeln: auf der Achse
             x = achse - bw / 2 + (bw * 0.06 if m == HOOK else 0)
             y = fuss
@@ -660,7 +671,7 @@ def zeichen_bauen(S, u):
                 x += 3 * r; y += 1.5
         else:                                       # darüber (Tilde/Zirkumflex, Breve, Trema)
             x = (erster[0] + erster[2]) / 2 - bw / 2
-            y = erster[3] + luft
+            y = erster[3] + luft * (dicht["luft"] if dicht else 1.0)
         neu = schieb(form, x, y)
         cs = cs + neu
         if erster is None:
