@@ -356,7 +356,9 @@ NOTO_ARM = [(300, 57), (400, 86), (500, 103), (600, 121), (700, 142), (800, 160)
 UNTERLAENGE = None        # None: Noto massstäblich; sonst Boden in Einheiten (z. B. −234 = g)
 SEITENAKZENT = "keil"     # Akut/Gravis neben dem Zirkumflex: "kurz" (gekürzt), "klein" (verkleinert), "keil" (gekürzt, zum Fuss verjüngt wie Noto)
 HAKEN_ECKIG = 1.4        # abgenommen 8. 12.
-UPSILON_ECKIG = 1.4      # ʋ Ʋ: Bögen gespannt wie Haken (abgenommen 8. 12.)        # Henkel des Noto-Hakens verlängern: 1.0 = Noto, > 1 eckiger wie das Haus
+UPSILON_ECKIG = 1.4
+OFFEN_O = "haus"         # ɔ Ɔ: "haus" = c C des Hauses gespiegelt; "noto" = Noto Sans
+HAKEN_NOTO = True        # ɖ Ƒ aus Noto Sans (sonst eigener Strich)      # ʋ Ʋ: Bögen gespannt wie Haken (abgenommen 8. 12.)        # Henkel des Noto-Hakens verlängern: 1.0 = Noto, > 1 eckiger wie das Haus
 GAMMA_GEWICHT = "arm"        # "arm": Noto-Gewicht nach den Armen; "mitte"; "mischung": Arme nach v, Schlaufe nach o
 _noto_cache = {}
 
@@ -681,8 +683,59 @@ def zeichen_bauen(S, u):
     return cs, adv
 
 
+def noto_nach_stamm(S, u, ref, y_rel, gross, links=True, noto_links=None):
+    """Noto-Zeichen u auf Haushöhe; Gewicht so, dass der Stamm (bei y_rel der Höhe)
+    so stark ist wie der des Hausbuchstabens ref."""
+    hoehe = S.ch if gross else S.xh
+    nh = NOTO_CH if gross else NOTO_XH
+    mass = hoehe / nh
+    xs = schnitte(S.kont(ref), hoehe * y_rel)
+    ziel = ((xs[1] - xs[0]) if links else (xs[-1] - xs[-2])) / mass
+    nl = links if noto_links is None else noto_links
+    lo, hi = 100, 900
+    for _ in range(12):
+        mid = (lo + hi) / 2
+        c, _ = noto(u, mid, S.kursiv, 1.0)
+        if S.kursiv: c = S.auf(c)
+        xx = schnitte(c, nh * y_rel)
+        if len(xx) < 2:
+            lo = mid; continue
+        w = (xx[1] - xx[0]) if nl else (xx[-1] - xx[-2])
+        lo, hi = (mid, hi) if w < ziel else (lo, mid)
+    cs, adv = noto(u, (lo + hi) / 2, S.kursiv, mass)
+    if S.kursiv:
+        cs = S.auf(cs)
+    return cs, round(adv)
+
+
 def afrika(S, u):
     ch = chr(u)
+    if HAKEN_NOTO and u in (0x256, 0x191):         # ɖ Ƒ: Haus-d/F + Unterlängenhaken von Noto
+        gross = u == 0x191
+        q = "F" if gross else "d"
+        y_rel = 0.25 if gross else 1.2
+        hk, _ = noto_nach_stamm(S, u, q, y_rel, gross, links=gross)
+        cs = S.kont(q); adv = S.breite(q)
+        hoehe = S.ch if gross else S.xh
+        # Stamm dort messen, wo er allein steht (d: Oberlänge, F: unteres Viertel)
+        ym = hoehe * y_rel
+        xn = schnitte(hk, ym); xh_ = schnitte(cs, ym)
+        nl, nr = (xn[0], xn[1]) if gross else (xn[-2], xn[-1])
+        hl, hr = (xh_[0], xh_[1]) if gross else (xh_[-2], xh_[-1])
+        dx = (hl + hr) / 2 - (nl + nr) / 2
+        sw = hr - hl
+        pp = pathops.Path(); zeichne(schieb(hk, dx, 0), pp.getPen())
+        r = pathops.Path(); pen = r.getPen()
+        x0, x1 = (-5000, hr + 2) if gross else (hl - 2, 5000)              # nur Stamm und Haken
+        pen.moveTo((x0, -5000)); pen.lineTo((x1, -5000)); pen.lineTo((x1, hoehe * 0.15)); pen.lineTo((x0, hoehe * 0.15)); pen.closePath()
+        haken = _lesen(pathops.op(pp, r, pathops.PathOp.INTERSECTION, fix_winding=True))
+        k = kasten(haken)
+        if gross:                                      # Haken ragt links hinaus: Zeichen nach rechts
+            v = max(0, -k[0] + 20)
+            return schieb(cs + haken, v, 0), round(adv + v)
+        return cs + haken, round(max(adv, k[2] + 20))
+    if OFFEN_O == "noto" and u in (0x254, 0x186):  # ɔ Ɔ: Noto, Bogen wie c C
+        return noto_nach_stamm(S, u, "c" if u == 0x254 else "C", 0.5, u == 0x186, links=True, noto_links=False)
     if u in (0x254, 0x186):                         # ɔ Ɔ: gespiegelt
         q = "c" if u == 0x254 else "C"
         adv = S.breite(q)
