@@ -232,6 +232,16 @@ mit Bildschirmfotos in `docs/befunde/`, Werte in die Tabelle
    Control an eine Session hängen (Claude-Desktop-App, Einstellungen,
    Claude Code, Remote Control) und dort messen lassen; fontTools in einem
    venv. Ergebnis: Schnitt je Hausschnitt, gemessen.
+   **Skript:** `tools/goetheanum-fontfix/mess_mac_systemschriften.py`
+   (sucht in `/System/Library/Fonts`, `/Library/Fonts`, `~/Library/Fonts`,
+   `/System/Library/AssetsV2`; Selbsttest am Haus-l: Klar 81, Deutlich 107,
+   Laut 126). Am Mac im freigegebenen Ordner:
+   `python3 -m venv .venv && .venv/bin/pip install fonttools`, dann
+   `.venv/bin/python <repo>/tools/goetheanum-fontfix/mess_mac_systemschriften.py`.
+   Danach: Tabelle ‹Mac-Systemschriften› oben und
+   https://werkzeuge.goetheanum.ch/schriften-mischen.html mit den gemessenen
+   Schnitten ersetzen, ‹vorläufig› entfernen, PDF neu bauen
+   (`node tools/build_spickzettel_schriften_mischen.mjs`).
 2. **Word:** Vorlage mit drei Formatvorlagen (Text, Titel, Auszeichnung),
    Latein = Hausschrift, Asiatischer Text = Systemschrift nach Tabelle,
    Komplexe Skripts = Noto Hebrew. Mustersätze aus
