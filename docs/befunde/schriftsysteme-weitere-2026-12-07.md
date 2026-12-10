@@ -206,8 +206,8 @@ Stamm auf 1000 Einheiten; Haus Klar 81, Deutlich 107, Laut 126:
   getrennte Stufen statt Deutlich = Laut; das Chinesische steht darum
   durchgehend rund 10 % leichter (Laut 16 %).
 - **Apple SD Gothic Neo:** Deutlich SemiBold statt Medium. Laut Bold
-  (−8 %, liegt auf ⌘B) statt ExtraBold (+5 %, nächster Wert); Entscheid
-  des Inhabers offen.
+  (−8 %, liegt auf ⌘B) statt ExtraBold (+5 %, nächster Wert);
+  **entschieden 10. 12.: Bold** (‹em›), ⌘B gilt in jeder Sprache gleich.
 - **Hebräisch, Georgisch:** keine Systemschrift mit passenden Schnitten
   (Arial Hebrew nur Regular 95 / Bold 141, SF Georgian nur Regular und
   nicht im Menü). Es bleibt Noto.
