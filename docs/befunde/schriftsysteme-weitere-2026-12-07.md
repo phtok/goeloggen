@@ -189,11 +189,28 @@ Download von Chinesisch, Japanisch, Koreanisch überflüssig.
 | Hausschnitt | Chinesisch | Japanisch | Koreanisch |
 |---|---|---|---|
 | Klar | PingFang Regular | Hiragino Sans W4 | Apple SD Gothic Neo Regular |
-| Deutlich | PingFang Medium | Hiragino Sans W5 | Apple SD Gothic Neo Medium |
-| Laut | PingFang Semibold | Hiragino Sans W6 | Apple SD Gothic Neo SemiBold |
+| Deutlich | PingFang Medium | Hiragino Sans W5 | Apple SD Gothic Neo SemiBold |
+| Laut | PingFang Semibold | Hiragino Sans W6 | Apple SD Gothic Neo Bold |
 
-Geschätzt, nicht gemessen: Die Dateien liegen nur auf einem Mac
-(`/System/Library/Fonts`); messen wie § Gewichte, an einem Mac.
+Gemessen 9. 12. an macOS 27.2.1 (Test 1, `mess_mac_systemschriften.py`),
+Stamm auf 1000 Einheiten; Haus Klar 81, Deutlich 107, Laut 126:
+
+| Schrift | Schnitte (Stamm) |
+|---|---|
+| PingFang SC, TC (十) | Light 54 · **Regular 74** · **Medium 96** · **Semibold 106** (schwerster) |
+| Hiragino Sans (十) | W3 71 · **W4 85** · **W5 100** · **W6 121** · W7 142 |
+| Apple SD Gothic Neo (ㅣ in 이) | Regular 76 · Medium 89 · **SemiBold 102** · **Bold 116** · ExtraBold 132 |
+
+- **Hiragino** trifft die Schätzung (±7 %).
+- **PingFang** endet bei Semibold 106: Laut ist nicht erreichbar. Drei
+  getrennte Stufen statt Deutlich = Laut; das Chinesische steht darum
+  durchgehend rund 10 % leichter (Laut 16 %).
+- **Apple SD Gothic Neo:** Deutlich SemiBold statt Medium. Laut Bold
+  (−8 %, liegt auf ⌘B) statt ExtraBold (+5 %, nächster Wert); Entscheid
+  des Inhabers offen.
+- **Hebräisch, Georgisch:** keine Systemschrift mit passenden Schnitten
+  (Arial Hebrew nur Regular 95 / Bold 141, SF Georgian nur Regular und
+  nicht im Menü). Es bleibt Noto.
 
 Grenzen: Die Apple-Schriften laufen nur auf Apple-Geräten (Lizenz), also
 nicht im Web; dort bleibt Noto. Web und Druck sehen darum leicht
@@ -274,6 +291,7 @@ PDF `assets/typografie/Spickzettel-Schriften-mischen.pdf`, gedruckt aus
 derselben Seite (`@media print`) mit
 `node tools/build_spickzettel_schriften_mischen.mjs`. Nach Test 1 die
 Werte in Seite und hier ersetzen, ‹vorläufig› entfernen, PDF neu bauen.
+**Erledigt 10. 12.** nach Test 1.
 
 ## Lizenz
 
