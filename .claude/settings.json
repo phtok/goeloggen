@@ -90,5 +90,16 @@
       "mcp__Vercel__search_vercel_documentation",
       "WebFetch(domain:*.saetzerei.com)"
     ]
+  },
+  "extraKnownMarketplaces": {
+    "feinsatz": {
+      "source": {
+        "source": "github",
+        "repo": "phtok/feinsatz"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "feinsatz@feinsatz": true
   }
 }

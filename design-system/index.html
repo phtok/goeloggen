@@ -116,7 +116,7 @@
   <section class="hero">
     <span class="kicker">Design-System</span>
     <h1>Ein Fundament, viele Werkzeuge.</h1>
-    <p class="lede">Farben, Schnitte, Typografie-Regeln und Komponenten des Goetheanum – an einem Ort, aus einer Quelle gerendert. Was hier steht, steht beim Bauen bereits parat und muss nicht hinterher geprüft werden.</p>
+    <p class="lede">Farben, Schnitte, Typografie-Regeln und Komponenten des Goetheanum&nbsp;– an einem Ort, aus einer Quelle gerendert. Was hier steht, steht beim Bauen bereits parat und muss nicht hinterher geprüft werden.</p>
     <div class="meta" id="heroMeta"></div>
   </section>
 
@@ -127,7 +127,7 @@
       <p>Selbsttest beim Laden: stimmen die CSS-Tokens (tokens.css) und die maschinenlesbaren Tokens (tokens.json) überein? Weicht etwas ab, steht es hier rot.</p>
     </div>
     <div class="guard" id="guard">
-      <div class="head"><span class="dot"></span><span id="guardMsg">Prüfe Tokens …</span></div>
+      <div class="head"><span class="dot"></span><span id="guardMsg">Prüfe Tokens&nbsp;…</span></div>
       <div class="detail" id="guardDetail"></div>
     </div>
   </section>
@@ -136,7 +136,7 @@
   <section id="engine">
     <div class="shead">
       <h2>Die Konformitäts-Engine <span class="badge" id="dsversion"></span></h2>
-      <p>Das System prüft, korrigiert und atmet selbst. Symmetrisch zur sprachlichen Schleife (typo-check) erzwingt eine Gestalt-Schleife die Struktur – nach Vertrag, nicht von Auge.</p>
+      <p>Das System prüft, korrigiert und atmet selbst. Symmetrisch zur sprachlichen Schleife (typo-check) erzwingt eine Gestalt-Schleife die Struktur&nbsp;– nach Vertrag, nicht von Auge.</p>
     </div>
     <div class="grid cols2">
       <div class="card">
@@ -151,7 +151,7 @@
           <li><span class="mk-ok">›</span> <b>Ratifizieren</b> – echte Ausnahmen (gedruckte Karte, Mockup) mit <code># ds-ok</code></li>
           <li><span class="mk-ok">›</span> <b>Aufnehmen</b> – jede Verbesserung fliesst ins Fundament (<a href="CHANGELOG.md">CHANGELOG</a>)</li>
         </ul>
-        <p class="note" style="margin-top:var(--s4)"><q>Wie weit weg</q> ist eine Zahl statt eines Gefühls: alle öffentlichen Seiten bei <b>100 %</b>, der Gesamt-Score wächst mit jedem Schritt (<code>ds-lint --score</code>).</p>
+        <p class="note" style="margin-top:var(--s4)"><q>Wie weit weg</q> ist eine Zahl statt eines Gefühls: alle öffentlichen Seiten bei <b>100&nbsp;%</b>, der Gesamt-Score wächst mit jedem Schritt (<code>ds-lint --score</code>).</p>
       </div>
     </div>
   </section>
@@ -160,10 +160,10 @@
   <section id="farben">
     <div class="shead">
       <h2>Farben</h2>
-      <p>Markenblau gliedert Zustand und Verweis, Gold ist der einzige Inhalts-Akzent – sparsam. Klick auf ein Feld kopiert den Hex-Wert.</p>
+      <p>Markenblau gliedert Zustand und Verweis, Gold ist der einzige Inhalts-Akzent&nbsp;– sparsam. Klick auf ein Feld kopiert den Hex-Wert.</p>
     </div>
     <div class="grid cols3" id="swatches"></div>
-    <p class="note" style="margin-top:var(--s4)">Kontrast-Hinweise stammen aus den Typo-Tokens (G28): tinte-leise 4.9:1 auf Papier und Gold 3.94:1 tragen nur Meta, Akzent und grössere Grade – nie langen Lesetext im Kleingrad.</p>
+    <p class="note" style="margin-top:var(--s4)">Kontrast-Hinweise stammen aus den Typo-Tokens (G28): tinte-leise 4.9:1 auf Papier und Gold 3.94:1 tragen nur Meta, Akzent und grössere Grade&nbsp;– nie langen Lesetext im Kleingrad.</p>
   </section>
 
   <!-- ================= Druckfarben ================= -->
@@ -185,15 +185,15 @@
   <section id="sektionen">
     <div class="shead">
       <h2>Sektionen &amp; Bereiche</h2>
-      <p>Die <b>eine Quelle</b> für Namen (Deutsch, English, Français, Español), Kürzel und Identitätsfarben aller Sektionen und Bereiche: <code>assets/goe-orgs.js</code>. Speist die Logo-Engine, die Formulare (Visitenkarte, Signatur) und die Tokens <code>--sek-*</code>. Hier live aus der Quelle gerendert – ändert sich die Datei, ändert sich diese Liste.</p>
+      <p>Die <b>eine Quelle</b> für Namen (Deutsch, English, Français, Español), Kürzel und Identitätsfarben aller Sektionen und Bereiche: <code>assets/goe-orgs.js</code>. Speist die Logo-Engine, die Formulare (Visitenkarte, Signatur) und die Tokens <code>--sek-*</code>. Hier live aus der Quelle gerendert&nbsp;– ändert sich die Datei, ändert sich diese Liste.</p>
     </div>
 
     <span class="kicker">Identitätsfarben · Tokens <code>--sek-*</code></span>
     <div class="grid cols3" id="sektionen-sw" style="margin:var(--s3) 0 var(--s8)"></div>
 
     <span class="kicker">Die ganze Quelle · alle vier Sprachen</span>
-    <div class="orglist" id="org-list"><p class="meta">lädt aus der Quelle …</p></div>
-    <p class="note" style="margin-top:var(--s4)">Zum Nachschlagen und Kopieren gibt es dieselben Namen als Arbeitsseite: <a href="../uebersetzungen.html">Übersetzungen</a>. Korrigieren = die Quelle bearbeiten: <a href="https://github.com/phtok/goeloggen/blob/main/assets/goe-orgs.js">goe-orgs.js auf GitHub</a>. Werkzeuge sollen diese Datei <b>einbinden</b>, nicht kopieren – sonst driftet das Bild (eine eingebettete Kopie ist bereits abgewichen; Konsolidierung steht an).</p>
+    <div class="orglist" id="org-list"><p class="meta">lädt aus der Quelle&nbsp;…</p></div>
+    <p class="note" style="margin-top:var(--s4)">Zum Nachschlagen und Kopieren gibt es dieselben Namen als Arbeitsseite: <a href="../uebersetzungen.html">Übersetzungen</a>. Korrigieren = die Quelle bearbeiten: <a href="https://github.com/phtok/goeloggen/blob/main/assets/goe-orgs.js">goe-orgs.js auf GitHub</a>. Werkzeuge sollen diese Datei <b>einbinden</b>, nicht kopieren&nbsp;– sonst driftet das Bild (eine eingebettete Kopie ist bereits abgewichen; Konsolidierung steht an).</p>
   </section>
 
   <!-- ================= Favicon ================= -->
@@ -224,12 +224,12 @@
   <section id="begriffe">
     <div class="shead">
       <h2>Begriffe &amp; Übersetzungen</h2>
-      <p>Wiederkehrende institutionelle Begriffe – damit <q>Freie Hochschule für Geisteswissenschaft</q>, <q>Allgemeine Anthroposophische Gesellschaft</q> und Co. überall identisch und korrekt übersetzt erscheinen. Quelle: <code>assets/goe-terms.js</code>. de/en aus den Werkzeugen bestätigt; fr/es als Vorschlag, vom Auftraggeber zu ratifizieren.</p>
+      <p>Wiederkehrende institutionelle Begriffe&nbsp;– damit <q>Freie Hochschule für Geisteswissenschaft</q>, <q>Allgemeine Anthroposophische Gesellschaft</q> und Co. überall identisch und korrekt übersetzt erscheinen. Quelle: <code>assets/goe-terms.js</code>. de/en aus den Werkzeugen bestätigt; fr/es als Vorschlag, vom Auftraggeber zu ratifizieren.</p>
     </div>
     <div class="card" style="overflow-x:auto" tabindex="0">
       <table id="terms-table">
         <thead><tr><th>Deutsch</th><th>English</th><th>Français</th><th>Español</th><th>Status</th></tr></thead>
-        <tbody id="terms-body"><tr><td class="meta" colspan="5">lädt aus der Quelle …</td></tr></tbody>
+        <tbody id="terms-body"><tr><td class="meta" colspan="5">lädt aus der Quelle&nbsp;…</td></tr></tbody>
       </table>
     </div>
     <p class="note" style="margin-top:var(--s4)">Ratifizieren oder korrigieren = die Quelle bearbeiten: <a href="https://github.com/phtok/goeloggen/blob/main/assets/goe-terms.js">goe-terms.js auf GitHub</a>. Status <code>prüfen</code> → nach Bestätigung auf <code>fest</code> setzen. Werkzeuge sollen die Datei einbinden, nicht kopieren.</p>
@@ -248,7 +248,7 @@
   <section id="textrollen">
     <div class="shead">
       <h2>Textrollen</h2>
-      <p>Eine gemessene Grundlage für ALLE Texte – jede Seite nutzt diese Klassen statt eigener Grade. Die Schrift-Grenze: <b>Goetheanum</b> trägt die Sprache (Titel, Kicker, Lede, Fliesstext, Hinweise) – Lesbarkeit aus den Faktoren (Zeilenhöhe, Mass, Schnitt). Die Lese-Grotesk <b>Source Sans 3</b> trägt Funktion &amp; Daten (Label, Wert, Meta, Felder, Tabellen) – dort geht Lesbarkeit über Identität. Live aus <code>base.css</code>, B03-sicher (nichts unter 14px).</p>
+      <p>Eine gemessene Grundlage für ALLE Texte&nbsp;– jede Seite nutzt diese Klassen statt eigener Grade. Die Schrift-Grenze: <b>Goetheanum</b> trägt die Sprache (Titel, Kicker, Lede, Fliesstext, Hinweise)&nbsp;– Lesbarkeit aus den Faktoren (Zeilenhöhe, Mass, Schnitt). Die Lese-Grotesk <b>Source Sans 3</b> trägt Funktion &amp; Daten (Label, Wert, Meta, Felder, Tabellen)&nbsp;– dort geht Lesbarkeit über Identität. Live aus <code>base.css</code>, B03-sicher (nichts unter 14px).</p>
     </div>
     <div class="grid cols2">
       <div class="card">
@@ -277,7 +277,7 @@
   <section id="regeln">
     <div class="shead">
       <h2>Typografie-Regeln</h2>
-      <p>Die Hausregeln aus den Typo-Tokens – nachschlagbar und ankerbar. Blau markiert die Kardinalregeln, die nicht verletzt werden.</p>
+      <p>Die Hausregeln aus den Typo-Tokens&nbsp;– nachschlagbar und ankerbar. Blau markiert die Kardinalregeln, die nicht verletzt werden.</p>
     </div>
     <div class="rules" id="rules"></div>
     <p class="note" style="margin-top:var(--s4)">Quelle: <code>assets/typografie/goetheanum-typo-tokens.json</code> (<code>$regeln</code>). Ausführbar als Prüfung über <code>assets/typografie/typo-regeln.yaml</code>.</p>
@@ -287,7 +287,7 @@
   <section id="masse">
     <div class="shead">
       <h2>Maße &amp; Lesemass</h2>
-      <p>Abstände in der 4er-Skala, drei Radien – und das harte Lesemass von rund 66 Zeichen je Zeile (G10).</p>
+      <p>Abstände in der 4er-Skala, drei Radien&nbsp;– und das harte Lesemass von rund 66 Zeichen je Zeile (G10).</p>
     </div>
     <div class="grid cols2">
       <div class="card">
@@ -298,7 +298,7 @@
       </div>
     </div>
     <div class="card soft" style="margin-top:var(--s4)">
-      <p class="lese" style="line-height:1.5">Diese Spalte steht im Lesemass <code>min(28em, 100%)</code> (<code>--measure</code>). Sie zeigt, wie lang eine Zeile im linearen Mengentext höchstens werden soll – 66&nbsp;Zeichen, rund neun Wörter, damit das Auge den Zeilenanfang sicher zurückfindet. Tabellen und Signaletik haben ihr eigenes Mass (G27).</p>
+      <p class="lese" style="line-height:1.5">Diese Spalte steht im Lesemass <code>min(28em, 100%)</code> (<code>--measure</code>). Sie zeigt, wie lang eine Zeile im linearen Mengentext höchstens werden soll&nbsp;– 66&nbsp;Zeichen, rund neun Wörter, damit das Auge den Zeilenanfang sicher zurückfindet. Tabellen und Signaletik haben ihr eigenes Mass (G27).</p>
     </div>
   </section>
 
@@ -346,7 +346,7 @@
 
       <div class="card">
         <span class="kicker">Auszeichnung im Fliesstext</span>
-        <p class="lese" style="margin-top:var(--s3);line-height:1.5">Hier ist etwas <strong>betont</strong> (Laut), hier ein <em>stiller Gegenton</em> (Leise). Anführung: <q>so spricht das Haus</q>. Keine Unterstreichung, keine Versalien – dafür gibt es kein Utility.</p>
+        <p class="lese" style="margin-top:var(--s3);line-height:1.5">Hier ist etwas <strong>betont</strong> (Laut), hier ein <em>stiller Gegenton</em> (Leise). Anführung: <q>so spricht das Haus</q>. Keine Unterstreichung, keine Versalien&nbsp;– dafür gibt es kein Utility.</p>
         <pre class="code">&lt;strong&gt;betont&lt;/strong&gt; · &lt;em&gt;Gegenton&lt;/em&gt; · &lt;q&gt;Zitat&lt;/q&gt;</pre>
       </div>
     </div>
@@ -356,11 +356,11 @@
   <section id="medien">
     <div class="shead">
       <h2>Digital &amp; analog</h2>
-      <p>Das System trägt heute den Bildschirm vollständig. Für den Druck stehen die Gegenstücke noch aus – hier ehrlich ausgewiesen, nicht stillschweigend angenommen.</p>
+      <p>Das System trägt heute den Bildschirm vollständig. Für den Druck stehen die Gegenstücke noch aus&nbsp;– hier ehrlich ausgewiesen, nicht stillschweigend angenommen.</p>
     </div>
     <div class="grid cols2">
       <div class="card">
-        <span class="kicker">Digital – vorhanden</span>
+        <span class="kicker">Digital&nbsp;– vorhanden</span>
         <ul class="status" style="margin-top:var(--s3)">
           <li><span class="mk-ok">✓</span> Farben als Hex, Tokens in CSS und JSON</li>
           <li><span class="mk-ok">✓</span> Hausschrift als Webfont (Variable, wght 190–725)</li>
@@ -369,14 +369,14 @@
         </ul>
       </div>
       <div class="card">
-        <span class="kicker">Analog / Druck – ausstehend</span>
+        <span class="kicker">Analog / Druck&nbsp;– ausstehend</span>
         <ul class="status" style="margin-top:var(--s3)">
           <li><span class="mk-open">○</span> CMYK- und Sonderfarben-Gegenwerte zu den Hex-Farben</li>
           <li><span class="mk-open">○</span> Maße in mm statt px für Satz und Beschnitt</li>
           <li><span class="mk-open">○</span> Beschnitt, Schnittmarken, Sicherheitsabstand</li>
           <li><span class="mk-open">○</span> PDF/X-Ausgabe mit eingebetteten Schriften</li>
         </ul>
-        <p class="note" style="margin-top:var(--s3)">Eigener nächster Schritt – siehe Fahrplan im Strategieblatt (Export-Schicht).</p>
+        <p class="note" style="margin-top:var(--s3)">Eigener nächster Schritt&nbsp;– siehe Fahrplan im Strategieblatt (Export-Schicht).</p>
       </div>
     </div>
   </section>
@@ -388,7 +388,7 @@
   <section id="spielraum">
     <div class="shead">
       <h2>Spielraum &amp; Welten</h2>
-      <p>Einheit kommt aus Tokens und Regeln — nicht aus Gleichförmigkeit der
+      <p>Einheit kommt aus Tokens und Regeln&nbsp;— nicht aus Gleichförmigkeit der
          Komposition. Was fest ist, prüft die Maschine; was frei ist, entscheidet
          die Seite.</p>
     </div>
@@ -398,18 +398,18 @@
         <span class="kicker">Der Leitsatz · Dramaturgie</span>
         <p style="margin-top:var(--s3);max-width:58ch"><b style="font-weight:var(--w-deutlich)">Ein</b> Hero je Seite,
           <b style="font-weight:var(--w-deutlich)">eine</b> Primärhandlung je Blick, höchstens
-          <b style="font-weight:var(--w-deutlich)">eine</b> Akzentfläche je Bildschirmhöhe — dafür grosse Sprünge:
+          <b style="font-weight:var(--w-deutlich)">eine</b> Akzentfläche je Bildschirmhöhe&nbsp;— dafür grosse Sprünge:
           Riesengrad neben Kleingrad, volle Breite neben schmaler Spalte, Dichte
           neben Leere. Spannung entsteht aus Komposition, nie aus neuen Werten.</p>
       </div>
       <div class="card">
         <span class="kicker">Welten · Dialekte auf denselben Tokens</span>
         <p style="margin-top:var(--s3);max-width:58ch">Eine Welt schaltet Stimmungs-Tokens
-          um (Flächen, abgeleitete Tinten) — nie Regeln, nie Grade. Ein Attribut genügt:
+          um (Flächen, abgeleitete Tinten)&nbsp;— nie Regeln, nie Grade. Ein Attribut genügt:
           <code>&lt;html data-welt="warm"&gt;</code>. Die Bühne (<code>--stage-*</code>)
           war die erste Welt; als Experiment steht jetzt
           <a href="stilprobe-warm.html">die Stilprobe <b style="font-weight:var(--w-deutlich)">warm</b></a>
-          bereit — Kontraste gerechnet, Entscheid offen. Gestalt-Experimente beginnen
+          bereit&nbsp;— Kontraste gerechnet, Entscheid offen. Gestalt-Experimente beginnen
           als ratifizierte Ausnahme (<code># ds-ok</code>) an einer Seite; bewährt →
           Welt oder Freiheitsgrad, sonst löst <code>ds-fix</code> auf.</p>
       </div>
@@ -432,7 +432,7 @@
     </div>
     <p class="note" style="margin-top:var(--s4)">Aufgenommen nach dem Varianz-Entwurf
       (<a href="https://github.com/phtok/goeloggen/blob/main/docs/gestaltungsspielraum-entwurf.md">docs/gestaltungsspielraum-entwurf.md</a>,
-      Ansätze 1–3) — Beschluss vom 10. Juli 2026.</p>
+      Ansätze 1–3)&nbsp;— Beschluss vom 10.&nbsp;Juli 2026.</p>
   </section>
 
   <!-- ================= Perspektiven ================= -->
@@ -443,7 +443,7 @@
     </div>
     <p class="note" style="max-width:64ch">
       <b style="font-weight:var(--w-deutlich)">Überholt, ein neuer Angang steht aus.</b>
-      Die vier Nachbauten bilden den 6. Juli 2026 ab; so sehen die Seiten heute
+      Die vier Nachbauten bilden den 6.&nbsp;Juli 2026 ab; so sehen die Seiten heute
       nicht mehr aus. Sie bleiben zum Nachschlagen stehen, werden aber nicht
       mehr gepflegt. Die
       gerechneten Zahlen dahinter stehen in
@@ -451,26 +451,26 @@
       der <b style="font-weight:var(--w-deutlich)">maschinelle Schnellbefund</b>
       (<code>tools/ds-extern.py</code>, zwölf belegbare Prüfungen je URL, Score) liegt in
       <a href="https://github.com/phtok/goeloggen/blob/main/docs/webfamilie-konformitaet.md">docs/webfamilie-konformitaet.md</a>
-      — Stand Juli 2026: goetheanum.ch 50 % · anthroposophie.org 8 % ·
-      dasgoetheanum.com 25 % · goetheanum.tv 33 %.
+      — Stand Juli 2026: goetheanum.ch 50&nbsp;% · anthroposophie.org 8&nbsp;% ·
+      dasgoetheanum.com 25&nbsp;% · goetheanum.tv 33&nbsp;%.
     </p>
     <div class="grid4" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s4);margin-top:var(--s6)">
       <a class="teaser stack" href="../perspektiven/goetheanum-ch.html">
         <span class="thumb" aria-hidden="true" style="background:var(--blue-solid)"></span>
         <span><span class="kick">Hauptseite</span><h3>goetheanum.ch</h3>
-        <p class="ex">Die Startseite im Hausbild — Kalender, Teaser und der Sieben-Block-Footer, komplett.</p></span></a>
+        <p class="ex">Die Startseite im Hausbild&nbsp;— Kalender, Teaser und der Sieben-Block-Footer, komplett.</p></span></a>
       <a class="teaser stack" href="../perspektiven/dasgoetheanum.html">
         <span class="thumb" aria-hidden="true" style="background:var(--gold-deep)"></span>
         <span><span class="kick">Wochenschrift</span><h3>dasgoetheanum.com</h3>
-        <p class="ex">Die Startseite im Hausbild — Aufmacher, Rubriken und Abo-Leiste, komplett.</p></span></a>
+        <p class="ex">Die Startseite im Hausbild&nbsp;— Aufmacher, Rubriken und Abo-Leiste, komplett.</p></span></a>
       <a class="teaser stack" href="../perspektiven/goetheanum-tv.html">
         <span class="thumb" aria-hidden="true" style="background:var(--stage-bg2)"></span>
         <span><span class="kick">Streaming</span><h3>goetheanum.tv</h3>
-        <p class="ex">Die Startseite im Hausbild — die ganze dunkle Bühne mit echten Reihen.</p></span></a>
+        <p class="ex">Die Startseite im Hausbild&nbsp;— die ganze dunkle Bühne mit echten Reihen.</p></span></a>
       <a class="teaser stack" href="../perspektiven/anthroposophie-org.html">
         <span class="thumb" aria-hidden="true" style="background:var(--sek-aas)"></span>
         <span><span class="kick">Weltweit</span><h3>anthroposophie.org</h3>
-        <p class="ex">Die Startseite im Hausbild — Rubrik, Heft-Archiv und Newsletter, komplett.</p></span></a>
+        <p class="ex">Die Startseite im Hausbild&nbsp;— Rubrik, Heft-Archiv und Newsletter, komplett.</p></span></a>
     </div>
   </section>
 
