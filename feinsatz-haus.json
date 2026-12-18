@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/phtok/feinsatz/v0.1.0/feinsatz/regeln/profil.schema.json",
+  "id": "haus",
+  "titel": "Hausprofil Sætzerei für goeloggen (aus designs/tools/feinsatz-haus.json)",
+  "regeln": "1.1.0",
+  "schmal": {
+    "zeichen": "nbsp",
+    "grund": "Geschützt ist Pflicht, schmal ist Wahl: U+00A0 und U+202F gelten gleich (rsa/design-system/mikrotypografie.md § K20)."
+  },
+  "sprachen": {
+    "de": {
+      "als": "de-CH",
+      "ohne": ["ZE08"],
+      "grund": "Guillemets stehen im Haus immer nach aussen («…», ‹…›), auch ohne lang=de-CH; die Schweizer Uhrzeit (14.30 Uhr) nur, wo die Seite de-CH setzt."
+    }
+  },
+  "tor": "A",
+  "bericht": "H",
+  "aus": {
+    "regeln": ["AZ01", "AZ02", "AZ03", "AZ04", "AZ05", "AZ06", "AZ07", "SZ10", "LZ05", "LZ04"],
+    "grund": "Die Anführung führt K5. LZ05 (Leerzeichen am Zeilenende) sieht im Quelltext niemand, der Browser fasst Leerraum zusammen. LZ04 nur hier: › steht als Menüpfad (Format › Schriftart) und ‹ als Zurück-Pfeil, beides mit Abstand."
+  },
+  "aus_in_skripten": {
+    "regeln": ["LZ01", "LZ09", "ZE04", "ZE05", "SZ07", "AU01", "AU02"],
+    "grund": "In Zeichenketten der Skripte steht neben Oberflächentext viel Code; diese Regeln greifen dort zu oft daneben (Spread ..., CSS-Werte, Formate)."
+  },
+  "gedankenstrich": {
+    "geviert_erlaubt": true,
+    "meldung": "Abstand vor Gedankenstrich schützen (Strich nicht an den Zeilenanfang)",
+    "grund": "Hausentscheid: – oder — ist Wahl, der geschützte Abstand davor Pflicht."
+  },
+  "nie_melden": [
+    {"regel": "SZ09", "grund": "Vor- und Nachname nie binden (CLAUDE.md § Umbrüche): Initialen."},
+    {"regel": "AB03", "auto": "H", "grund": "Vor- und Nachname nie binden: Titel oder Anrede vor Namen."},
+    {"regel": "ZE01", "stelle": "\\d(?:px|pt|em|rem|vh|vw|ms|dpi|ppi|kB|KB|MB|GB)$", "grund": "Einheiten ohne Abstand sind fast immer CSS oder Code, nicht Satz."},
+    {"regel": "LZ02", "umfeld": "\\d[ \\u00a0\\u202f]+:[ \\u00a0\\u202f]*\\d", "grund": "Verhältnis mit Abstand (9 : 16, 1 : 1000) ist richtig (ZE12)."}
+  ],
+  "ausnahmen": {
+    "vermerk": "ds-lint: abstand-ok",
+    "attribut": "data-k20=\"zitiert\"",
+    "grund": "Zeilen mit dem Vermerk und zitierte Elemente (Quelltexte, TEI, GA) werden nie normalisiert."
+  },
+  "entscheide": [
+    {"id": "ss", "text": "Schweizer Rechtschreibung: ss statt ß.", "pruefer": "keiner; Rechtschreibung, nicht Feinsatz"},
+    {"id": "namen", "text": "Vor- und Nachname nie binden, im Fliesstext; nur in Namenslisten.", "pruefer": "nie_melden SZ09, AB03/H"},
+    {"id": "guillemets", "text": "Guillemets nach aussen auf jeder Seite.", "pruefer": "sprachen.de.als = de-CH"}
+  ]
+}

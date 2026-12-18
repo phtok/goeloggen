@@ -1,0 +1,26 @@
+{
+  "sprache": "de",
+  "dateien": [
+    "**/*.html"
+  ],
+  "ignorieren": [
+    "archive/**",
+    "**/archive/**",
+    "assets/vendor/**",
+    "**/collections/**",
+    "tools/goetheanum-fontfix/**",
+    "node_modules/**",
+    "**/proof.html",
+    "**/kerning.html",
+    "**/ineinander.html",
+    "**/zuordnen.html",
+    "**/ligvorschau.html",
+    "**/werkzeug.html",
+    "**/tester.html",
+    "**/typografie.html",
+    "**/vorschau.html",
+    "**/schrift-vergleich.html",
+    "**/guillemets.html"
+  ],
+  "profil": "feinsatz-haus.json"
+}

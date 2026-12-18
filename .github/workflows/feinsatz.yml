@@ -1,0 +1,8 @@
+name: feinsatz
+on: [push, pull_request]
+jobs:
+  feinsatz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: phtok/feinsatz@v0
