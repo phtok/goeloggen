@@ -93,3 +93,22 @@ in `tokens.css` nachschlagen. (Kandidat für `ds-lint`: unbekannte
 - Kategorie-Titel in Listen/Legenden: Unterscheidung mit genau einem
   Merkmal (G01) — leiser (`--ink-print-leise` im Druck), gleicher Grad,
   gleiche Einrückung wie die Einträge.
+
+## 8. Bestätigen, Fokus, Antwortzeit
+
+Aus dem Reel von David Feldman (18. 12. 2026); Herleitung und Tabelle:
+`rsa/design-system/bewegung.md` § 7 im Repo `designs`. Bewegung nur aus
+den Tokens (DS04); ohne Bewegung steht der Endzustand sofort.
+
+- **Bestätigen:** Speichern und Kopieren antworten am Knopf selbst –
+  ein kurzer Puls (`--dauer-hauch`) und das Wort wechselt
+  (‹Gespeichert›, ‹Kopiert›). Keine Meldung anderswo nötig.
+- **Icon-Wechsel** (Kopieren zu Haken): überblenden mit Massstab und
+  Unschärfe, nicht hart tauschen.
+- **Fokus:** Ein offener Dialog dunkelt den Rest ab (`::backdrop`);
+  Hauptknopf unten rechts, am Telefon in voller Breite (Fitts, B04).
+- **Auswahl:** Kontextmenüs zeigen das Häufige; Seltenes hinter ‹Mehr›
+  (Hick).
+- **Antwortzeit:** unter 400 ms antworten (Doherty). Dauert die Maschine
+  länger: Zustand sofort zeigen und im Hintergrund nachziehen, sonst
+  Skelett in gleichen Massen.
