@@ -191,6 +191,8 @@ Sandbox das Backend nicht lässt) steht in `CLAUDE-REF.md` § Seite
 anschauen. Zwei Breiten ansehen
 (**1280** und **420**), und im Zweifel den Schriftgrad messen statt schätzen:
 `getComputedStyle(el).fontSize`. Was gleich wichtig ist, muss gleich gross sein.
+Für diesen Blick gibt es den Skill `gestaltblick` (`project-skills/gestaltblick/`):
+zwölf Linsen, ein Mess-Skript für Grade und Farben, eine feste Antwortform.
 
 **Artefakt-Farben schützen:** physische Farben (gedruckte Karte ist immer weiss,
 ein Telefon-Mockup zeigt die echte App) sind **keine** Theme-Flächen. Solche
