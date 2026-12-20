@@ -236,6 +236,24 @@ macOS-Fassung und ob Word für Mac den Platz ‹Asiatischer Text› ohne
 eingeschaltete Systemsprache zeigt. Vor dem Veröffentlichen einmal an einem
 Mac durchspielen.
 
+## Entscheid 10. 12.: Latein in der Mischung (Probenblatt 3)
+
+Ergebnis der Probenblätter (Chinesisch, Japanisch, Koreanisch, Hebräisch,
+Georgisch): **das Latein soll neben den anderen Schriftsystemen nicht
+schwerer wirken.**
+
+| Mischung mit | Latein im Fliesstext |
+|---|---|
+| Chinesisch, Japanisch, Koreanisch, Hebräisch | variabel **380** (statt Klar 440) |
+| Georgisch | Klar **440** (Georgisch ist selbst kräftiger; 380 entfällt) |
+
+Auszeichnung (A-Zeilen): Deutlich 580 bzw. Laut 680 über dem gewählten
+Grundwert. Grössen der Fremdschrift: Chinesisch und Japanisch 92 %,
+Koreanisch 95 %, Hebräisch und Georgisch 93 %.
+
+Folge für Word und Pages: Gewicht 380 gibt es nur in der variablen Schrift;
+im Mac-Test prüfen, ob die Programme sie stufenlos zeigen (offen).
+
 ## Testplan Mac (Entscheid 8. 12.)
 
 An einem Mac im Haus, aktuelles macOS, Word, Pages, InDesign. Ergebnis
