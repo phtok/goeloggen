@@ -6,6 +6,10 @@
 #                                  Source Sans 3 Regular, Semibold, Bold; dazu OFL
 #   Noto-Sans-Hebrew-Mac.zip       Regular, Medium, SemiBold, unverändert von Google,
 #   Noto-Sans-Georgian-Mac.zip     mit OFL.txt
+#   Goetheanum-Arabisch-Mac.zip    Arabisch Leise bis Laut (Haus), mit OFL
+#
+# Was es gibt, steht in zips.json; die Liste auf schriften-installieren.html
+# schreibt tools/schrift-zips/seite.py daraus (--pruefen im Workflow).
 #
 # Aufruf:  python3 tools/schrift-zips/bauen.py --out dist
 # Noto kommt von fonts.google.com/download/list (Manifest mit den statischen
@@ -17,14 +21,7 @@ REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 ROOT = os.path.join(REPO, "assets/fonts/goetheanum")
 STAMP = (2026, 12, 8, 0, 0, 0)
 
-HAUS = [("Office", n) for n in (
-    "GoetheanumSchriftLeise.ttf", "GoetheanumSchriftRuhig.ttf", "GoetheanumSchriftKlar.ttf",
-    "GoetheanumSchriftDeutlich.ttf", "GoetheanumSchriftLaut.ttf", "GoetheanumKursiv.ttf")] + \
-       [("Begleitschriften", "SourceSans3-" + s + ".ttf") for s in ("Regular", "Semibold", "Bold")]
-HAUS_LIZENZ = [("Begleitschriften/LICENSE-SourceSans3.md", "OFL-SourceSans3.txt"),
-               ("OFL.txt", "OFL-Goetheanum.txt")]
-NOTO = {"Noto Sans Hebrew": "NotoSansHebrew", "Noto Sans Georgian": "NotoSansGeorgian"}
-NOTO_SCHNITTE = ("Regular", "Medium", "SemiBold")
+CONF = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "zips.json"), encoding="utf-8"))
 
 
 def zipen(pfad, eintraege):
@@ -48,25 +45,26 @@ def holen(url):
             print("Wiederholung:", e, file=sys.stderr)
 
 
-def haus(out):
+def lokal(out, z):
+    """ZIP aus Dateien im Repo (Haus, Arabisch)."""
     ein = []
-    for ordner, name in HAUS:
+    for ordner, name in z["dateien"]:
         p = os.path.join(ROOT, ordner, name)
         if not os.path.isfile(p):
             raise SystemExit("fehlt: " + p)
         ein.append((name, open(p, "rb").read()))
-    for quelle, name in HAUS_LIZENZ:
+    for quelle, name in z.get("lizenz", []):
         ein.append((name, open(os.path.join(ROOT, quelle), "rb").read()))
-    zipen(os.path.join(out, "Goetheanum-Schriften-Mac.zip"), ein)
+    zipen(os.path.join(out, z["zip"]), ein)
 
 
-def noto(out, familie, praefix):
-    roh = holen("https://fonts.google.com/download/list?family=" + urllib.parse.quote(familie))
+def noto(out, z):
+    roh = holen("https://fonts.google.com/download/list?family=" + urllib.parse.quote(z["familie"]))
     m = json.loads(roh.split(b"\n", 1)[1])["manifest"]
     refs = {r["filename"]: r["url"] for r in m["fileRefs"]}
     ein = []
-    for s in NOTO_SCHNITTE:
-        ref = "static/%s-%s.ttf" % (praefix, s)
+    for s in z["schnitte"]:
+        ref = "static/%s-%s.ttf" % (z["praefix"], s)
         if ref not in refs:
             raise SystemExit("bei Google nicht mehr da: " + ref)
         daten = holen(refs[ref])
@@ -75,19 +73,16 @@ def noto(out, familie, praefix):
         ein.append((os.path.basename(ref), daten))
     ofl = [f for f in m["files"] if f["filename"] == "OFL.txt"]
     if not ofl:
-        raise SystemExit("OFL.txt fehlt im Manifest: " + familie)
+        raise SystemExit("OFL.txt fehlt im Manifest: " + z["familie"])
     ein.append(("OFL.txt", ofl[0]["contents"].encode("utf-8")))
-    zipen(os.path.join(out, familie.replace(" ", "-") + "-Mac.zip"), ein)
+    zipen(os.path.join(out, z["zip"]), ein)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="dist")
-    ap.add_argument("--nur", choices=["haus", "noto"])
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    if a.nur != "noto":
-        haus(a.out)
-    if a.nur != "haus":
-        for fam, pre in NOTO.items():
-            noto(a.out, fam, pre)
+    lokal(a.out, CONF["haus"])
+    for z in CONF["systeme"]:
+        (lokal if z["quelle"] == "haus" else noto)(a.out, z)

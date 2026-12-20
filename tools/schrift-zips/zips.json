@@ -1,0 +1,35 @@
+{
+  "haus": {
+    "zip": "Goetheanum-Schriften-Mac.zip",
+    "dateien": [
+      ["Office", "GoetheanumSchriftLeise.ttf"], ["Office", "GoetheanumSchriftRuhig.ttf"],
+      ["Office", "GoetheanumSchriftKlar.ttf"], ["Office", "GoetheanumSchriftDeutlich.ttf"],
+      ["Office", "GoetheanumSchriftLaut.ttf"], ["Office", "GoetheanumKursiv.ttf"],
+      ["Begleitschriften", "SourceSans3-Regular.ttf"], ["Begleitschriften", "SourceSans3-Semibold.ttf"],
+      ["Begleitschriften", "SourceSans3-Bold.ttf"]
+    ],
+    "lizenz": [["Begleitschriften/LICENSE-SourceSans3.md", "OFL-SourceSans3.txt"], ["OFL.txt", "OFL-Goetheanum.txt"]]
+  },
+  "systeme": [
+    {
+      "id": "arabisch", "name": "Arabisch", "schrift": "Goetheanum Arabisch",
+      "zip": "Goetheanum-Arabisch-Mac.zip", "quelle": "haus",
+      "dateien": [
+        ["Begleitschriften", "GoetheanumArabischLeise.ttf"], ["Begleitschriften", "GoetheanumArabischRuhig.ttf"],
+        ["Begleitschriften", "GoetheanumArabischKlar.ttf"], ["Begleitschriften", "GoetheanumArabischDeutlich.ttf"],
+        ["Begleitschriften", "GoetheanumArabischLaut.ttf"]
+      ],
+      "lizenz": [["Begleitschriften/OFL-Arabisch.txt", "OFL-Arabisch.txt"]]
+    },
+    {
+      "id": "hebraeisch", "name": "Hebräisch", "schrift": "Noto Sans Hebrew",
+      "zip": "Noto-Sans-Hebrew-Mac.zip", "quelle": "google",
+      "familie": "Noto Sans Hebrew", "praefix": "NotoSansHebrew", "schnitte": ["Regular", "Medium", "SemiBold"]
+    },
+    {
+      "id": "georgisch", "name": "Georgisch", "schrift": "Noto Sans Georgian",
+      "zip": "Noto-Sans-Georgian-Mac.zip", "quelle": "google",
+      "familie": "Noto Sans Georgian", "praefix": "NotoSansGeorgian", "schnitte": ["Regular", "Medium", "SemiBold"]
+    }
+  ]
+}
