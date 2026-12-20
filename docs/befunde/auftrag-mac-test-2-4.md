@@ -37,6 +37,15 @@ Goetheanum, Dornach. Landwirtschaftliche Tagung 2026.
 Zeile 2 `lang` zh-Hans, Zeile 3 zh-Hant, 4 ja, 5 ko (wo das Programm eine
 Sprache je Absatz kennt, setzen).
 
+## Soll Latein (Entscheid 10. 12.)
+
+In der Mischung mit Chinesisch, Japanisch, Koreanisch und Hebräisch steht
+das Latein auf **variabel 380**, mit Georgisch auf **Klar 440**, damit es
+nicht schwerer wirkt als die Fremdschrift. Prüfen: Lässt sich in Word, Pages
+und InDesign die variable Schrift auf 380 stellen (Wert oder benannte
+Schnitte), und bleibt das Gewicht im PDF erhalten? Festhalten, welcher
+benannte Schnitt am nächsten liegt, falls nicht.
+
 ## Soll (Spickzettel, gemessen 9. 12.)
 
 | Hausschnitt | Chinesisch | Japanisch | Koreanisch | Hebräisch | Georgisch |
