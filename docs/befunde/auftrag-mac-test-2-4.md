@@ -37,6 +37,26 @@ Goetheanum, Dornach. Landwirtschaftliche Tagung 2026.
 Zeile 2 `lang` zh-Hans, Zeile 3 zh-Hant, 4 ja, 5 ko (wo das Programm eine
 Sprache je Absatz kennt, setzen).
 
+## Mustersätze Latein erweitert (V2c, Prüfung der neuen Zeichen)
+
+Zusätzlich in Word und Pages (je eigener Absatz, Familie ‹Goetheanum› in
+Leise, Klar, Laut und ‹Goetheanum Kursiv›, 28 pt, Zeilenabstand einfach):
+
+```
+Tiếng Việt có sáu thanh: ma, mà, má, mả, mã, mạ. Ở Hà Nội, ngày đẹp trời.
+ẤẦẨẪẬ ẮẰẲẴẶ ẾỀỂỄỆ ỐỒỔỖỘ ỚỜỞỠỢ ỨỪỬỮỰ ǕǗǙǛ
+Zhōngguó rén ài hē chá. Lǜsè de shù, nǚ’ér, lǘ, lüè.
+Ɖevi aɖe ɖe ŋku ɖe ɔ̃. Ɣe ɖe ʋu ƒe nu. Ɔ Ɖ Ɛ Ƒ Ɣ Ʋ
+Hawaiʻi, ʻōlelo, ʻohana, Oʻahu
+```
+
+Prüfen: (a) jedes Zeichen in der Goetheanum-Schrift, keine Ersatzschrift;
+(b) die Akzent-Stapel der Zeile 2 oben nicht abgeschnitten; (c) a + ^ + ´
+setzt sich zu ấ zusammen. Das schiefe ɔ̃ in der Kursive ist bekannt.
+Ergebnis je Programm und Schnitt als Zeile in `befund.md`, dazu
+Bildschirmfotos. Hintergrund:
+`docs/befunde/latein-v2c-2026-12-09.md` § 5.
+
 ## Soll Latein (Entscheid 10. 12.)
 
 In der Mischung mit Chinesisch, Japanisch, Koreanisch und Hebräisch steht
