@@ -295,6 +295,9 @@ mit Bildschirmfotos in `docs/befunde/`, Werte in die Tabelle
 
 ## Spickzettel (Auftrag 8. 12.)
 
+**Mac-Test 2–4 (10./11. 12.) und Umsetzung 20. 12.:** `docs/befunde/mac-test-2-4/README.md`.
+Laut im fremden Text entfällt, Latein dort Ruhig (variabel 380).
+
 Seite bei den Schriften auf werkzeuge.goetheanum.ch, aus
 `design-system/starter.html`, Eintrag in `tools.json`, und dasselbe als
 PDF (A4, zum Ausdrucken und Herunterladen). Inhalt nur, was der Nutzer
