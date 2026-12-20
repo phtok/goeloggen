@@ -365,6 +365,47 @@ U+FB50 …).
    Empfehlung ja; Mischen im Wort geht nicht. Messung und Probe:
    `latein-erweiterung-2026-12-08.md`.
 
+## Z1 umgesetzt (20. 12.): Mac-ZIPs
+
+- **Workflow:** `.github/workflows/schrift-zips.yml` ruft `tools/schrift-zips/bauen.py`
+  und legt drei ZIPs ins Release `schrift-zips` (nicht ins Repo). Lauf bei
+  Änderung an `Office/`, `Begleitschriften/`, `OFL.txt` und den beiden
+  Dateien; auf PRs nur bauen und prüfen, auf `main` auch veröffentlichen.
+- **Inhalt:** `Goetheanum-Schriften-Mac.zip` (1,1 MB): 9 Schriftdateien flach
+  (Leise, Ruhig, Klar, Deutlich, Laut, Kursiv; Source Sans 3 Regular,
+  Semibold, Bold) plus `OFL-Goetheanum.txt`, `OFL-SourceSans3.txt`.
+  `Noto-Sans-Hebrew-Mac.zip` (84 KB) und `Noto-Sans-Georgian-Mac.zip` (110 KB):
+  Regular, Medium, SemiBold unverändert von Google
+  (`fonts.google.com/download/list`, statische Dateien), mit `OFL.txt`.
+  CJK: kein ZIP.
+- **Seiten:** https://werkzeuge.goetheanum.ch/schriften-installieren.html
+  zeigt drei Knöpfe und dieselben drei Schritte wie der Spickzettel
+  (https://werkzeuge.goetheanum.ch/schriften-mischen.html § Installieren);
+  dort zeigen ‹Hausschrift›, ‹Noto Sans Hebrew/Georgian› auf die ZIPs. PDF neu gebaut.
+- **Windows:** Seite führt keine Windows-Anleitung mehr (Entscheid 8. 12.).
+  Der alte Installer-Workflow `schrift-installer.yml` läuft unverändert weiter
+  und speist noch das Gesamt-ZIP `Goetheanum-Schriften.zip`
+  (https://werkzeuge.goetheanum.ch/schriften.html, Abschnitt Download, nennt
+  dort noch ‹Für Mac/Windows installieren›). **Offen, Entscheid des Inhabers:**
+  Installer und diesen Abschnitt abschalten oder stehen lassen.
+- **Erster Lauf:** Das Release `schrift-zips` entsteht erst beim Merge auf
+  `main`; vorher laufen die Knöpfe ins Leere.
+
+### Checkliste Durchlauf am Mac (Inhaber, mit Bildschirmfotos)
+
+Nach dem Merge, wenn der Workflow `Schrift-ZIPs bauen` grün ist. Fotos nach
+`docs/befunde/mac-test-z1/`.
+
+1. https://werkzeuge.goetheanum.ch/schriften-installieren.html in Safari öffnen; Knopf ‹Hausschrift laden›: lädt `Goetheanum-Schriften-Mac.zip`.
+2. ZIP doppelklicken: Ordner `Goetheanum-Schriften-Mac` in ‹Downloads›, 11 Dateien (9 Schriften, 2 OFL). Foto.
+3. Ordner öffnen, ⌘A, Doppelklick: Schriftsammlung öffnet sich. Wortlaut des Knopfs und der Meldung notieren, Foto.
+4. ‹Installieren›: erscheint ohne Passwort? Sicherheitsmeldung ja/nein? Foto.
+5. Programme neu starten; in Word, Pages, InDesign: Goetheanum Schrift Leise, Ruhig, Klar, Deutlich, Laut, Kursiv und Source Sans 3 im Menü; ⌘B Klar → Laut.
+6. Alte Fassung (3.0 aus früherem Installer oder 2.x): in der Schriftsammlung ‹Goetheanum› suchen, alte Einträge löschen; Doppelgänger-Meldung beim Installieren notieren.
+7. Hebräisch- und Georgisch-ZIP: laden, installieren; Noto Sans Hebrew und Georgian in Regular, Medium, SemiBold sichtbar? Word › Komplexe Skripts wählbar?
+8. Chinesisch, Japanisch, Koreanisch: ohne ZIP lesbar (Systemschriften), Schnitte nach der Tabelle (§ Mac ohne Installer).
+9. Seite auf dem Mac in 1280 und schmal (Fenster ziehen): kein Umbruch-Unfall, Knöpfe erreichbar.
+
 ## Etappen nach Entscheid
 
 | Etappe | Inhalt | Modell |
