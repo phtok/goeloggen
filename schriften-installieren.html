@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
 <title>Schriften installieren · Goetheanum</title>
-<meta name="description" content="Die Goetheanum-Schriften mit einer Setup-App installieren, für Windows und Mac." />
+<meta name="description" content="Die Goetheanum-Schriften als ZIP laden und am Mac installieren, dazu Hebräisch und Georgisch." />
 <link rel="icon" type="image/svg+xml" href="assets/favicons/kreis-blau/favicon.svg" />
 <link rel="stylesheet" href="design-system/tokens.css" />
 <link rel="stylesheet" href="design-system/base.css" />
@@ -13,16 +13,13 @@
 <style>
   .hero{padding-block:clamp(40px,7vw,72px) var(--s8)}
   .hero h1{font-family:var(--font);font-weight:var(--w-deutlich);font-size:clamp(30px,5.2vw,52px);max-width:18ch}
-  .systeme{display:grid;gap:var(--s6);grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr))}
-  .systeme .card{display:flex;flex-direction:column;gap:var(--s5)}
-  .systeme h2{font-size:var(--t-h2)}
-  .systeme .btn{align-self:flex-start}
-  .schritte{margin:0;padding-left:1.4em;hyphens:manual;display:grid;gap:var(--s2);line-height:var(--lh-body)}
-  .inhalt{margin-top:var(--s8);display:grid;gap:var(--s4);max-width:var(--measure-text)}
-  .inhalt dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:var(--s3) var(--s6)}
-  .inhalt dt{font-family:var(--font-text);color:var(--muted)}
-  .inhalt dd{margin:0;font-family:var(--font-text);hyphens:manual}
-  @media (max-width:520px){.inhalt dl{grid-template-columns:1fr;gap:var(--s1) 0}.inhalt dd{margin-bottom:var(--s3)}}
+  .zips{display:grid;gap:var(--s6);grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr))}
+  .zips .card{display:flex;flex-direction:column;gap:var(--s3)}
+  .zips h2{font-size:var(--t-h2)}
+  .zips .btn{align-self:flex-start;margin-top:auto}
+  .zips p,.anleitung p{margin:0;hyphens:manual}
+  .anleitung{margin-top:var(--s8);display:grid;gap:var(--s4);max-width:var(--measure-text)}
+  .schritte{margin:0;padding-left:1.4em;hyphens:manual;display:grid;gap:var(--s2);font-family:var(--font-text);line-height:var(--lh-body)}
 </style>
 </head>
 <body>
@@ -36,43 +33,33 @@
     <h1>Schriften installieren</h1>
   </section>
 
-  <section class="systeme" id="systeme">
-    <div class="card" id="mac">
-      <h2>Mac</h2>
-      <a class="btn primary" href="https://github.com/phtok/goeloggen/releases/download/schrift-installer/Goetheanum-Schriften-3.0-Mac.pkg" download>Für Mac laden</a>
-      <ol class="schritte">
-        <li>Datei öffnen.</li>
-        <li>Meldet der Mac, sie lasse sich nicht öffnen: Systemeinstellungen › Datenschutz &amp; Sicherheit › <q>Dennoch öffnen</q>.</li>
-        <li>Ziel wählen: <q>Für alle Benutzer</q> (Passwort eines Admins) oder <q>Nur für mich</q> (ohne Admin).</li>
-        <li>Zusätze wählen, <q>Installieren</q>.</li>
-      </ol>
-      <p class="meta">Eine alte Fassung für alle Benutzer entfernt nur der Weg <q>Für alle Benutzer</q>.</p>
+  <section class="zips" id="laden">
+    <div class="card" id="haus">
+      <h2>Hausschrift</h2>
+      <p class="meta">9&nbsp;Schriften, 1&nbsp;MB</p>
+      <a class="btn primary" href="https://github.com/phtok/goeloggen/releases/download/schrift-zips/Goetheanum-Schriften-Mac.zip" download>Hausschrift laden</a>
     </div>
-    <div class="card" id="windows">
-      <h2>Windows</h2>
-      <a class="btn" href="https://github.com/phtok/goeloggen/releases/download/schrift-installer/Goetheanum-Schriften-3.0-Windows.exe" download>Für Windows laden</a>
-      <ol class="schritte">
-        <li>Datei öffnen. Fragt der Browser nach: <q>Behalten</q>.</li>
-        <li>Warnt Windows: <q>Weitere Informationen</q>, dann <q>Trotzdem ausführen</q>.</li>
-        <li>Zusätze wählen, <q>Installieren</q>.</li>
-      </ol>
-      <p class="meta">Windows&nbsp;10 und&nbsp;11, ohne Adminrechte.</p>
+    <div class="card" id="hebraeisch">
+      <h2>Hebräisch</h2>
+      <p class="meta">Noto Sans Hebrew, 3&nbsp;Schriften, 0,1&nbsp;MB</p>
+      <a class="btn" href="https://github.com/phtok/goeloggen/releases/download/schrift-zips/Noto-Sans-Hebrew-Mac.zip" download>Hebräisch laden</a>
+    </div>
+    <div class="card" id="georgisch">
+      <h2>Georgisch</h2>
+      <p class="meta">Noto Sans Georgian, 3&nbsp;Schriften, 0,1&nbsp;MB</p>
+      <a class="btn" href="https://github.com/phtok/goeloggen/releases/download/schrift-zips/Noto-Sans-Georgian-Mac.zip" download>Georgisch laden</a>
     </div>
   </section>
 
-  <section class="inhalt">
-    <h2>Inhalt</h2>
-    <dl>
-      <dt>Immer</dt>
-      <dd>Goetheanum Schrift (Klar, Laut, Leise), Ruhig, Deutlich, Icons, Pfeile; Source&nbsp;Sans&nbsp;3</dd>
-      <dt>Zur Wahl</dt>
-      <dd>Goetheanum Arabisch, Goetheanum Variabel (Gestaltung)</dd>
-      <dt>Frühere Fassungen</dt>
-      <dd>werden zuerst entfernt</dd>
-      <dt>Danach</dt>
-      <dd>Word, PowerPoint und Co. neu starten</dd>
-    </dl>
-    <p class="meta">Für die IT: <a href="https://github.com/phtok/goeloggen/blob/main/assets/fonts/goetheanum/Installer/README.md">stille Installation und Skripte</a></p>
+  <section class="anleitung" id="anleitung">
+    <h2>Installieren</h2>
+    <ol class="schritte">
+      <li>ZIP laden und öffnen.</li>
+      <li>Alle Dateien markieren (⌘A), Doppelklick.</li>
+      <li>In der Schriftsammlung <q>Installieren</q>, dann die Programme neu starten.</li>
+    </ol>
+    <p class="meta">Alte Fassung: in der Schriftsammlung <q>Goetheanum</q> suchen, alte Einträge löschen.</p>
+    <p class="meta">Chinesisch, Japanisch, Koreanisch: am Mac vorhanden, kein Download.</p>
   </section>
 
 </main>
@@ -84,21 +71,5 @@
   </div>
 </footer>
 
-<script>
-  // Mac steht zuerst; wer Windows nutzt, bekommt Windows zuerst und als Hauptknopf
-  (function () {
-    var p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
-    var ua = navigator.userAgent.toLowerCase();
-    var mac = p.indexOf('mac') > -1 && !('ontouchend' in document);
-    var win = p.indexOf('win') > -1 || ua.indexOf('windows') > -1;
-    if (!mac && !win) return;
-    if (mac) return;   // Mac steht ohnehin zuerst und als Hauptknopf
-    var eigen = document.getElementById('windows');
-    var anders = document.getElementById('mac');
-    eigen.parentNode.insertBefore(eigen, eigen.parentNode.firstChild);
-    eigen.querySelector('.btn').classList.add('primary');
-    anders.querySelector('.btn').classList.remove('primary');
-  })();
-</script>
 </body>
 </html>

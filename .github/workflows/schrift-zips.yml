@@ -1,0 +1,87 @@
+name: Schrift-ZIPs bauen
+
+# Mac ohne Installer (Entscheid Inhaber 8. 12. 2026): drei ZIPs als Release-Anhang,
+# nicht im Repo. Gebaut von tools/schrift-zips/bauen.py.
+#   Goetheanum-Schriften-Mac.zip   Hausschrift (6 Office-TTF) + Source Sans 3 (3), flach, mit OFL
+#   Noto-Sans-Hebrew-Mac.zip       Regular, Medium, SemiBold, unverändert von Google, mit OFL
+#   Noto-Sans-Georgian-Mac.zip     dito
+# Chinesisch, Japanisch, Koreanisch: kein ZIP, die Mac-Systemschriften genügen.
+# Angeboten auf https://werkzeuge.goetheanum.ch/schriften-installieren.html
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/fonts/goetheanum/Office/**'
+      - 'assets/fonts/goetheanum/Begleitschriften/**'
+      - 'assets/fonts/goetheanum/OFL.txt'
+      - 'tools/schrift-zips/**'
+      - '.github/workflows/schrift-zips.yml'
+  pull_request:
+    paths:
+      - 'assets/fonts/goetheanum/Office/**'
+      - 'assets/fonts/goetheanum/Begleitschriften/**'
+      - 'assets/fonts/goetheanum/OFL.txt'
+      - 'tools/schrift-zips/**'
+      - '.github/workflows/schrift-zips.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: schrift-zips-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  zips:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bauen
+        run: python3 tools/schrift-zips/bauen.py --out dist
+
+      - name: Prüfen (Dateizahl, flach, Schnitte)
+        run: |
+          set -euo pipefail
+          [ "$(unzip -Z1 dist/Goetheanum-Schriften-Mac.zip | grep -c '\.ttf$')" = 9 ] || { echo 'Haus-ZIP: nicht 9 Schriftdateien'; exit 1; }
+          for z in Goetheanum-Schriften-Mac Noto-Sans-Hebrew-Mac Noto-Sans-Georgian-Mac; do
+            if unzip -Z1 "dist/$z.zip" | grep -q '/'; then echo "$z.zip nicht flach"; exit 1; fi
+            unzip -Z1 "dist/$z.zip" | grep -qi '^OFL' || { echo "$z.zip ohne OFL"; exit 1; }
+          done
+          for z in Noto-Sans-Hebrew-Mac Noto-Sans-Georgian-Mac; do
+            [ "$(unzip -Z1 "dist/$z.zip" | grep -c '\.ttf$')" = 3 ] || { echo "$z.zip: nicht 3 Schriftdateien"; exit 1; }
+          done
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: schrift-zips
+          path: dist/*.zip
+          if-no-files-found: error
+
+  release:
+    needs: zips
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: schrift-zips
+          path: dist
+
+      - name: Release «schrift-zips» erneuern
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          notiz="Mac-ZIPs der Goetheanum-Schriften 3.0 und Noto (Hebräisch, Georgisch). Gebaut aus ${GITHUB_SHA}. Ausgeliefert über https://werkzeuge.goetheanum.ch/schriften-installieren.html"
+          gh release view schrift-zips >/dev/null 2>&1 || \
+            gh release create schrift-zips --target "$GITHUB_SHA" --latest=false \
+              --title 'Schrift-ZIPs' --notes "$notiz"
+          gh release upload schrift-zips dist/*.zip --clobber
+          gh release edit schrift-zips --notes "$notiz"
