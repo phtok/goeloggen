@@ -5,6 +5,8 @@ name: Schrift-ZIPs bauen
 #   Goetheanum-Schriften-Mac.zip   Hausschrift (6 Office-TTF) + Source Sans 3 (3), flach, mit OFL
 #   Noto-Sans-Hebrew-Mac.zip       Regular, Medium, SemiBold, unverändert von Google, mit OFL
 #   Noto-Sans-Georgian-Mac.zip     dito
+#   Goetheanum-Arabisch-Mac.zip    Arabisch Leise bis Laut (Haus), mit OFL
+# Welche ZIPs es gibt, steht in tools/schrift-zips/zips.json.
 # Chinesisch, Japanisch, Koreanisch: kein ZIP, die Mac-Systemschriften genügen.
 # Angeboten auf https://werkzeuge.goetheanum.ch/schriften-installieren.html
 
@@ -15,6 +17,7 @@ on:
       - 'assets/fonts/goetheanum/Office/**'
       - 'assets/fonts/goetheanum/Begleitschriften/**'
       - 'assets/fonts/goetheanum/OFL.txt'
+      - 'schriften-installieren.html'
       - 'tools/schrift-zips/**'
       - '.github/workflows/schrift-zips.yml'
   pull_request:
@@ -22,6 +25,7 @@ on:
       - 'assets/fonts/goetheanum/Office/**'
       - 'assets/fonts/goetheanum/Begleitschriften/**'
       - 'assets/fonts/goetheanum/OFL.txt'
+      - 'schriften-installieren.html'
       - 'tools/schrift-zips/**'
       - '.github/workflows/schrift-zips.yml'
   workflow_dispatch:
@@ -39,6 +43,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Liste auf der Seite stimmt mit zips.json
+        run: python3 tools/schrift-zips/seite.py --pruefen
+
       - name: Bauen
         run: python3 tools/schrift-zips/bauen.py --out dist
 
@@ -46,13 +53,14 @@ jobs:
         run: |
           set -euo pipefail
           [ "$(unzip -Z1 dist/Goetheanum-Schriften-Mac.zip | grep -c '\.ttf$')" = 9 ] || { echo 'Haus-ZIP: nicht 9 Schriftdateien'; exit 1; }
-          for z in Goetheanum-Schriften-Mac Noto-Sans-Hebrew-Mac Noto-Sans-Georgian-Mac; do
+          for z in Goetheanum-Schriften-Mac Goetheanum-Arabisch-Mac Noto-Sans-Hebrew-Mac Noto-Sans-Georgian-Mac; do
             if unzip -Z1 "dist/$z.zip" | grep -q '/'; then echo "$z.zip nicht flach"; exit 1; fi
             unzip -Z1 "dist/$z.zip" | grep -qi '^OFL' || { echo "$z.zip ohne OFL"; exit 1; }
           done
           for z in Noto-Sans-Hebrew-Mac Noto-Sans-Georgian-Mac; do
             [ "$(unzip -Z1 "dist/$z.zip" | grep -c '\.ttf$')" = 3 ] || { echo "$z.zip: nicht 3 Schriftdateien"; exit 1; }
           done
+          [ "$(unzip -Z1 dist/Goetheanum-Arabisch-Mac.zip | grep -c '\.ttf$')" = 5 ] || { echo 'Arabisch-ZIP: nicht 5 Schriftdateien'; exit 1; }
           ls -l dist
 
       - uses: actions/upload-artifact@v4

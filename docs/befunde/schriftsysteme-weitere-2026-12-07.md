@@ -382,6 +382,7 @@ U+FB50 …).
   zeigt drei Knöpfe und dieselben drei Schritte wie der Spickzettel
   (https://werkzeuge.goetheanum.ch/schriften-mischen.html § Installieren);
   dort zeigen ‹Hausschrift›, ‹Noto Sans Hebrew/Georgian› auf die ZIPs. PDF neu gebaut.
+- **Weitere Systeme (20. 12., Inhaber: Arabisch ausweisen, alle Nicht-Lateinischen leise):** `tools/schrift-zips/zips.json` ist die eine Quelle; `bauen.py` baut daraus die ZIPs, `seite.py` schreibt die Liste «Weitere Schriftsysteme» auf die Seite (Workflow prüft mit `--pruefen`). Neues System: Zeile in die JSON, `python3 tools/schrift-zips/seite.py`. Arabisch (`Goetheanum-Arabisch-Mac.zip`, 5 Schnitte aus `Begleitschriften/`) ist dabei; Kyrillisch steht als Hinweis bei der Hausschrift (in jedem Schnitt enthalten).
 - **Windows:** Seite führt keine Windows-Anleitung mehr (Entscheid 8. 12.).
   Der alte Installer-Workflow `schrift-installer.yml` läuft unverändert weiter
   und speist noch das Gesamt-ZIP `Goetheanum-Schriften.zip`

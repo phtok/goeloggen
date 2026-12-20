@@ -13,11 +13,16 @@
 <style>
   .hero{padding-block:clamp(40px,7vw,72px) var(--s8)}
   .hero h1{font-family:var(--font);font-weight:var(--w-deutlich);font-size:clamp(30px,5.2vw,52px);max-width:18ch}
-  .zips{display:grid;gap:var(--s6);grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr))}
-  .zips .card{display:flex;flex-direction:column;gap:var(--s3)}
-  .zips h2{font-size:var(--t-h2)}
-  .zips .btn{align-self:flex-start;margin-top:auto}
-  .zips p,.anleitung p{margin:0;hyphens:manual}
+  .haus{display:flex;flex-direction:column;gap:var(--s3);align-items:flex-start;max-width:var(--measure-text)}
+  .haus h2{font-size:var(--t-h2);margin:0}
+  .haus p{margin:0;hyphens:manual}
+  .weitere{margin-top:var(--s8);display:grid;gap:var(--s3);max-width:var(--measure-text)}
+  .weitere h2{font-size:var(--t-body);font-family:var(--font-text);font-weight:var(--w-deutlich);color:var(--muted);margin:0}
+  .weitere ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .weitere li{display:grid;grid-template-columns:7em 1fr auto;gap:var(--s4);align-items:baseline;padding-block:var(--s3);border-bottom:1px solid var(--line);font-family:var(--font-text)}
+  .weitere .meta{margin:0;hyphens:manual}
+  .weitere a{min-height:var(--tap);display:inline-flex;align-items:center}
+  @media (max-width:520px){.weitere li{grid-template-columns:1fr auto;gap:0 var(--s4)}.weitere li .meta{grid-column:1;grid-row:2}.weitere a{grid-column:2;grid-row:1 / span 2}}
   .anleitung{margin-top:var(--s8);display:grid;gap:var(--s4);max-width:var(--measure-text)}
   .schritte{margin:0;padding-left:1.4em;hyphens:manual;display:grid;gap:var(--s2);font-family:var(--font-text);line-height:var(--lh-body)}
 </style>
@@ -33,22 +38,10 @@
     <h1>Schriften installieren</h1>
   </section>
 
-  <section class="zips" id="laden">
-    <div class="card" id="haus">
-      <h2>Hausschrift</h2>
-      <p class="meta">9&nbsp;Schriften, 1&nbsp;MB</p>
-      <a class="btn primary" href="https://github.com/phtok/goeloggen/releases/download/schrift-zips/Goetheanum-Schriften-Mac.zip" download>Hausschrift laden</a>
-    </div>
-    <div class="card" id="hebraeisch">
-      <h2>Hebräisch</h2>
-      <p class="meta">Noto Sans Hebrew, 3&nbsp;Schriften, 0,1&nbsp;MB</p>
-      <a class="btn" href="https://github.com/phtok/goeloggen/releases/download/schrift-zips/Noto-Sans-Hebrew-Mac.zip" download>Hebräisch laden</a>
-    </div>
-    <div class="card" id="georgisch">
-      <h2>Georgisch</h2>
-      <p class="meta">Noto Sans Georgian, 3&nbsp;Schriften, 0,1&nbsp;MB</p>
-      <a class="btn" href="https://github.com/phtok/goeloggen/releases/download/schrift-zips/Noto-Sans-Georgian-Mac.zip" download>Georgisch laden</a>
-    </div>
+  <section class="haus" id="haus">
+    <h2>Hausschrift</h2>
+    <p class="meta">9&nbsp;Schriften, 1&nbsp;MB. Kyrillisch ist enthalten.</p>
+    <a class="btn primary" href="https://github.com/phtok/goeloggen/releases/download/schrift-zips/Goetheanum-Schriften-Mac.zip" download>Hausschrift laden</a>
   </section>
 
   <section class="anleitung" id="anleitung">
@@ -59,6 +52,17 @@
       <li>In der Schriftsammlung <q>Installieren</q>, dann die Programme neu starten.</li>
     </ol>
     <p class="meta">Alte Fassung: in der Schriftsammlung <q>Goetheanum</q> suchen, alte Einträge löschen.</p>
+  </section>
+
+  <section class="weitere" id="weitere">
+    <h2>Weitere Schriftsysteme</h2>
+    <ul>
+<!-- ZIPS-ANFANG -->
+      <li id="arabisch"><span class="sys">Arabisch</span><span class="meta">Goetheanum Arabisch, 5&nbsp;Schriften</span><a href="https://github.com/phtok/goeloggen/releases/download/schrift-zips/Goetheanum-Arabisch-Mac.zip" download>Laden</a></li>
+      <li id="hebraeisch"><span class="sys">Hebräisch</span><span class="meta">Noto Sans Hebrew, 3&nbsp;Schriften</span><a href="https://github.com/phtok/goeloggen/releases/download/schrift-zips/Noto-Sans-Hebrew-Mac.zip" download>Laden</a></li>
+      <li id="georgisch"><span class="sys">Georgisch</span><span class="meta">Noto Sans Georgian, 3&nbsp;Schriften</span><a href="https://github.com/phtok/goeloggen/releases/download/schrift-zips/Noto-Sans-Georgian-Mac.zip" download>Laden</a></li>
+      <!-- ZIPS-ENDE -->
+    </ul>
     <p class="meta">Chinesisch, Japanisch, Koreanisch: am Mac vorhanden, kein Download.</p>
   </section>
 
